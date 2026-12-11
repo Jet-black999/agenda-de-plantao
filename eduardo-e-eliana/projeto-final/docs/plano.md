@@ -53,7 +53,7 @@ dupla decidiu:
   2028 tem 29, e a primeira data de março de 2026 é `2026-03-01`.
 - Commit: `feat(dominio): lista os dias do mês`
 
-**Tarefa 2. Disponibilidade**
+**Tarefa 2. Disponibilidade** ✅ feita
 - `disponibilidade.js`: diz se um funcionário pode pegar um turno num dia,
   dado o estado da geração até ali.
 - Testes, um por regra:

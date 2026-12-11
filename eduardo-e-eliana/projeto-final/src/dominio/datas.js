@@ -20,3 +20,19 @@ export function diasDoMes(ano, mes) {
     (_, indice) => prefixo + doisDigitos(indice + 1),
   );
 }
+
+/**
+ * Soma (ou subtrai, se negativo) dias a uma data AAAA-MM-DD.
+ * @param {string} data  ex.: "2026-01-31"
+ * @param {number} dias  ex.: 1 ou -1
+ * @returns {string}     ex.: "2026-02-01"
+ */
+export function somarDias(data, dias) {
+  const [ano, mes, dia] = data.split("-").map(Number);
+  const resultado = new Date(Date.UTC(ano, mes - 1, dia + dias));
+  return (
+    `${resultado.getUTCFullYear()}-` +
+    `${doisDigitos(resultado.getUTCMonth() + 1)}-` +
+    doisDigitos(resultado.getUTCDate())
+  );
+}

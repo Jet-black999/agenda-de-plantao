@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diasDoMes } from "@/dominio/datas";
+import { diasDoMes, somarDias } from "@/dominio/datas";
 
 describe("diasDoMes", () => {
   it("janeiro de 2026 tem 31 dias", () => {
@@ -22,5 +22,23 @@ describe("diasDoMes", () => {
     const dias = diasDoMes(2026, 2);
     expect(dias[8]).toBe("2026-02-09");
     expect(dias.at(-1)).toBe("2026-02-28");
+  });
+});
+
+describe("somarDias", () => {
+  it("soma um dia na virada do mês", () => {
+    expect(somarDias("2026-01-31", 1)).toBe("2026-02-01");
+  });
+
+  it("soma um dia na virada do ano", () => {
+    expect(somarDias("2026-12-31", 1)).toBe("2027-01-01");
+  });
+
+  it("volta um dia de março para fevereiro de ano comum", () => {
+    expect(somarDias("2026-03-01", -1)).toBe("2026-02-28");
+  });
+
+  it("volta um dia de março para fevereiro de ano bissexto", () => {
+    expect(somarDias("2028-03-01", -1)).toBe("2028-02-29");
   });
 });
