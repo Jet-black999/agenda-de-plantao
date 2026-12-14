@@ -32,6 +32,17 @@ dupla decidiu:
 | D5 | A pasta era `DOCS/`, e o laboratório pede `docs/`. | Renomeada para `docs/`. |
 | D6 | O QA do protótipo mostrou que, com 11 ou 12 funcionários, o gerador caía no padrão "3 dias de trabalho, 1 de folga": quem folgava num dia não podia cobrir uma folga aprovada sem passar de 6 dias seguidos, e o exemplo 4.5 da spec falhava (só 14–20% das folgas achavam substituto). | O gerador faz duas tentativas: A, com teto de 5 dias seguidos e empate por **mais** dias seguidos; B, com teto de 6 e empate por menos. Vale a A se não tiver mais vagas livres que a B (RN4 e RN6 da spec). A cobertura nunca piora, e a substituição com 12 funcionários sobe de 20–41% para 41–56%. Com 13 ou mais, 100%. Variantes descartadas e números: ver `design.md`. |
 
+## Pendências do protótipo
+
+- [ ] **Conferir o layout da escala com 1 e com 40 funcionários** (recomendação
+  do feedback da aula 04). No canvas, selecione a prancheta principal, mude a
+  propriedade `equipe` para `40` e entre como Gestor. Confira que os 31 dias
+  cabem ou rolam sem cortar, que a coluna dos nomes fica fixa, que a linha
+  "Vagas livres" aparece e que a busca filtra ("azevedo" deixa 14 pessoas).
+  Depois repita com `1`: aviso de funcionários insuficientes, uma linha só e
+  8 ou 9 vagas livres por dia. Veja também numa tela estreita. A lógica já é
+  coberta pelo QA (`npm run qa:prototipo`); falta só olhar a aparência.
+
 ## Tarefas
 
 ### Fase 1 — Projeto

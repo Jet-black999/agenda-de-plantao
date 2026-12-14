@@ -214,6 +214,7 @@ por um teste.
 | Excluir unidade que ainda tem usuários ou escalas | A exclusão é recusada (RN15). |
 | Folga aprovada depois da geração, numa unidade com 11 ou 12 funcionários | Nem sempre há substituto: quem está de folga pode já ter dias seguidos demais em volta da data. A vaga fica `LIVRE` com `FUNCIONARIOS_DE_FOLGA` (RN7). Na simulação da decisão D6 do plano, com 13 a 15 funcionários houve substituto em todos os casos. |
 | Unidade no limite (11 funcionários) com folgas aprovadas antes da geração | A tentativa com limite de 5 costuma deixar vagas livres, então vale a geração com limite de 6, e a reserva para ajustes some nesse mês (RN4). |
+| A escala gerada não passa na conferência das regras (RN1 a RN4) | Nada é salvo: a escala anterior do mês continua valendo, ou o mês segue sem escala. O gestor vê o erro e pode gerar de novo. Com as regras atuais o gerador sempre passa; a conferência protege contra defeitos futuros nele. |
 
 ## Fora do escopo
 
