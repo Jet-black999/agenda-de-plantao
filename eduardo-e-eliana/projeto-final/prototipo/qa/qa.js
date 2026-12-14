@@ -5,7 +5,10 @@ const html = fs.readFileSync(file, 'utf8');
 const script = html.match(/<script type="text\/x-dc" data-dc-script[^>]*>([\s\S]*?)<\/script>/)[1];
 const template = html.match(/<x-dc>([\s\S]*?)<\/x-dc>/)[1];
 
-global.setTimeout = () => 0; global.clearTimeout = () => {};
+// Timers ficam numa fila: o aviso (8 s) nunca roda; a geração da escala (1,5 s) roda com terminarGeracao().
+let timers = [];
+global.setTimeout = (fn, ms) => { timers.push({ fn, ms }); return timers.length; }; global.clearTimeout = () => {};
+const terminarGeracao = () => { const fila = timers.filter((t) => t.ms < 8000); timers = []; fila.forEach((t) => t.fn()); };
 class DCLogic { constructor(props) { this.props = props || {}; this.state = {}; }
   setState(p) { const v = typeof p === 'function' ? p(this.state) : p; this.state = Object.assign({}, this.state, v); } }
 global.DCLogic = DCLogic;
@@ -158,6 +161,16 @@ ok(v.esc.temEscala && v.dia.turnos.length === 3, '2.1 consulta dia com 3 turnos'
 ok(v.dia.turnos.every((t) => t.pessoas.length === 3), '2.1 3 nomes por turno (Central, 12 ativos)');
 ok(!JSON.stringify(v.dia).match(/@|\d{3}\.\d{3}/), '5.4 escala sem e-mail/CPF');
 ok(v.esc.resumo.length === 3, 'resumo do funcionário');
+// Lista por funcionário (alternativa B) vista pela funcionária
+const anaL = v.esc.linhas.find((l) => l.voce);
+ok(v.esc.linhas.length === 12 && anaL && anaL.nome === 'Ana Souza', 'lista mostra os 12 ativos com nome completo e marca "Você"');
+ok(anaL.cels.length === L.diasDoMes(app.state.ano, app.state.mes).length && Number(anaL.total) === anaL.cels.filter((c) => /^[MTN]$/.test(c.t)).length, 'linha tem todos os dias e o total confere');
+ok(anaL.cels.some((c) => c.t === 'F'), 'folga aprovada aparece como F');
+ok(!JSON.stringify(v.esc.linhas).match(/@|\d{3}\.\d{3}/), '5.4 lista sem e-mail/CPF');
+ok(v.esc.buscaLabel === 'Buscar pelo nome', 'funcionário busca só pelo nome');
+v.esc.onBusca(ev('souza')); v = rv(app); ok(v.esc.linhas.length === 1 && v.esc.linhas[0].nome === 'Ana Souza' && v.esc.todosSel === 'false', 'busca pelo sobrenome');
+v.esc.onBusca(ev('@exemplo')); v = rv(app); ok(v.esc.linhas.length === 0 && v.esc.semResultado, '5.4 funcionário não acha colega pelo e-mail');
+v.esc.limparBusca(); v = rv(app); ok(v.esc.linhas.length === 12 && v.esc.todosSel === 'true' && !v.esc.semResultado, 'Todos limpa a busca');
 const antes = JSON.stringify(app.state.db.escalas);
 app.pedirGerar(); v = rv(app);
 ok(JSON.stringify(app.state.db.escalas) === antes && /recusada/.test(v.toastTxt), '3.1 gerar chamado direto é recusado');
@@ -192,16 +205,36 @@ ok(!v.modalAberto && JSON.stringify(app.state.db.escalas.find((e) => e.unidadeId
 v.esc.next(); v = rv(app);
 ok(v.esc.semEscala && v.esc.mostraGerar, 'mês seguinte sem escala');
 v.esc.gerar(); v = rv(app);
-ok(v.esc.temEscala && !v.modalAberto && /gerada/.test(v.toastTxt), 'gera mês seguinte direto');
+ok(v.esc.gerando && !v.esc.semEscala && !v.esc.temEscala && v.esc.gerarDis && v.esc.gerarLabel === 'Gerando…', 'carregamento enquanto a escala é gerada');
+ok(v.esc.skel.length > 0, 'esqueleto do carregamento');
+const nAntesDuplo = app.state.db.escalas.length; ok(app.gerar() === false, 'não gera duas vezes ao mesmo tempo');
+terminarGeracao(); v = rv(app);
+ok(v.esc.temEscala && !v.esc.gerando && !v.esc.gerarDis && !v.modalAberto && /gerada/.test(v.toastTxt) && app.state.db.escalas.length === nAntesDuplo + 1, 'gera mês seguinte direto');
 const nEsc = app.state.db.escalas.length;
 const outroMes = JSON.stringify(app.state.db.escalas.find((e) => e.unidadeId === 1 && e.mes === app.state.mes));
-v.esc.prev(); v = rv(app); v.esc.gerar(); v = rv(app); v.confirmarGerar(); v = rv(app);
+v.esc.prev(); v = rv(app); v.esc.gerar(); v = rv(app); v.confirmarGerar(); v = rv(app); terminarGeracao(); v = rv(app);
 ok(app.state.db.escalas.length === nEsc && JSON.stringify(app.state.db.escalas.find((e) => e.unidadeId === 1 && e.mes === (app.state.mes % 12) + 1)) === outroMes, '1.6 confirmar substitui só o mês');
 app.gerar(2); v = rv(app); ok(/recusada/.test(v.toastTxt), '3.5 gestor gera outra unidade: recusado');
-// celulas & day pick
-const cel = v.esc.celulas.filter((c) => c.dia);
-ok(cel.length === L.diasDoMes(app.state.ano, app.state.mes).length, 'calendário com todos os dias');
-cel[0].pick(); v = rv(app); ok(app.state.diaSel.endsWith('-01'), 'seleciona dia 1');
+// Mudar de mês durante a geração: a escala vai para o mês em que foi pedida
+v.esc.next(); v = rv(app); v.esc.next(); v = rv(app); const mesPedido = app.state.mes; v.esc.gerar(); v = rv(app);
+v.esc.prev(); v = rv(app); ok(!v.esc.gerando && v.esc.gerarDis, 'outro mês não mostra o carregamento, mas bloqueia gerar');
+terminarGeracao(); v = rv(app); ok(app.state.db.escalas.some((e) => e.unidadeId === 1 && e.mes === mesPedido) && !v.esc.gerarDis, 'escala salva no mês pedido');
+v.esc.prev(); v = rv(app);
+// Lista: colunas dos dias e escolha do dia
+ok(v.esc.cab.length === L.diasDoMes(app.state.ano, app.state.mes).length && v.esc.livres.length === v.esc.cab.length, 'lista com todos os dias');
+v.esc.cab[0].pick(); v = rv(app); ok(app.state.diaSel.endsWith('-01') && v.esc.cab[0].sel === 'true' && /1 de/.test(v.dia.titulo), 'seleciona dia 1 pelo topo da coluna');
+// Gestor busca também pelo e-mail (5.3)
+ok(v.esc.buscaLabel === 'Buscar por nome ou e-mail', 'gestor busca por nome ou e-mail');
+const bruno = app.state.db.usuarios.find((x) => x.login === 'bruno');
+v.esc.onBusca(ev(bruno.email.slice(0, 4))); v = rv(app); ok(v.esc.linhas.some((l) => l.nome === bruno.nome), 'gestor acha pelo começo do e-mail');
+v.esc.onBusca(ev('xyz')); v = rv(app); ok(v.esc.semResultado && /xyz/.test(v.esc.semResultadoTxt) && /^0 de/.test(v.esc.contagem), 'busca sem resultado avisa');
+v.esc.limparBusca(); v = rv(app);
+// Homônimos aparecem com o nome completo, cada um na sua linha
+app.setState({ db: Object.assign({}, app.state.db, { usuarios: app.state.db.usuarios.concat([Object.assign({}, bruno, { id: 900, nome: 'Ana Lima', login: 'ana.lima', email: 'ana.lima@exemplo.com.br', cpf: L.cpfCompletar('111222333') })]) }) });
+v = rv(app); v.esc.onBusca(ev('ana')); v = rv(app);
+ok(['Ana Lima', 'Ana Souza'].every((n) => v.esc.linhas.some((l) => l.nome === n)), 'homônimos com nome completo');
+v.esc.limparBusca(); v = rv(app);
+app.setState({ db: Object.assign({}, app.state.db, { usuarios: app.state.db.usuarios.filter((x) => x.id !== 900) }) }); v = rv(app);
 // Folgas gestor: approve with existing escala adjusts only that day
 v.nav.find((n) => n.label === 'Folgas').go(); v = rv(app);
 ok(v.fol.isGestor && v.fol.pend.length >= 2, 'gestor vê pendentes (4.1)');
@@ -276,14 +309,14 @@ v = rv(app); v.demos[2].go(); v = rv(app);
 ok(v.esc.bannerInsuf && v.esc.temEscala, 'aviso de insuficientes na Norte');
 const tInc = v.dia.turnos.find((t) => t.incompleto);
 ok(tInc && /insuficientes na unidade/.test(tInc.faltaTxt) && tInc.livres.length > 0, '2.2 turno incompleto com motivo e vagas (tela)');
-ok(v.esc.celulas.some((c) => c.incompleto), 'calendário destaca dias incompletos');
+ok(v.esc.livres.some((x) => x.t) && Number(v.esc.livresTot) > 0, 'lista mostra as vagas livres por dia');
 app.sair();
 
 // Admin
 v = rv(app); v.demos[0].go(); v = rv(app);
 ok(v.esc.isAdmin && v.esc.unidades.length === 3, 'admin escolhe unidade');
 v.esc.unidades[1].pick(); v = rv(app); ok(v.esc.unidadeNome === 'Unidade Norte' && v.esc.mostraGerar, '3.4 admin consulta outra unidade');
-v.esc.gerar(); v = rv(app); v.confirmarGerar(); v = rv(app); ok(/gerada/.test(v.toastTxt), '3.4 admin gera outra unidade');
+v.esc.gerar(); v = rv(app); v.confirmarGerar(); v = rv(app); terminarGeracao(); v = rv(app); ok(/gerada/.test(v.toastTxt), '3.4 admin gera outra unidade');
 v.esc.unidades[2].pick(); v = rv(app); ok(v.esc.semEscala && v.esc.bannerInsuf, 'Unidade Sul vazia');
 v.nav.find((n) => n.label === 'Unidades').go(); v = rv(app);
 ok(v.telaUnidades && v.un.lista.length === 3, 'lista unidades');
@@ -317,6 +350,27 @@ v.onLgUsuario(ev('sofia')); v = rv(app); v.onLgSenha(ev('abcd')); v = rv(app); v
 app.setState({ db: Object.assign({}, app.state.db, { usuarios: app.state.db.usuarios.map((x) => (x.id === sofia.id ? Object.assign({}, x, { ativo: true }) : x)) }) });
 v = rv(app); v.entrar(ev()); v = rv(app); ok(v.isApp && v.meNome === 'Sofia Rezende' && v.esc.semEscala, 'novo gestor entra na unidade nova');
 v.nav.find((n) => n.label === 'Equipe').go(); v = rv(app); ok(v.eq.lista.length === 0 && v.eq.bannerInsuf, 'equipe vazia com aviso');
+// Erro na geração (prop geracao = falha): nada é salvo, a escala anterior continua
+const appF = new Component({ accent: '#C2185B', geracao: 'falha' }); v = rv(appF); v.demos[1].go(); v = rv(appF);
+const escF = JSON.stringify(appF.state.db.escalas);
+v.esc.gerar(); v = rv(appF); v.confirmarGerar(); v = rv(appF); terminarGeracao(); v = rv(appF);
+ok(v.esc.temErro && !v.esc.gerando && v.esc.temEscala && /continua valendo/.test(v.esc.erroMantida) && JSON.stringify(appF.state.db.escalas) === escF, 'erro na geração mantém a escala anterior');
+v.esc.tentarDeNovo(); v = rv(appF); ok(v.esc.gerando && !v.esc.temErro, 'tentar de novo volta ao carregamento');
+terminarGeracao(); v = rv(appF); v.esc.fecharErro(); v = rv(appF); ok(!v.esc.temErro, 'fechar o erro');
+v.esc.next(); v = rv(appF); v.esc.gerar(); v = rv(appF); terminarGeracao(); v = rv(appF);
+ok(v.esc.temErro && v.esc.semEscala && /Nenhuma escala foi salva/.test(v.esc.erroMantida), 'erro em mês sem escala');
+v.esc.prev(); v = rv(appF); ok(!v.esc.temErro, 'o erro fica no mês em que aconteceu');
+// validarEscala confere as regras
+const vEnt = { ano: 2026, mes: 1, funcionarios: funcs(12), folgasAprovadas: [] }; const vOk = L.gerarEscala(vEnt).plantoes;
+ok(L.validarEscala(vEnt, vOk), 'validarEscala aceita escala gerada');
+ok(L.validarEscala({ ano: 2026, mes: 1, folgasAprovadas: [] }, L.gerarEscala({ ano: 2026, mes: 1, funcionarios: [], folgasAprovadas: [] }).plantoes), 'validarEscala aceita unidade vazia (tudo LIVRE)');
+ok(!L.validarEscala(vEnt, vOk.slice(1)), 'validarEscala recusa vaga faltando');
+const vDup = vOk.map((p) => Object.assign({}, p)); const d0 = vDup.filter((p) => p.data === '2026-01-01'); d0[1].funcionarioId = d0[0].funcionarioId;
+ok(!L.validarEscala(vEnt, vDup), 'validarEscala recusa pessoa duas vezes no dia');
+ok(!L.validarEscala({ ano: 2026, mes: 1, folgasAprovadas: [{ funcionarioId: vOk[0].funcionarioId, data: vOk[0].data }] }, vOk), 'validarEscala recusa plantão em folga aprovada');
+const sete = vOk.map((p) => Object.assign({}, p)); const quem7 = 99;
+L.diasDoMes(2026, 1).slice(0, 7).forEach((d) => { sete.find((p) => p.data === d && p.vaga === 1 && p.turno === 'MANHA').funcionarioId = quem7; });
+ok(!L.validarEscala(vEnt, sete), 'validarEscala recusa 7 dias seguidos');
 // a11y
 v.fonteMais(); v = rv(app); v.fonteMais(); v = rv(app); v.fonteMais(); v = rv(app); v.fonteMais(); v = rv(app); ok(v.fontePx === '22px' && v.fonteMaxDis, 'fonte máxima');
 v.toggleContraste(); v = rv(app); ok(v.contrasteStr === 'true' && v.c.muted === '#2B2328', 'alto contraste');

@@ -161,6 +161,8 @@ As permissões detalhadas estão em [`docs/design.md`](docs/design.md#permissõe
 │   └── aulas/            ← material de referência do laboratório
 ├── prototipo/
 │   ├── Main.dc.html      ← protótipo navegável (canvas de design do Claude)
+│   ├── AlternativaA-grade.dc.html  ← alternativa A da escala: grade mensal
+│   ├── AlternativaB-lista.dc.html  ← alternativa B da escala: lista por funcionário
 │   ├── canvas.json       ← índice do canvas
 │   └── qa/               ← QA do protótipo: `npm run qa:prototipo` e simulações da decisão D6
 ├── public/               ← arquivos estáticos

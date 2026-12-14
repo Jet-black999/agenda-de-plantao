@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alternativa B: lista por funcionário</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FFFFFF; color: #1F1A1D; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 1.75em 2em 2.5em; display: flex; flex-direction: column; gap: 1em">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1em">
+<div>
+<p style="margin: 0; font-size: 0.8125em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: {{accent}}">Alternativa B · lista por funcionário</p>
+<h1 style="margin: 0.125em 0 0; font-size: 1.625em; line-height: 1.2">Escala de dezembro de 2026 · Central Paulista</h1>
+<p style="margin: 0.25em 0 0; color: #655A61; max-width: 52em">Uma linha por funcionário com os dias de plantão do mês. Bom para responder "quando a pessoa X trabalha?".</p>
+</div>
+<p style="margin: 0; font-size: 0.875em; color: #655A61">{{resumo}}</p>
+</header>
+<div role="group" aria-label="Destacar funcionário" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.375em">
+<span style="font-size: 0.875em; font-weight: 600; margin-right: 0.25em">Destacar:</span>
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="13">
+<button type="button" onClick="{{ch.pick}}" aria-pressed="{{ch.sel}}" style="min-height: 36px; padding: 0 0.875em; border-radius: 999px; font-size: 0.875em; font-weight: 600; {{ch.style}}">{{ch.nome}}</button>
+</sc-for>
+</div>
+<div style="border: 1px solid #EDE3E8; border-radius: 1.25em; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.8125em">
+<caption class="sr">Plantões de cada funcionário em dezembro de 2026</caption>
+<thead>
+<tr>
+<th scope="col" style="position: sticky; left: 0; background: #FFFFFF; text-align: left; padding: 0.5em 0.75em; min-width: 10em; border-bottom: 1px solid #EDE3E8">Funcionário</th>
+<sc-for list="{{cab}}" as="h" hint-placeholder-count="31"><th scope="col" style="padding: 0.375em 0; width: 2.25em; text-align: center; font-weight: 700; border-bottom: 1px solid #EDE3E8; {{h.style}}"><span style="display: block; font-size: 0.75em; font-weight: 600; color: #655A61">{{h.sem}}</span>{{h.num}}</th></sc-for>
+<th scope="col" style="padding: 0.5em 0.75em; text-align: right; border-bottom: 1px solid #EDE3E8">Plantões</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="12">
+<tr style="{{l.trStyle}}">
+<th scope="row" style="position: sticky; left: 0; text-align: left; font-weight: 600; padding: 0.375em 0.75em; white-space: nowrap; {{l.thStyle}}">{{l.nome}}</th>
+<sc-for list="{{l.cels}}" as="c" hint-placeholder-count="31"><td aria-label="{{c.aria}}" style="text-align: center; padding: 0.25em 0.125em; {{c.tdStyle}}"><span style="display: inline-flex; align-items: center; justify-content: center; width: 1.75em; height: 1.75em; border-radius: 0.5em; font-weight: 700; font-size: 0.875em; {{c.style}}">{{c.t}}</span></td></sc-for>
+<td style="text-align: right; padding: 0.375em 0.75em; font-weight: 700">{{l.total}}</td>
+</tr>
+</sc-for>
+<tr>
+<th scope="row" style="position: sticky; left: 0; background: #FFF4E5; text-align: left; padding: 0.5em 0.75em; color: #9A3412; border-top: 1px solid #EDE3E8">Vagas livres</th>
+<sc-for list="{{livres}}" as="v" hint-placeholder-count="31"><td style="text-align: center; padding: 0.5em 0; font-weight: 700; border-top: 1px solid #EDE3E8; {{v.style}}">{{v.t}}</td></sc-for>
+<td style="text-align: right; padding: 0.5em 0.75em; font-weight: 700; color: #9A3412; border-top: 1px solid #EDE3E8">{{livresTot}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 0.8125em; color: #655A61">M = manhã · T = tarde · N = noite · F = folga aprovada · em branco = sem plantão. Colunas sombreadas são fins de semana.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2185B","options":["#C2185B","#BE185D","#AD1457","#9D174D"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  static D = (function () {
+    const TURNOS = ['MANHA', 'TARDE', 'NOITE'];
+    const TL = { MANHA: 'Manhã', TARDE: 'Tarde', NOITE: 'Noite' };
+    const TC = { MANHA: 'M', TARDE: 'T', NOITE: 'N' };
+    const SEMANA_CURTA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    const pad = (n) => String(n).padStart(2, '0');
+    const dataStr = (a, m, d) => a + '-' + pad(m) + '-' + pad(d);
+    const diasDoMes = (a, m) => { const n = new Date(Date.UTC(a, m, 0)).getUTCDate(); const r = []; for (let i = 1; i <= n; i++) r.push(dataStr(a, m, i)); return r; };
+    const diaSemana = (s) => { const p = s.split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); };
+    // Mesma regra do Main.dc.html (D6): tentativa com teto 5 e com teto 6; vale a que deixa menos vagas livres.
+    const tentativa = (ano, mes, funcs, folgas, teto, mais) => {
+      const folga = new Set(folgas.map((f) => f.id + '|' + f.data)); const qtd = {}; const seg = {}; const ps = [];
+      funcs.forEach((f) => { qtd[f.id] = 0; seg[f.id] = 0; });
+      diasDoMes(ano, mes).forEach((data) => {
+        const noDia = new Set();
+        TURNOS.forEach((turno) => {
+          const disp = funcs.filter((f) => !folga.has(f.id + '|' + data) && !noDia.has(f.id) && seg[f.id] < teto)
+            .sort((a, b) => qtd[a.id] - qtd[b.id] || (mais ? seg[b.id] - seg[a.id] : seg[a.id] - seg[b.id]) || a.id - b.id);
+          for (let v = 0; v < 3; v++) { const f = disp[v]; if (f) { noDia.add(f.id); qtd[f.id]++; } ps.push({ data, turno, id: f ? f.id : null }); }
+        });
+        funcs.forEach((f) => { seg[f.id] = noDia.has(f.id) ? seg[f.id] + 1 : 0; });
+      });
+      return ps;
+    };
+    const ANO = 2026; const MES = 12;
+    const nomes = ['Ana Souza', 'Bruno Lima', 'Carla Mendes', 'Diego Rocha', 'Elaine Castro', 'Felipe Nunes', 'Gabriela Dias', 'Heitor Campos', 'Isabela Martins', 'João Ferreira', 'Larissa Gomes', 'Mateus Barros'];
+    const funcs = nomes.map((nome, i) => ({ id: i + 1, nome, curto: nome.split(' ')[0] }));
+    const folgas = [{ id: 1, data: '2026-12-08' }, { id: 2, data: '2026-12-18' }, { id: 3, data: '2026-12-18' }, { id: 4, data: '2026-12-18' }, { id: 5, data: '2026-12-18' }, { id: 7, data: '2026-12-25' }];
+    const livres = (ps) => ps.filter((p) => p.id == null).length;
+    const a = tentativa(ANO, MES, funcs, folgas, 5, true); const b = tentativa(ANO, MES, funcs, folgas, 6, false);
+    const plantoes = livres(a) <= livres(b) ? a : b;
+    return { TURNOS, TL, TC, SEMANA_CURTA, ANO, MES, funcs, folgas, plantoes, dias: diasDoMes(ANO, MES), diaSemana };
+  })();
+
+  constructor(props) { super(props); this.state = { destaque: 0 }; }
+  base() {
+    const D = Component.D; const s = this.state; const accent = this.props.accent || '#C2185B';
+    const nLivres = D.plantoes.filter((p) => p.id == null).length;
+    return {
+      D, s, accent,
+      resumo: D.funcs.length + ' funcionários ativos · ' + (D.plantoes.length - nLivres) + ' plantões · ' + nLivres + (nLivres === 1 ? ' vaga livre' : ' vagas livres'),
+      chips: [{ id: 0, nome: 'Ninguém' }].concat(D.funcs.map((f) => ({ id: f.id, nome: f.curto }))).map((x) => ({
+        nome: x.nome, sel: s.destaque === x.id ? 'true' : 'false', pick: () => this.setState({ destaque: x.id }),
+        style: s.destaque === x.id ? 'background: ' + accent + '; color: #FFFFFF; border: 1.5px solid ' + accent : 'background: #FFFFFF; color: #1F1A1D; border: 1.5px solid #8C7F86'
+      }))
+    };
+  }
+  renderVals() {
+    const out = this.base(); const { D, s, accent } = out;
+    const fds = (d) => { const w = D.diaSemana(d); return w === 0 || w === 6; };
+    const mapa = {}; D.plantoes.forEach((p) => { if (p.id != null) mapa[p.id + '|' + p.data] = p.turno; });
+    const folga = new Set(D.folgas.map((f) => f.id + '|' + f.data));
+    const cor = { MANHA: ['#FEF3C7', '#92400E'], TARDE: ['#E0F2FE', '#075985'], NOITE: ['#E0E7FF', '#3730A3'] };
+    const cab = D.dias.map((d) => ({ num: String(Number(d.slice(8))), sem: D.SEMANA_CURTA[D.diaSemana(d)].charAt(0).toUpperCase(), style: fds(d) ? 'background: #F6F1F4' : '' }));
+    const linhas = D.funcs.map((f) => {
+      const dest = s.destaque === f.id; let total = 0;
+      const cels = D.dias.map((d) => {
+        const tn = mapa[f.id + '|' + d]; const fo = folga.has(f.id + '|' + d); if (tn) total++;
+        const c = tn ? cor[tn] : null;
+        return { t: tn ? D.TC[tn] : fo ? 'F' : '', aria: Number(d.slice(8)) + '/12: ' + (tn ? D.TL[tn] : fo ? 'folga aprovada' : 'sem plantão'),
+          tdStyle: fds(d) && !dest ? 'background: #F6F1F4' : '',
+          style: c ? 'background: ' + c[0] + '; color: ' + c[1] : fo ? 'border: 1.5px dashed #8C7F86; color: #655A61' : '' };
+      });
+      return { nome: f.nome, cels, total: String(total),
+        trStyle: dest ? 'background: ' + accent + '14; outline: 2px solid ' + accent + '; outline-offset: -2px' : 'border-top: 1px solid #F3ECF0',
+        thStyle: dest ? 'background: ' + accent + '; color: #FFFFFF' : 'background: #FFFFFF' };
+    });
+    const livres = D.dias.map((d) => { const n = D.plantoes.filter((p) => p.data === d && p.id == null).length; return { t: n ? String(n) : '', style: n ? 'background: #FFF4E5; color: #9A3412' : '' }; });
+    return Object.assign(out, { cab, linhas, livres, livresTot: String(D.plantoes.filter((p) => p.id == null).length) });
+  }
+}
+</script>
+</body>
+</html>

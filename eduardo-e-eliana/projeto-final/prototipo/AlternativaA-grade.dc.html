@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alternativa A: grade mensal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FFFFFF; color: #1F1A1D; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 1.75em 2em 2.5em; display: flex; flex-direction: column; gap: 1em">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1em">
+<div>
+<p style="margin: 0; font-size: 0.8125em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: {{accent}}">Alternativa A · grade mensal</p>
+<h1 style="margin: 0.125em 0 0; font-size: 1.625em; line-height: 1.2">Escala de dezembro de 2026 · Central Paulista</h1>
+<p style="margin: 0.25em 0 0; color: #655A61; max-width: 52em">Cada dia do calendário mostra quem está em cada turno. Bom para responder "quem trabalha no dia X?".</p>
+</div>
+<p style="margin: 0; font-size: 0.875em; color: #655A61">{{resumo}}</p>
+</header>
+<div role="group" aria-label="Destacar funcionário" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.375em">
+<span style="font-size: 0.875em; font-weight: 600; margin-right: 0.25em">Destacar:</span>
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="13">
+<button type="button" onClick="{{ch.pick}}" aria-pressed="{{ch.sel}}" style="min-height: 36px; padding: 0 0.875em; border-radius: 999px; font-size: 0.875em; font-weight: 600; {{ch.style}}">{{ch.nome}}</button>
+</sc-for>
+</div>
+<div style="border: 1px solid #EDE3E8; border-radius: 1.25em; padding: 0.75em">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375em; margin-bottom: 0.375em">
+<sc-for list="{{semana}}" as="w" hint-placeholder-count="7"><div style="text-align: center; font-size: 0.75em; font-weight: 700; color: #655A61; text-transform: uppercase; letter-spacing: 0.04em">{{w.t}}</div></sc-for>
+</div>
+<ol aria-label="Dias de dezembro" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375em">
+<sc-for list="{{celulas}}" as="d" hint-placeholder-count="35">
+<sc-if value="{{d.vazio}}" hint-placeholder-val="{{false}}"><li aria-hidden="true"></li></sc-if>
+<sc-if value="{{d.dia}}" hint-placeholder-val="{{true}}">
+<li aria-label="{{d.aria}}" style="min-height: 8.75em; padding: 0.4375em 0.5em; border-radius: 0.875em; display: flex; flex-direction: column; gap: 0.1875em; {{d.style}}">
+<span style="font-weight: 700; font-size: 0.875em">{{d.num}}</span>
+<sc-for list="{{d.turnos}}" as="t" hint-placeholder-count="3">
+<p style="margin: 0; font-size: 0.71875em; line-height: 1.35"><span style="display: inline-block; width: 1.5em; font-weight: 700; color: #655A61">{{t.c}}</span><sc-for list="{{t.pessoas}}" as="p" hint-placeholder-count="3"><span style="{{p.style}}">{{p.nome}}</span><span style="color: #B5A9B0">{{p.sep}}</span></sc-for><sc-if value="{{t.temLivre}}" hint-placeholder-val="{{false}}"><span style="font-weight: 700; color: #9A3412">{{t.livreTxt}}</span></sc-if></p>
+</sc-for>
+</li>
+</sc-if>
+</sc-for>
+</ol>
+<p style="margin: 0.75em 0 0; font-size: 0.8125em; color: #655A61">M = manhã · T = tarde · N = noite. Dias com borda laranja têm vaga livre.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2185B","options":["#C2185B","#BE185D","#AD1457","#9D174D"]},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  static D = (function () {
+    const TURNOS = ['MANHA', 'TARDE', 'NOITE'];
+    const TL = { MANHA: 'Manhã', TARDE: 'Tarde', NOITE: 'Noite' };
+    const TC = { MANHA: 'M', TARDE: 'T', NOITE: 'N' };
+    const SEMANA_CURTA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    const pad = (n) => String(n).padStart(2, '0');
+    const dataStr = (a, m, d) => a + '-' + pad(m) + '-' + pad(d);
+    const diasDoMes = (a, m) => { const n = new Date(Date.UTC(a, m, 0)).getUTCDate(); const r = []; for (let i = 1; i <= n; i++) r.push(dataStr(a, m, i)); return r; };
+    const diaSemana = (s) => { const p = s.split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); };
+    // Mesma regra do Main.dc.html (D6): tentativa com teto 5 e com teto 6; vale a que deixa menos vagas livres.
+    const tentativa = (ano, mes, funcs, folgas, teto, mais) => {
+      const folga = new Set(folgas.map((f) => f.id + '|' + f.data)); const qtd = {}; const seg = {}; const ps = [];
+      funcs.forEach((f) => { qtd[f.id] = 0; seg[f.id] = 0; });
+      diasDoMes(ano, mes).forEach((data) => {
+        const noDia = new Set();
+        TURNOS.forEach((turno) => {
+          const disp = funcs.filter((f) => !folga.has(f.id + '|' + data) && !noDia.has(f.id) && seg[f.id] < teto)
+            .sort((a, b) => qtd[a.id] - qtd[b.id] || (mais ? seg[b.id] - seg[a.id] : seg[a.id] - seg[b.id]) || a.id - b.id);
+          for (let v = 0; v < 3; v++) { const f = disp[v]; if (f) { noDia.add(f.id); qtd[f.id]++; } ps.push({ data, turno, id: f ? f.id : null }); }
+        });
+        funcs.forEach((f) => { seg[f.id] = noDia.has(f.id) ? seg[f.id] + 1 : 0; });
+      });
+      return ps;
+    };
+    const ANO = 2026; const MES = 12;
+    const nomes = ['Ana Souza', 'Bruno Lima', 'Carla Mendes', 'Diego Rocha', 'Elaine Castro', 'Felipe Nunes', 'Gabriela Dias', 'Heitor Campos', 'Isabela Martins', 'João Ferreira', 'Larissa Gomes', 'Mateus Barros'];
+    const funcs = nomes.map((nome, i) => ({ id: i + 1, nome, curto: nome.split(' ')[0] }));
+    const folgas = [{ id: 1, data: '2026-12-08' }, { id: 2, data: '2026-12-18' }, { id: 3, data: '2026-12-18' }, { id: 4, data: '2026-12-18' }, { id: 5, data: '2026-12-18' }, { id: 7, data: '2026-12-25' }];
+    const livres = (ps) => ps.filter((p) => p.id == null).length;
+    const a = tentativa(ANO, MES, funcs, folgas, 5, true); const b = tentativa(ANO, MES, funcs, folgas, 6, false);
+    const plantoes = livres(a) <= livres(b) ? a : b;
+    return { TURNOS, TL, TC, SEMANA_CURTA, ANO, MES, funcs, folgas, plantoes, dias: diasDoMes(ANO, MES), diaSemana };
+  })();
+
+  constructor(props) { super(props); this.state = { destaque: 0 }; }
+  base() {
+    const D = Component.D; const s = this.state; const accent = this.props.accent || '#C2185B';
+    const nLivres = D.plantoes.filter((p) => p.id == null).length;
+    return {
+      D, s, accent,
+      resumo: D.funcs.length + ' funcionários ativos · ' + (D.plantoes.length - nLivres) + ' plantões · ' + nLivres + (nLivres === 1 ? ' vaga livre' : ' vagas livres'),
+      chips: [{ id: 0, nome: 'Ninguém' }].concat(D.funcs.map((f) => ({ id: f.id, nome: f.curto }))).map((x) => ({
+        nome: x.nome, sel: s.destaque === x.id ? 'true' : 'false', pick: () => this.setState({ destaque: x.id }),
+        style: s.destaque === x.id ? 'background: ' + accent + '; color: #FFFFFF; border: 1.5px solid ' + accent : 'background: #FFFFFF; color: #1F1A1D; border: 1.5px solid #8C7F86'
+      }))
+    };
+  }
+  renderVals() {
+    const out = this.base(); const { D, s, accent } = out;
+    const nome = {}; D.funcs.forEach((f) => { nome[f.id] = f.curto; });
+    const porDia = {}; D.plantoes.forEach((p) => { (porDia[p.data] = porDia[p.data] || []).push(p); });
+    const celulas = [];
+    for (let i = 0; i < D.diaSemana(D.dias[0]); i++) celulas.push({ vazio: true, dia: false });
+    D.dias.forEach((d) => {
+      const ps = porDia[d] || []; const nLiv = ps.filter((p) => p.id == null).length;
+      const temDestaque = s.destaque && ps.some((p) => p.id === s.destaque);
+      const turnos = D.TURNOS.map((tn) => {
+        const t = ps.filter((p) => p.turno === tn); const oc = t.filter((p) => p.id != null); const lv = t.length - oc.length;
+        return { c: D.TC[tn], temLivre: lv > 0, livreTxt: (oc.length ? ' · ' : '') + lv + (lv === 1 ? ' livre' : ' livres'),
+          pessoas: oc.map((p, i) => ({ nome: nome[p.id], sep: i < oc.length - 1 ? ' · ' : '',
+            style: p.id === s.destaque ? 'font-weight: 700; color: #FFFFFF; background: ' + accent + '; border-radius: 4px; padding: 0 3px' : '' })) };
+      });
+      const aria = Number(d.slice(8)) + ' de dezembro: ' + D.TURNOS.map((tn) => D.TL[tn] + ' ' + ps.filter((p) => p.turno === tn && p.id != null).map((p) => nome[p.id]).join(', ')).join('; ') + (nLiv ? '; ' + nLiv + ' vagas livres' : '');
+      celulas.push({ vazio: false, dia: true, num: String(Number(d.slice(8))), turnos, aria,
+        style: nLiv ? 'border: 1.5px solid #F7C58B; background: #FFF4E5' : temDestaque ? 'border: 1.5px solid ' + accent + '; background: ' + accent + '0D' : 'border: 1px solid #EDE3E8; background: #FFFFFF' });
+    });
+    return Object.assign(out, { semana: D.SEMANA_CURTA.map((t) => ({ t })), celulas });
+  }
+}
+</script>
+</body>
+</html>

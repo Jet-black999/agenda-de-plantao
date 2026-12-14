@@ -22,13 +22,14 @@ button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .btn-p{transition:filter .15s}.btn-p:hover{filter:brightness(.9)}
 .btn-s:hover,.row:hover{background:#FDF2F7!important}
-.day{transition:border-color .15s}.day:hover{border-color:#C2185B!important}
+.dia-btn{border:1px solid transparent;background:transparent;transition:border-color .15s}.dia-btn:hover{border-color:#C2185B!important}
+@keyframes gira{to{transform:rotate(360deg)}}.spin{animation:gira .9s linear infinite}
+@keyframes pulsa{50%{opacity:.45}}.skel{animation:pulsa 1.4s ease-in-out infinite}
 h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-0.01em}
 @media (max-width:760px){
 .side{flex-direction:row!important;overflow-x:auto;padding:8px 12px!important;border-right:0!important;border-bottom:1px solid #EDE3E8}
 .side button{flex:0 0 auto;width:auto!important}
 .cal-detail,.hide-sm{display:none!important}.only-sm{display:inline}
-.day{min-height:3.4em!important;padding:0.3em!important}
 .main-pad{padding:1.25em 1em 3em!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -38,8 +39,21 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 <a href="#conteudo" class="skip">Pular para o conteúdo</a>
 
 <sc-if value="{{isLogin}}" hint-placeholder-val="{{true}}">
-<main id="conteudo" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2em 1em; background: {{c.soft}}">
-<div style="width: 100%; max-width: 27em; display: flex; flex-direction: column; gap: 1.25em">
+<main id="conteudo" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 3em; padding: 3em 1.5em; background: {{c.soft}}">
+<div style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 1.5em; padding: 1.75em; display: flex; flex-direction: column; gap: 1.5em; width: 100%; max-width: 27em; align-self: stretch; border-style: solid">
+<div>
+<h2 style="margin: 0; font-size: 1em">Acesso de demonstração</h2>
+<p style="margin: 0.5em 0 0; font-size: 0.875em; color: {{c.muted}}">Escolha um perfil para entrar. A senha de todos é 1234.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, 1fr)); gap: 0.875em">
+<sc-for list="{{demos}}" as="dm" hint-placeholder-count="4">
+<button type="button" class="btn-s" onClick="{{dm.go}}" style="min-height: 44px; padding: 0.875em 1em; border: 1px solid {{c.border}}; border-radius: 1em; background: #FFFFFF; text-align: left; display: flex; flex-direction: column; gap: 0.25em">
+<span style="font-weight: 700">{{dm.label}}</span>
+<span style="font-size: 0.8125em; color: {{c.muted}}">{{dm.sub}}</span>
+</button>
+</sc-for>
+</div>
+</div><div style="width: 100%; max-width: 27em; display: flex; flex-direction: column; gap: 1.75em">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 1em; flex-wrap: wrap">
 <div style="display: flex; align-items: center; gap: 0.625em">
 <span style="width: 2.5em; height: 2.5em; border-radius: 0.875em; background: {{c.accent}}; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4"></path></svg></span>
@@ -51,17 +65,17 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 <button type="button" class="btn-s" onClick="{{toggleContraste}}" aria-pressed="{{contrasteStr}}" aria-label="Alto contraste" style="min-width: 44px; min-height: 44px; border: 1px solid {{c.border}}; border-radius: 0.75em; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg></button>
 </div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 1.5em; padding: 2em 1.75em; box-shadow: 0 12px 40px rgba(31,26,29,0.06); display: flex; flex-direction: column; gap: 1.25em">
+<div style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 1.5em; padding: 2.25em 2em; box-shadow: 0 12px 40px rgba(31,26,29,0.06); display: flex; flex-direction: column; gap: 1.75em">
 <div>
 <h1 style="margin: 0; font-size: 1.75em; line-height: 1.2">Boas-vindas!</h1>
-<p style="margin: 0.375em 0 0; color: {{c.muted}}">Entre para ver a escala de plantões da sua unidade.</p>
+<p style="margin: 0.625em 0 0; color: {{c.muted}}">Entre para ver a escala de plantões da sua unidade.</p>
 </div>
-<form onSubmit="{{entrar}}" style="display: flex; flex-direction: column; gap: 1em">
-<div style="display: flex; flex-direction: column; gap: 0.375em">
+<form onSubmit="{{entrar}}" style="display: flex; flex-direction: column; gap: 1.5em">
+<div style="display: flex; flex-direction: column; gap: 0.5em">
 <label for="lg-usuario" style="font-weight: 600; font-size: 0.9375em">Usuário</label>
 <input id="lg-usuario" value="{{lgUsuario}}" onChange="{{onLgUsuario}}" aria-invalid="{{lgInv}}" aria-describedby="lg-erro" style="width: 100%; height: 3em; padding: 0 1em; border: 1.5px solid {{c.inputBorder}}; border-radius: 0.875em; background: #FFFFFF; font-size: 1em">
 </div>
-<div style="display: flex; flex-direction: column; gap: 0.375em">
+<div style="display: flex; flex-direction: column; gap: 0.5em">
 <label for="lg-senha" style="font-weight: 600; font-size: 0.9375em">Senha</label>
 <div style="position: relative">
 <input id="lg-senha" type="{{senhaTipo}}" value="{{lgSenha}}" onChange="{{onLgSenha}}" aria-invalid="{{lgInv}}" aria-describedby="lg-erro" style="width: 100%; height: 3em; padding: 0 3.5em 0 1em; border: 1.5px solid {{c.inputBorder}}; border-radius: 0.875em; background: #FFFFFF; font-size: 1em">
@@ -69,23 +83,10 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 </div>
 </div>
 <sc-if value="{{temLgErro}}" hint-placeholder-val="{{false}}"><p id="lg-erro" role="alert" style="margin: 0; padding: 0.625em 0.875em; border-radius: 0.75em; background: {{c.erroBg}}; color: {{c.erro}}; font-weight: 600; font-size: 0.9375em">{{lgErro}}</p></sc-if>
-<button type="submit" class="btn-p" style="min-height: 3.25em; border: 0; border-radius: 0.875em; background: {{c.accent}}; color: #FFFFFF; font-weight: 700; font-size: 1em">Entrar</button>
+<button type="submit" class="btn-p" style="margin-top: 0.25em; min-height: 3.25em; border: 0; border-radius: 0.875em; background: {{c.accent}}; color: #FFFFFF; font-weight: 700; font-size: 1em">Entrar</button>
 </form>
 </div>
-<div style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 1.5em; padding: 1.25em; display: flex; flex-direction: column; gap: 0.75em">
-<div>
-<h2 style="margin: 0; font-size: 1em">Acesso de demonstração</h2>
-<p style="margin: 0.125em 0 0; font-size: 0.875em; color: {{c.muted}}">Escolha um perfil para entrar. A senha de todos é 1234.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, 1fr)); gap: 0.5em">
-<sc-for list="{{demos}}" as="dm" hint-placeholder-count="4">
-<button type="button" class="btn-s" onClick="{{dm.go}}" style="min-height: 44px; padding: 0.625em 0.875em; border: 1px solid {{c.border}}; border-radius: 1em; background: #FFFFFF; text-align: left; display: flex; flex-direction: column; gap: 0.125em">
-<span style="font-weight: 700">{{dm.label}}</span>
-<span style="font-size: 0.8125em; color: {{c.muted}}">{{dm.sub}}</span>
-</button>
-</sc-for>
-</div>
-</div>
+
 </div>
 </main>
 </sc-if>
@@ -131,7 +132,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 <h1 style="margin: 0.125em 0 0; font-size: 1.75em; line-height: 1.2">Escala de plantões</h1>
 </div>
 <sc-if value="{{esc.mostraGerar}}" hint-placeholder-val="{{true}}">
-<button type="button" class="btn-p" onClick="{{esc.gerar}}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 0.5em; padding: 0 1.25em; border: 0; border-radius: 0.875em; background: {{c.accent}}; color: #FFFFFF; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg>{{esc.gerarLabel}}</button>
+<button type="button" class="btn-p" onClick="{{esc.gerar}}" disabled="{{esc.gerarDis}}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 0.5em; padding: 0 1.25em; border: 0; border-radius: 0.875em; background: {{c.accent}}; color: #FFFFFF; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg>{{esc.gerarLabel}}</button>
 </sc-if>
 </div>
 <sc-if value="{{esc.isAdmin}}" hint-placeholder-val="{{false}}">
@@ -153,6 +154,34 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 <p style="margin: 0; font-size: 0.9375em">{{esc.bannerTxt}}</p>
 </div>
 </sc-if>
+<sc-if value="{{esc.temErro}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 0.875em; align-items: flex-start; padding: 1em 1.125em; border-radius: 1.25em; background: {{c.erroBg}}; border: 1px solid {{c.erro}}; color: {{c.text}}">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.erro}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.5em">
+<h2 style="margin: 0; font-size: 1.0625em; color: {{c.erro}}">{{esc.erroTitulo}}</h2>
+<p style="margin: 0; font-size: 0.9375em">{{esc.erroTxt}}</p>
+<p style="margin: 0; font-size: 0.875em; color: {{c.muted}}">{{esc.erroMantida}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 0.25em">
+<button type="button" class="btn-p" onClick="{{esc.tentarDeNovo}}" style="min-height: 44px; padding: 0 1.25em; border: 0; border-radius: 0.875em; background: {{c.accent}}; color: #FFFFFF; font-weight: 700">Tentar de novo</button>
+<button type="button" class="btn-s" onClick="{{esc.fecharErro}}" style="min-height: 44px; padding: 0 1.25em; border: 1.5px solid {{c.inputBorder}}; border-radius: 0.875em; background: #FFFFFF; font-weight: 700">Fechar</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{esc.gerando}}" hint-placeholder-val="{{false}}">
+<div role="status" aria-live="polite" aria-busy="true" style="display: flex; flex-direction: column; gap: 1em; border: 1px solid {{c.border}}; border-radius: 1.25em; padding: 1.25em">
+<div style="display: flex; align-items: center; gap: 0.875em">
+<span class="spin" aria-hidden="true" style="flex: none; width: 2em; height: 2em; border-radius: 999px; border: 3px solid {{c.softBorder}}; border-top-color: {{c.accent}}"></span>
+<div>
+<h2 style="margin: 0; font-size: 1.125em">{{esc.gerandoTitulo}}</h2>
+<p style="margin: 0.125em 0 0; font-size: 0.875em; color: {{c.muted}}">{{esc.gerandoTxt}}</p>
+</div>
+</div>
+<div aria-hidden="true" style="display: flex; flex-direction: column; gap: 0.375em">
+<sc-for list="{{esc.skel}}" as="sk" hint-placeholder-count="8"><div class="skel" style="height: 2.25em; border-radius: 0.625em; background: {{c.soft}}; animation-delay: {{sk.atraso}}"></div></sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{esc.semEscala}}" hint-placeholder-val="{{false}}">
 <div style="border: 1.5px dashed {{c.softBorder}}; border-radius: 1.5em; padding: 2.5em 1.5em; background: {{c.soft}}; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75em">
 <span style="width: 4em; height: 4em; border-radius: 999px; background: #FFFFFF; color: {{c.accent}}; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg></span>
@@ -172,36 +201,53 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 </li>
 </sc-for>
 </ul>
-<div style="display: flex; flex-wrap: wrap; gap: 1.25em; align-items: flex-start">
-<div style="flex: 999 1 30em; min-width: 0; border: 1px solid {{c.border}}; border-radius: 1.25em; padding: 0.875em">
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375em; margin-bottom: 0.375em">
-<sc-for list="{{esc.semana}}" as="w" hint-placeholder-count="7"><div style="text-align: center; font-size: 0.75em; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.04em">{{w.t}}</div></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 0.625em; align-items: center">
+<div style="flex: 1 1 18em; max-width: 30em; position: relative">
+<label for="esc-busca" class="sr">{{esc.buscaLabel}}</label>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 0.875em; top: 50%; transform: translateY(-50%)"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+<input id="esc-busca" type="search" placeholder="{{esc.buscaLabel}}" value="{{esc.busca}}" onChange="{{esc.onBusca}}" style="width: 100%; height: 2.875em; padding: 0 1em 0 2.625em; border: 1.5px solid {{c.inputBorder}}; border-radius: 999px; background: #FFFFFF; font-size: 1em">
 </div>
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375em">
-<sc-for list="{{esc.celulas}}" as="d" hint-placeholder-count="35">
-<sc-if value="{{d.vazio}}" hint-placeholder-val="{{false}}"><div aria-hidden="true"></div></sc-if>
-<sc-if value="{{d.dia}}" hint-placeholder-val="{{true}}">
-<button type="button" class="day" onClick="{{d.pick}}" aria-label="{{d.aria}}" aria-pressed="{{d.sel}}" style="width: 100%; min-height: 5em; display: flex; flex-direction: column; align-items: flex-start; gap: 0.25em; padding: 0.4375em; border-radius: 0.875em; text-align: left; overflow: hidden; {{d.style}}">
-<span style="width: 1.75em; height: 1.75em; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875em; {{d.numStyle}}">{{d.num}}</span>
-<sc-if value="{{d.temMeu}}" hint-placeholder-val="{{false}}"><span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.0625em 0.5em; border-radius: 999px; font-size: 0.6875em; font-weight: 700; {{d.meuStyle}}"><span class="cal-detail">{{d.meu}}</span><span class="only-sm">{{d.meuCurto}}</span></span></sc-if>
-<sc-if value="{{d.incompleto}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 0.25em; font-size: 0.75em; font-weight: 700; color: {{c.warnText}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span class="cal-detail">{{d.faltaTxt}}</span></span></sc-if>
-<sc-if value="{{d.completo}}" hint-placeholder-val="{{true}}"><span class="cal-detail" style="display: inline-flex; align-items: center; gap: 0.25em; font-size: 0.75em; font-weight: 600; color: {{c.okText}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>9/9</span></sc-if>
-</button>
-</sc-if>
+<button type="button" onClick="{{esc.limparBusca}}" aria-pressed="{{esc.todosSel}}" style="min-height: 44px; padding: 0 1em; border-radius: 999px; font-weight: 600; font-size: 0.875em; {{esc.todosStyle}}">Todos</button>
+<p aria-live="polite" style="margin: 0; font-size: 0.875em; color: {{c.muted}}">{{esc.contagem}}</p>
+</div>
+<div style="border: 1px solid {{c.border}}; border-radius: 1.25em; overflow-x: auto">
+<table class="esc-tab" style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8125em">
+<caption class="sr">{{esc.tabCaption}}</caption>
+<thead>
+<tr>
+<th scope="col" style="position: sticky; left: 0; z-index: 1; background: #FFFFFF; text-align: left; padding: 0.5em 0.75em; min-width: 10em; border-bottom: 1px solid {{c.border}}">Funcionário</th>
+<sc-for list="{{esc.cab}}" as="h" hint-placeholder-count="31"><th scope="col" style="padding: 0.25em 0.0625em; border-bottom: 1px solid {{c.border}}; {{h.thStyle}}"><button type="button" class="dia-btn" onClick="{{h.pick}}" aria-label="{{h.aria}}" aria-pressed="{{h.sel}}" style="width: 1.875em; min-height: 44px; margin: 0 auto; padding: 0; border-radius: 0.625em; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; {{h.style}}"><span style="font-size: 0.75em; font-weight: 600">{{h.sem}}</span>{{h.num}}</button></th></sc-for>
+<th scope="col" style="padding: 0.5em 0.75em; text-align: right; border-bottom: 1px solid {{c.border}}">Plantões</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{esc.linhas}}" as="l" hint-placeholder-count="12">
+<tr>
+<th scope="row" style="position: sticky; left: 0; z-index: 1; text-align: left; font-weight: 600; padding: 0.375em 0.75em; white-space: nowrap; border-top: 1px solid {{c.border}}; {{l.thStyle}}">{{l.nome}}<sc-if value="{{l.voce}}" hint-placeholder-val="{{false}}"> <span style="padding: 0 0.5em; border-radius: 999px; background: {{c.accent}}; color: #FFFFFF; font-size: 0.75em; font-weight: 700">Você</span></sc-if><sc-if value="{{l.inativo}}" hint-placeholder-val="{{false}}"> <span style="font-size: 0.75em; font-weight: 400; color: {{c.muted}}">desativado</span></sc-if></th>
+<sc-for list="{{l.cels}}" as="ce" hint-placeholder-count="31"><td style="text-align: center; padding: 0.25em 0.0625em; border-top: 1px solid {{c.border}}; {{ce.tdStyle}}"><span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 1.625em; height: 1.75em; border-radius: 0.4375em; font-weight: 700; {{ce.style}}">{{ce.t}}</span><span class="sr">{{ce.aria}}</span></td></sc-for>
+<td style="text-align: right; padding: 0.375em 0.75em; font-weight: 700; border-top: 1px solid {{c.border}}">{{l.total}}</td>
+</tr>
 </sc-for>
+<sc-if value="{{esc.semResultado}}" hint-placeholder-val="{{false}}">
+<tr><td colspan="40" style="padding: 1.5em 0.75em; color: {{c.muted}}; border-top: 1px solid {{c.border}}">{{esc.semResultadoTxt}}</td></tr>
+</sc-if>
+</tbody>
+<tfoot>
+<tr>
+<th scope="row" style="position: sticky; left: 0; z-index: 1; background: {{c.warnBg}}; text-align: left; padding: 0.5em 0.75em; color: {{c.warnText}}; border-top: 1px solid {{c.border}}">Vagas livres</th>
+<sc-for list="{{esc.livres}}" as="vl" hint-placeholder-count="31"><td style="text-align: center; padding: 0.5em 0; font-weight: 700; border-top: 1px solid {{c.border}}; {{vl.style}}">{{vl.t}}</td></sc-for>
+<td style="text-align: right; padding: 0.5em 0.75em; font-weight: 700; color: {{c.warnText}}; border-top: 1px solid {{c.border}}">{{esc.livresTot}}</td>
+</tr>
+</tfoot>
+</table>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 0.5em 1.25em; margin-top: 0.875em; font-size: 0.8125em; color: {{c.muted}}">
-<span style="display: inline-flex; align-items: center; gap: 0.375em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.okText}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Turnos completos</span>
-<span style="display: inline-flex; align-items: center; gap: 0.375em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.warnText}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>Vagas livres</span>
-<span style="display: inline-flex; align-items: center; gap: 0.375em"><span aria-hidden="true" style="width: 1.25em; height: 1.25em; border-radius: 999px; background: {{c.accent}}"></span>Hoje</span>
-<sc-if value="{{esc.isFunc}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 0.375em"><span aria-hidden="true" style="padding: 0 0.5em; border-radius: 999px; background: {{c.accent}}; color: #FFFFFF; font-weight: 700; font-size: 0.85em">Manhã</span>Seu turno</span></sc-if>
-</div>
-</div>
-<section aria-labelledby="dia-titulo" style="flex: 1 1 19em; min-width: 0; display: flex; flex-direction: column; gap: 0.75em">
+<p style="margin: 0; font-size: 0.8125em; color: {{c.muted}}">M = manhã · T = tarde · N = noite · F = folga aprovada · em branco = sem plantão. Fins de semana sombreados. Clique no dia, no topo da coluna, para ver os turnos abaixo.</p>
+<section aria-labelledby="dia-titulo" style="display: flex; flex-direction: column; gap: 0.75em">
 <div>
 <h2 id="dia-titulo" tabindex="-1" style="margin: 0; font-size: 1.125em">{{dia.titulo}}</h2>
 <p style="margin: 0.125em 0 0; color: {{c.muted}}; font-size: 0.875em">{{dia.resumo}}</p>
 </div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 0.75em; align-items: start">
 <sc-for list="{{dia.turnos}}" as="t" hint-placeholder-count="3">
 <div style="border: 1px solid {{t.borda}}; background: {{t.fundo}}; border-radius: 1.125em; padding: 0.875em 1em; display: flex; flex-direction: column; gap: 0.625em">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5em">
@@ -227,6 +273,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 <sc-if value="{{t.incompleto}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 0.875em; font-weight: 600; color: {{c.warnText}}">{{t.faltaTxt}}</p></sc-if>
 </div>
 </sc-for>
+</div>
 <sc-if value="{{dia.temFora}}" hint-placeholder-val="{{true}}">
 <div>
 <h3 style="margin: 0 0 0.5em; font-size: 0.875em; color: {{c.muted}}">Sem plantão neste dia</h3>
@@ -236,7 +283,6 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 </div>
 </sc-if>
 </section>
-</div>
 </sc-if>
 </div>
 </sc-if>
@@ -588,7 +634,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2185B","options":["#C2185B","#BE185D","#AD1457","#9D174D"]},"$preview":{"width":1440,"height":1000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2185B","options":["#C2185B","#BE185D","#AD1457","#9D174D"]},"geracao":{"editor":"enum","options":["sucesso","falha"],"default":"sucesso"},"$preview":{"width":1440,"height":1500}}'>
 class Component extends DCLogic {
   static L = (function () {
     const TURNOS = ['MANHA', 'TARDE', 'NOITE'];
@@ -674,6 +720,22 @@ class Component extends DCLogic {
       const livres = (ps) => ps.filter((p) => p.status === 'LIVRE').length;
       const a = tentativa(entrada, 5, true); const b = tentativa(entrada, 6, false);
       return { plantoes: livres(a) <= livres(b) ? a : b };
+    };
+
+    // Confere a escala contra as regras antes de salvar: 9 vagas por dia (RN1), uma vaga por
+    // pessoa por dia (RN2), nada em folga aprovada (RN3) e no máximo 6 dias seguidos (RN4).
+    const validarEscala = ({ ano, mes, folgasAprovadas }, plantoes) => {
+      const dias = diasDoMes(ano, mes);
+      if (!Array.isArray(plantoes) || plantoes.length !== dias.length * 9) return false;
+      const folga = new Set((folgasAprovadas || []).map((f) => f.funcionarioId + '|' + f.data));
+      const noDia = new Set(); const trab = {};
+      for (const p of plantoes) {
+        if (p.funcionarioId == null) continue;
+        const k = p.funcionarioId + '|' + p.data;
+        if (noDia.has(k) || folga.has(k)) return false;
+        noDia.add(k); (trab[p.funcionarioId] = trab[p.funcionarioId] || new Set()).add(p.data);
+      }
+      return Object.keys(trab).every((id) => { let seg = 0; return dias.every((d) => { seg = trab[id].has(d) ? seg + 1 : 0; return seg <= 6; }); });
     };
 
     const mapaTrabalho = (plantoes) => { const m = {}; plantoes.forEach((p) => { if (p.funcionarioId != null) (m[p.funcionarioId] = m[p.funcionarioId] || new Set()).add(p.data); }); return m; };
@@ -765,7 +827,7 @@ class Component extends DCLogic {
 
     return { TURNOS, TURNO_LABEL, MOTIVO, MESES, SEMANA, SEMANA_CURTA, I, pad, dataStr, addDias, diffDias, diaSemana, diasDoMes, hojeBrasilia,
       podePedirFolga, fmtBR, fmtCurto, fmtLongo, cap, dig, cpfValido, cpfCompletar, mascaraCPF, mascaraTel, emailValido, semAcento, iniciais,
-      avatar, gerarEscala, ajustarDia, pode, seed };
+      avatar, gerarEscala, validarEscala, ajustarDia, pode, seed };
   })();
 
   constructor(props) {
@@ -777,12 +839,13 @@ class Component extends DCLogic {
       db: L.seed(hoje), hoje, userId: null, tela: 'escala', ano: p[0], mes: p[1], unidadeSel: 1, diaSel: hoje,
       lgUsuario: '', lgSenha: '', lgErro: '', verSenha: false, modal: null, toast: null, fonte: 16, contraste: false,
       pfData: '', pfErro: '', folTab: 'pendentes', cfUsuario: null, cfData: '', cfErro: '',
-      busca: '', filtroStatus: 'ATIVOS', filtroUnidade: 0, filtroPerfil: 'TODOS', form: null, formErros: {}, uForm: null
+      busca: '', filtroStatus: 'ATIVOS', filtroUnidade: 0, filtroPerfil: 'TODOS', form: null, formErros: {}, uForm: null,
+      gerando: null, erroGeracao: null, escBusca: ''
     };
     this.dialogRef = (el) => { this._dlg = el || null; };
   }
 
-  componentWillUnmount() { clearTimeout(this._tt); }
+  componentWillUnmount() { clearTimeout(this._tt); clearTimeout(this._tg); }
 
   eu() { return this.state.db.usuarios.find((u) => u.id === this.state.userId) || null; }
   usuario(id) { return this.state.db.usuarios.find((u) => u.id === id) || null; }
@@ -816,10 +879,10 @@ class Component extends DCLogic {
   logar(u) {
     const p = this.state.hoje.split('-').map(Number);
     this.setState({ userId: u.id, tela: 'escala', ano: p[0], mes: p[1], diaSel: this.state.hoje, unidadeSel: u.unidadeId || 1,
-      lgErro: '', lgSenha: '', modal: null, folTab: 'pendentes', busca: '', filtroStatus: 'ATIVOS', filtroUnidade: 0, filtroPerfil: 'TODOS',
+      lgErro: '', lgSenha: '', modal: null, folTab: 'pendentes', busca: '', escBusca: '', filtroStatus: 'ATIVOS', filtroUnidade: 0, filtroPerfil: 'TODOS',
       pfErro: '', pfData: '', cfErro: '', cfData: '', cfUsuario: null });
   }
-  sair() { this.setState({ userId: null, lgUsuario: '', lgSenha: '', lgErro: '', modal: null, toast: null }); }
+  sair() { clearTimeout(this._tg); this.setState({ gerando: null, erroGeracao: null, userId: null, lgUsuario: '', lgSenha: '', lgErro: '', modal: null, toast: null }); }
 
   telasDe(u) {
     const I = Component.L.I; const t = [{ id: 'escala', label: 'Escala', icon: I.cal }];
@@ -856,18 +919,33 @@ class Component extends DCLogic {
     this.gerar(uid);
   }
   gerar(uidParam) {
-    const L = Component.L; const s = this.state; const u = this.eu();
+    const s = this.state; const u = this.eu();
     const uid = uidParam != null ? uidParam : this.unidadeEscala();
-    if (!L.pode(u, 'GERAR_ESCALA', { unidadeId: uid })) return this.recusada('você não pode gerar a escala desta unidade.');
-    const res = L.gerarEscala({ ano: s.ano, mes: s.mes, funcionarios: this.ativosDe(uid), folgasAprovadas: this.folgasAprovadasDe(uid) });
+    if (!Component.L.pode(u, 'GERAR_ESCALA', { unidadeId: uid })) return this.recusada('você não pode gerar a escala desta unidade.');
+    if (s.gerando) return false;
+    const alvo = { uid, ano: s.ano, mes: s.mes };
+    this.setState({ gerando: alvo, erroGeracao: null, modal: null });
+    clearTimeout(this._tg);
+    this._tg = setTimeout(() => this.concluirGeracao(alvo), 1500);
+    return true;
+  }
+  concluirGeracao(alvo) {
+    const L = Component.L; const s = this.state;
+    if (!s.gerando || s.gerando.uid !== alvo.uid || s.gerando.ano !== alvo.ano || s.gerando.mes !== alvo.mes) return;
+    const { uid, ano, mes } = alvo;
+    const entrada = { ano, mes, funcionarios: this.ativosDe(uid), folgasAprovadas: this.folgasAprovadasDe(uid) };
+    const res = L.gerarEscala(entrada);
+    if (this.props.geracao === 'falha' || !L.validarEscala(entrada, res.plantoes)) {
+      return this.setState({ gerando: null, erroGeracao: alvo });
+    }
     let hora = '';
     try { hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }); } catch (e) { hora = ''; }
-    const escala = { unidadeId: uid, ano: s.ano, mes: s.mes, geradaEm: L.fmtBR(s.hoje) + (hora ? ' às ' + hora : ''), plantoes: res.plantoes };
-    const escalas = s.db.escalas.filter((e) => !(e.unidadeId === uid && e.ano === s.ano && e.mes === s.mes)).concat([escala]);
+    const escala = { unidadeId: uid, ano, mes, geradaEm: L.fmtBR(s.hoje) + (hora ? ' às ' + hora : ''), plantoes: res.plantoes };
+    const escalas = s.db.escalas.filter((e) => !(e.unidadeId === uid && e.ano === ano && e.mes === mes)).concat([escala]);
     const livres = res.plantoes.filter((p) => p.status === 'LIVRE').length;
     const ocup = res.plantoes.length - livres;
-    this.setState({ db: Object.assign({}, s.db, { escalas }), modal: null });
-    this.avisar('Escala de ' + L.MESES[s.mes - 1] + ' gerada: ' + ocup + ' plantões preenchidos' + (livres ? ' e ' + livres + (livres === 1 ? ' vaga livre.' : ' vagas livres.') : ', nenhuma vaga livre.'), livres ? 'aviso' : 'ok');
+    this.setState({ db: Object.assign({}, s.db, { escalas }), gerando: null });
+    this.avisar('Escala de ' + L.MESES[mes - 1] + ' gerada: ' + ocup + ' plantões preenchidos' + (livres ? ' e ' + livres + (livres === 1 ? ' vaga livre.' : ' vagas livres.') : ', nenhuma vaga livre.'), livres ? 'aviso' : 'ok');
   }
 
   enviarPedido(e) {
@@ -1139,27 +1217,46 @@ class Component extends DCLogic {
       const dias = L.diasDoMes(s.ano, s.mes);
       const nomeMes = L.MESES[s.mes - 1];
       const porDia = {}; if (escala) escala.plantoes.forEach((p) => { (porDia[p.data] = porDia[p.data] || []).push(p); });
-      const celulas = [];
-      for (let i = 0; i < L.diaSemana(dias[0]); i++) celulas.push({ vazio: true, dia: false });
       let diasOk = 0; let turnosInc = 0; let livresTot = 0; let meus = 0; let proximo = null;
       dias.forEach((d) => {
         const ps = porDia[d] || []; const livres = ps.filter((p) => p.status === 'LIVRE').length;
         if (escala) { if (!livres) diasOk++; livresTot += livres; L.TURNOS.forEach((tn) => { if (ps.some((p) => p.turno === tn && p.status === 'LIVRE')) turnosInc++; }); }
         const meuP = isFun && escala ? ps.find((p) => p.funcionarioId === u.id) : null;
         if (meuP) { meus++; if (!proximo && d >= s.hoje) proximo = meuP; }
-        const sel = d === s.diaSel; const hoje = d === s.hoje; const inc = !!escala && livres > 0;
-        let aria = L.cap(L.fmtLongo(d)) + (hoje ? ', hoje' : '');
-        if (escala) aria += livres ? ', ' + livres + (livres === 1 ? ' vaga livre' : ' vagas livres') : ', todos os turnos completos';
-        if (isFun && escala) aria += meuP ? ', seu plantão: ' + L.TURNO_LABEL[meuP.turno] : ', você está de folga';
-        celulas.push({
-          vazio: false, dia: true, num: String(Number(d.slice(8))), aria, sel: sel ? 'true' : 'false',
-          pick: () => this.escolherDia(d), incompleto: inc, completo: !!escala && !livres, faltaTxt: livres + (livres === 1 ? ' vaga' : ' vagas'),
-          temMeu: isFun && !!escala, meu: meuP ? L.TURNO_LABEL[meuP.turno] : 'Folga', meuCurto: meuP ? L.TURNO_LABEL[meuP.turno].charAt(0) : 'F',
-          meuStyle: meuP ? 'background: ' + accent + '; color: #FFFFFF' : 'background: #F1ECEF; color: ' + c.muted,
-          style: sel ? 'border: 2px solid ' + accent + '; background: ' + c.soft : inc ? 'border: 1px solid ' + c.warnBorder + '; background: ' + c.warnBg : 'border: 1px solid ' + c.border + '; background: #FFFFFF',
-          numStyle: hoje ? 'background: ' + accent + '; color: #FFFFFF' : 'background: transparent; color: ' + c.text
-        });
       });
+      // Lista por funcionário (decisão do teste de clique: alternativa B)
+      const fds = (d) => { const w = L.diaSemana(d); return w === 0 || w === 6; };
+      const corTurno = { MANHA: ['#FEF3C7', '#92400E'], TARDE: ['#E0F2FE', '#075985'], NOITE: ['#E0E7FF', '#3730A3'] };
+      const TC = { MANHA: 'M', TARDE: 'T', NOITE: 'N' };
+      const turnoDe = {}; if (escala) escala.plantoes.forEach((p) => { if (p.funcionarioId != null) turnoDe[p.funcionarioId + '|' + p.data] = p.turno; });
+      const folgaSet = new Set(this.folgasAprovadasDe(uid).map((f) => f.funcionarioId + '|' + f.data));
+      const naEscala = new Set(escala ? escala.plantoes.filter((p) => p.funcionarioId != null).map((p) => p.funcionarioId) : []);
+      const pessoas = s.db.usuarios.filter((x) => x.unidadeId === uid && x.perfil === 'FUNCIONARIO' && (x.ativo || naEscala.has(x.id)))
+        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+      const q = L.semAcento(s.escBusca.trim());
+      // Gestor e admin buscam também pelo e-mail (5.3, 5.6); o funcionário só pelo nome (5.4).
+      const achou = (x) => !q || L.semAcento(x.nome).indexOf(q) >= 0 || (!isFun && String(x.email).toLowerCase().indexOf(q) >= 0);
+      const filtradas = pessoas.filter(achou);
+      const fundoCol = (d, extra) => (d === s.diaSel ? 'background: ' + c.soft : fds(d) ? 'background: #F6F1F4' : extra || '');
+      const cab = dias.map((d) => {
+        const sel = d === s.diaSel; const hj = d === s.hoje;
+        const nLiv = (porDia[d] || []).filter((p) => p.status === 'LIVRE').length;
+        return { num: String(Number(d.slice(8))), sem: L.SEMANA_CURTA[L.diaSemana(d)].charAt(0).toUpperCase(), sel: sel ? 'true' : 'false', pick: () => this.escolherDia(d),
+          aria: L.cap(L.fmtLongo(d)) + (hj ? ', hoje' : '') + (escala ? (nLiv ? ', ' + nLiv + (nLiv === 1 ? ' vaga livre' : ' vagas livres') : ', todos os turnos completos') : ''),
+          thStyle: fundoCol(d), style: hj ? 'background: ' + accent + '; color: #FFFFFF' : sel ? 'border-color: ' + accent + '; color: ' + accent : 'color: ' + c.text };
+      });
+      const linhas = filtradas.map((x) => {
+        const voce = x.id === u.id; let total = 0;
+        const cels = dias.map((d) => {
+          const tn = turnoDe[x.id + '|' + d]; const fo = folgaSet.has(x.id + '|' + d); if (tn) total++;
+          const cor = tn ? corTurno[tn] : null;
+          return { t: tn ? TC[tn] : fo ? 'F' : '', aria: Number(d.slice(8)) + '/' + L.pad(s.mes) + ': ' + (tn ? L.TURNO_LABEL[tn] : fo ? 'folga aprovada' : 'sem plantão'),
+            tdStyle: fundoCol(d, voce ? 'background: ' + c.soft : ''),
+            style: cor ? 'background: ' + cor[0] + '; color: ' + cor[1] : fo ? 'border: 1.5px dashed ' + c.inputBorder + '; color: ' + c.muted : '' };
+        });
+        return { nome: x.nome, voce, inativo: !x.ativo, cels, total: String(total), thStyle: voce ? 'background: ' + c.soft : 'background: #FFFFFF' };
+      });
+      const livres = dias.map((d) => { const n = (porDia[d] || []).filter((p) => p.status === 'LIVRE').length; return { t: n ? String(n) : '', style: n ? 'background: ' + c.warnBg + '; color: ' + c.warnText : fundoCol(d) }; });
       let resumo;
       if (isFun) {
         resumo = [
@@ -1199,17 +1296,33 @@ class Component extends DCLogic {
         return { nome: x.nome, tipo };
       }) : [];
       const livresDia = psd.filter((p) => p.status === 'LIVRE').length;
+      const doMes = (x) => !!x && x.uid === uid && x.ano === s.ano && x.mes === s.mes;
+      const gerandoAqui = doMes(s.gerando); const erroAqui = !gerandoAqui && doMes(s.erroGeracao);
       out.esc = {
         unidadeNome: un ? un.nome : 'Nenhuma unidade', isAdmin: isAdm, isFunc: isFun,
         unidades: s.db.unidades.map((x) => ({ nome: x.nome, sel: x.id === uid ? 'true' : 'false', style: chip(x.id === uid), pick: () => this.setState({ unidadeSel: x.id }) })),
         mesTitulo: L.cap(nomeMes) + ' de ' + s.ano, prev: () => this.mudarMes(-1), next: () => this.mudarMes(1), irHoje: () => this.irHoje(),
-        mostraGerar: podeGerar, gerar: () => this.pedirGerar(), gerarLabel: escala ? 'Gerar de novo' : 'Gerar escala',
+        mostraGerar: podeGerar, gerar: () => this.pedirGerar(), gerarLabel: gerandoAqui ? 'Gerando…' : escala ? 'Gerar de novo' : 'Gerar escala',
         bannerInsuf: !isFun && !!un && nAtivos < 11,
         bannerTxt: un ? un.nome + ' tem ' + nAtivos + (nAtivos === 1 ? ' funcionário ativo' : ' funcionários ativos') + '. Para cobrir os 9 plantões de cada dia são necessários pelo menos 11; os turnos sem gente aparecem como incompletos.' : '',
-        semEscala: !escala, temEscala: !!escala,
+        semEscala: !escala && !gerandoAqui, temEscala: !!escala && !gerandoAqui,
+        gerarDis: !!s.gerando, gerando: gerandoAqui,
+        gerandoTitulo: 'Gerando a escala de ' + nomeMes + '…',
+        gerandoTxt: 'Testando as duas tentativas (limite de 5 e de 6 dias seguidos) com os ' + nAtivos + ' funcionários ativos e as folgas aprovadas. Isso leva alguns segundos.',
+        skel: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ atraso: i * 0.08 + 's' })),
+        temErro: erroAqui, erroTitulo: 'Não foi possível gerar a escala de ' + nomeMes,
+        erroTxt: 'Nenhuma das duas tentativas (limite de 5 e de 6 dias seguidos) produziu uma escala que respeita as regras: um turno por dia, folgas aprovadas e no máximo 6 dias seguidos.',
+        erroMantida: escala ? 'A escala anterior, gerada em ' + escala.geradaEm + ', continua valendo.' : 'Nenhuma escala foi salva para este mês.',
+        tentarDeNovo: () => this.gerar(uid), fecharErro: () => this.setState({ erroGeracao: null }),
         vazioTitulo: un ? 'A escala de ' + nomeMes + ' ainda não foi gerada' : 'Cadastre uma unidade para começar',
         vazioTxt: !un ? 'Não há unidades cadastradas.' : podeGerar ? 'A escala usa os ' + nAtivos + ' funcionários ativos e as folgas aprovadas de ' + un.nome + '. Você pode gerar de novo quando quiser.' : 'O gestor da sua unidade ainda não gerou a escala deste mês. Volte mais tarde.',
-        resumo, semana: L.SEMANA_CURTA.map((w) => ({ t: w })), celulas
+        resumo, cab, linhas, livres, livresTot: String(livresTot),
+        tabCaption: 'Plantões de cada funcionário em ' + nomeMes + ' de ' + s.ano + (un ? ', ' + un.nome : ''),
+        buscaLabel: isFun ? 'Buscar pelo nome' : 'Buscar por nome ou e-mail', busca: s.escBusca,
+        onBusca: (e) => this.setState({ escBusca: e.target.value }), limparBusca: () => this.setState({ escBusca: '' }),
+        todosSel: q ? 'false' : 'true', todosStyle: chip(!q),
+        contagem: q ? filtradas.length + ' de ' + pessoas.length + (pessoas.length === 1 ? ' funcionário' : ' funcionários') : pessoas.length + (pessoas.length === 1 ? ' funcionário' : ' funcionários'),
+        semResultado: !!q && filtradas.length === 0, semResultadoTxt: 'Nenhum funcionário encontrado para “' + s.escBusca.trim() + '”.'
       };
       out.dia = {
         titulo: L.cap(L.fmtLongo(sd)) + (sd === s.hoje ? ' · hoje' : ''),

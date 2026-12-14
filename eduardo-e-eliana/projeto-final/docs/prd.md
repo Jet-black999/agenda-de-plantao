@@ -235,9 +235,56 @@ cobrindo os três perfis: login, geração da escala pelo gestor, consulta de um
 dia, turno incompleto, pedido e aprovação de folga, cadastros e "meus dados".
 O roteiro de QA do protótipo (`prototipo/qa/`) confere os critérios da spec.
 
+A geração da escala tem dois estados próprios:
+
+- **Carregamento:** enquanto a escala é gerada, o calendário dá lugar a um
+  aviso ("Gerando a escala de…") e o botão de gerar fica bloqueado.
+- **Erro:** se nenhuma das duas tentativas da RN4 (limite de 5 e de 6 dias
+  seguidos) produzir uma escala que respeite as regras, nada é salvo, a escala
+  anterior continua valendo e o gestor pode tentar de novo. No protótipo, esse
+  estado aparece com a propriedade `geracao` em `falha`.
+
+O canvas também tem duas alternativas lado a lado para a visualização da
+escala do mês. A escolhida foi a lista por funcionário (veja
+"Decisão: visualização da escala do mês").
+
 ## Perguntas em aberto
 
-Nenhuma no momento. As dúvidas levantadas na revisão viraram premissas ou critérios.
+Nenhuma no momento. As dúvidas levantadas na revisão viraram premissas,
+critérios ou decisões (veja "Decisão: visualização da escala do mês").
+
+### Decisão: visualização da escala do mês
+
+Foram testadas duas alternativas no canvas, com os mesmos dados:
+
+- **A, grade mensal** (`prototipo/AlternativaA-grade.dc.html`): cada dia do
+  calendário mostra quem está em cada turno.
+- **B, lista por funcionário** (`prototipo/AlternativaB-lista.dc.html`): uma
+  linha por pessoa, com os dias de plantão.
+
+**Escolha (teste de clique, 14/12/2026): alternativa B.** Numa tela só, ela
+mostra os nomes, os dias do mês e da semana, o turno de cada plantão por cor,
+o total de plantões de cada pessoa e as vagas livres de cada dia. A grade fica
+poluída quando há muitos nomes por dia.
+
+A lista já substituiu o calendário na tela de escala do protótipo principal
+(`prototipo/Main.dc.html`), com estes ajustes que saíram do teste:
+
+- **Busca no lugar dos botões "Destacar".** Um botão por pessoa não cabe numa
+  unidade grande, e o rótulo com só o primeiro nome confunde homônimos ("Ana
+  Souza" e "Ana Lima" viram dois "Ana"). A busca usa o nome completo e tem a
+  opção "Todos". Gestor e administrador também buscam pelo e-mail (critérios
+  5.3 e 5.6). O funcionário busca só pelo nome, porque não vê o e-mail dos
+  colegas (critério 5.4).
+- **Sem edição pela lista.** O detalhe de um dia continua no painel do dia
+  (História 2). Editar plantões à mão está fora do escopo.
+
+Filtros avaliados e descartados:
+
+- **"Quem não está em nenhuma escala":** todo funcionário ativo entra na
+  geração da escala da sua unidade, então o filtro ficaria sempre vazio.
+- **"Muitos plantões sem folga":** a RN4 já impede mais de 6 dias seguidos
+  (critério 4.4), e dividir os plantões igualmente está fora do escopo.
 
 ## Fora do escopo
 
