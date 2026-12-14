@@ -244,6 +244,9 @@ A geração da escala tem dois estados próprios:
   anterior continua valendo e o gestor pode tentar de novo. No protótipo, esse
   estado aparece com a propriedade `geracao` em `falha`.
 
+Para ver a escala com poucos e com muitos dados, a propriedade `equipe` do
+protótipo troca a Central Paulista por uma equipe de 1 ou de 40 funcionários.
+
 O canvas também tem duas alternativas lado a lado para a visualização da
 escala do mês. A escolhida foi a lista por funcionário (veja
 "Decisão: visualização da escala do mês").

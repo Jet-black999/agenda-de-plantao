@@ -371,6 +371,17 @@ ok(!L.validarEscala({ ano: 2026, mes: 1, folgasAprovadas: [{ funcionarioId: vOk[
 const sete = vOk.map((p) => Object.assign({}, p)); const quem7 = 99;
 L.diasDoMes(2026, 1).slice(0, 7).forEach((d) => { sete.find((p) => p.data === d && p.vaga === 1 && p.turno === 'MANHA').funcionarioId = quem7; });
 ok(!L.validarEscala(vEnt, sete), 'validarEscala recusa 7 dias seguidos');
+// Muitos e poucos dados: equipe de 40 e de 1 na Central Paulista (prop equipe)
+const app40 = new Component({ accent: '#C2185B', equipe: '40' }); v = rv(app40); v.demos[1].go(); v = rv(app40);
+ok(v.esc.linhas.length === 40 && v.esc.cab.length === L.diasDoMes(app40.state.ano, app40.state.mes).length, 'equipe de 40: uma linha por pessoa');
+ok(Number(v.esc.livresTot) === 0 && !v.esc.bannerInsuf, 'equipe de 40: escala completa, sem aviso');
+ok(new Set(app40.state.db.usuarios.map((x) => x.login)).size === app40.state.db.usuarios.length && new Set(app40.state.db.usuarios.map((x) => x.cpf)).size === app40.state.db.usuarios.length, 'equipe de 40: logins e CPFs únicos');
+ok(v.esc.linhas.every((l) => Number(l.total) > 0), 'equipe de 40: todos têm plantão');
+v.esc.onBusca(ev('azevedo')); v = rv(app40); ok(v.esc.linhas.length === 14, 'equipe de 40: busca filtra a lista longa');
+const app1 = new Component({ accent: '#C2185B', equipe: '1' }); v = rv(app1); v.demos[1].go(); v = rv(app1);
+ok(v.esc.linhas.length === 1 && v.esc.bannerInsuf && /1 funcionário ativo/.test(v.esc.bannerTxt), 'equipe de 1: uma linha e aviso de insuficientes');
+ok(v.esc.livres.every((x) => Number(x.t) >= 8) && v.esc.livres.some((x) => x.t === '9') && v.dia.turnos.filter((t) => t.incompleto).length >= 2, 'equipe de 1: 8 ou 9 vagas livres por dia (folga após 6 seguidos), turnos incompletos');
+ok(v.esc.contagem === '1 funcionário', 'equipe de 1: contagem no singular');
 // a11y
 v.fonteMais(); v = rv(app); v.fonteMais(); v = rv(app); v.fonteMais(); v = rv(app); v.fonteMais(); v = rv(app); ok(v.fontePx === '22px' && v.fonteMaxDis, 'fonte máxima');
 v.toggleContraste(); v = rv(app); ok(v.contrasteStr === 'true' && v.c.muted === '#2B2328', 'alto contraste');

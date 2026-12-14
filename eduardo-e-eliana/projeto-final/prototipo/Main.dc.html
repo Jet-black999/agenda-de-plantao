@@ -634,7 +634,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2185B","options":["#C2185B","#BE185D","#AD1457","#9D174D"]},"geracao":{"editor":"enum","options":["sucesso","falha"],"default":"sucesso"},"$preview":{"width":1440,"height":1500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2185B","options":["#C2185B","#BE185D","#AD1457","#9D174D"]},"geracao":{"editor":"enum","options":["sucesso","falha"],"default":"sucesso"},"equipe":{"editor":"enum","options":["padrao","1","40"],"default":"padrao"},"$preview":{"width":1440,"height":1500}}'>
 class Component extends DCLogic {
   static L = (function () {
     const TURNOS = ['MANHA', 'TARDE', 'NOITE'];
@@ -787,7 +787,8 @@ class Component extends DCLogic {
       }
     };
 
-    const seed = (hoje) => {
+    // equipe: tamanho da Central Paulista para testar o layout ('padrao' = 12, '1' ou '40').
+    const seed = (hoje, equipe) => {
       const p = hoje.split('-').map(Number); const ano = p[0]; const mes = p[1]; const dia = p[2];
       const nDias = diasDoMes(ano, mes).length;
       const unidades = [{ id: 1, nome: 'Central Paulista' }, { id: 2, nome: 'Unidade Norte' }, { id: 3, nome: 'Unidade Sul' }];
@@ -802,14 +803,19 @@ class Component extends DCLogic {
       add('Renata Alves', 'ADMIN', null, 'admin');
       add('Marcos Pereira', 'GESTOR', 1, 'gestor');
       add('Júlia Ramos', 'GESTOR', 2, 'julia');
-      ['Ana Souza', 'Bruno Lima', 'Carla Mendes', 'Diego Rocha', 'Elaine Castro', 'Felipe Nunes', 'Gabriela Dias', 'Heitor Campos', 'Isabela Martins', 'João Ferreira', 'Larissa Gomes', 'Mateus Barros']
-        .forEach((n) => add(n, 'FUNCIONARIO', 1));
+      const central = ['Ana Souza', 'Bruno Lima', 'Carla Mendes', 'Diego Rocha', 'Elaine Castro', 'Felipe Nunes', 'Gabriela Dias', 'Heitor Campos', 'Isabela Martins', 'João Ferreira', 'Larissa Gomes', 'Mateus Barros'];
+      (equipe === '1' ? central.slice(0, 1) : central).forEach((n) => add(n, 'FUNCIONARIO', 1));
+      if (equipe === '40') {
+        const pre = ['Adriana', 'Bernardo', 'Camila', 'Daniel', 'Eduarda', 'Fábio', 'Giovana', 'Henrique', 'Ingrid', 'Jorge', 'Karina', 'Lucas', 'Marina', 'Nelson'];
+        const sob = ['Azevedo', 'Batista'];
+        sob.forEach((sb) => pre.forEach((pr) => add(pr + ' ' + sb, 'FUNCIONARIO', 1, slug(pr + ' ' + sb).replace('.', '_'))));
+      }
       add('Otávio Prado', 'FUNCIONARIO', 1, 'otavio', false);
       ['Natália Freitas', 'Paulo Teixeira', 'Quésia Moura', 'Rafael Duarte', 'Sabrina Lopes', 'Tiago Cardoso', 'Úrsula Vieira', 'Vinícius Pires']
         .forEach((n) => add(n, 'FUNCIONARIO', 2));
-      const uid = (login) => usuarios.find((u) => u.login === login).id;
+      const uid = (login) => { const u = usuarios.find((x) => x.login === login); return u ? u.id : null; };
       let fid = 0; const folgas = [];
-      const fol = (login, data, origem, status, criadaEm) => { fid++; folgas.push({ id: fid, usuarioId: uid(login), data, origem, status, criadaEm: criadaEm || hoje }); };
+      const fol = (login, data, origem, status, criadaEm) => { if (uid(login) == null) return; fid++; folgas.push({ id: fid, usuarioId: uid(login), data, origem, status, criadaEm: criadaEm || hoje }); };
       fol('ana', dataStr(ano, mes, Math.max(1, dia - 4)), 'PEDIDA', 'APROVADA', addDias(hoje, -15));
       fol('bruno', dataStr(ano, mes, Math.min(nDias, dia + 6)), 'CADASTRADA_GESTOR', 'APROVADA', addDias(hoje, -2));
       fol('carla', addDias(hoje, 20), 'PEDIDA', 'RECUSADA', addDias(hoje, -1));
@@ -836,7 +842,7 @@ class Component extends DCLogic {
     const hoje = L.hojeBrasilia();
     const p = hoje.split('-').map(Number);
     this.state = {
-      db: L.seed(hoje), hoje, userId: null, tela: 'escala', ano: p[0], mes: p[1], unidadeSel: 1, diaSel: hoje,
+      db: L.seed(hoje, props && props.equipe), hoje, userId: null, tela: 'escala', ano: p[0], mes: p[1], unidadeSel: 1, diaSel: hoje,
       lgUsuario: '', lgSenha: '', lgErro: '', verSenha: false, modal: null, toast: null, fonte: 16, contraste: false,
       pfData: '', pfErro: '', folTab: 'pendentes', cfUsuario: null, cfData: '', cfErro: '',
       busca: '', filtroStatus: 'ATIVOS', filtroUnidade: 0, filtroPerfil: 'TODOS', form: null, formErros: {}, uForm: null,
