@@ -61,3 +61,79 @@ do Eduardo, e 6 falharam pelo motivo esperado (o "04 a 09" passou, e é por isso
 que o caso "05 a 09" foi acrescentado). Com a implementação, os 30 testes
 passam (eram 23), e `npm run lint` não acusa nada. Nenhum teste do Eduardo foi
 apagado ou alterado.
+
+## Tarefa 3. Gerar a escala completa (15/12/2026)
+
+**Situação:** concluída na branch `tarefas-3-e-10`, a partir de
+`combina-disponibilidade`. Ainda não está no `master`.
+
+**Commits:** `52b1e86` (verificador de regras), `28deecb` (ordem da RN6) e
+`be95717` (duas tentativas da D6, com a mensagem do plano).
+
+**Aceito:**
+
+- `tests/dominio/regras.js`: `violacoes(plantoes, contexto)`, que acusa
+  RN1 (3 vagas por turno), RN2, RN3 e RN4 (limite de 6 por padrão), e
+  `contarLivres`. Tem testes próprios, sobre uma escala montada à mão.
+- `gerarEscala` reaproveita `estaDisponivel`, `diasSeguidosAntes` e
+  `diasDoMes`, sem repetir lógica.
+- `gerarTentativa` e `TENTATIVAS` exportadas. O plano pede um teste que compare
+  a escala com "a tentativa B sozinha", e o design já diz que o algoritmo roda
+  duas vezes. Não é uma regra nova.
+- A ordem da RN6 nos dias 01 e 02 foi calculada à mão (11 funcionários): manhã
+  de 01/01 = 1, 2, 3; manhã de 02/01 = 10, 11, 1.
+
+**Corrigido / observado:**
+
+- A vaga `LIVRE` sai com `motivo: null`. O motivo é da tarefa 6 do plano e não
+  foi feito aqui.
+- Uma sonda fora dos testes confirmou que os testes passam pelos dois caminhos
+  da escolha entre as tentativas: sem folgas vale a A (0 vagas livres nas duas);
+  com 2 folgas em 20/01, a A deixaria 4 vagas livres e a B nenhuma, então vale
+  a B. Isso confere com o caso de borda da spec para 11 funcionários.
+
+**Ambiente:** o terminal usava o Node 20.16, e o projeto exige 22.12 ou mais.
+Com o Node 20, o Vitest quebra ao mostrar falhas (`Map.groupBy`). Os testes
+foram rodados com o Node 24 pelo `fnm`. Nada foi mudado no projeto por causa
+disso.
+
+**Verificação:** 49 testes passando e `npm run lint` sem nada.
+
+## Tarefa 10. Permissões (15/12/2026)
+
+**Situação:** concluída na branch `tarefas-3-e-10`. Ainda não está no `master`.
+
+**Commits:** `ca148cb` (escala), `b8a63ef` (cadastros), `a4b09bc` (folgas) e
+`9d6f18f` (dados pessoais, com a mensagem do plano).
+
+**Aceito:**
+
+- `pode(usuario, acao, alvo)` em `src/lib/permissoes.js`, como função pura, com
+  uma regra por linha da tabela de permissões do design. Ação fora da tabela é
+  recusada.
+- Nomes das ações, aprovados pela Eliana (os documentos não davam nomes):
+  `CADASTRAR_UNIDADES_E_GESTORES`, `CADASTRAR_FUNCIONARIOS_E_FOLGAS`,
+  `GERAR_ESCALA`, `DECIDIR_FOLGA`, `CONSULTAR_ESCALA`, `PEDIR_FOLGA`,
+  `VER_DADOS_PESSOAIS` e `VER_PROPRIOS_DADOS`. `PEDIR_FOLGA` e `DECIDIR_FOLGA` já
+  apareciam em `specs/004-pedir-folga/plan.md`.
+- Dados de entrada: `usuario` = `{ id, perfil, unidadeId }`. `alvo` =
+  `{ unidadeId }` nas ações sobre uma unidade, ou a pessoa (`{ id, perfil,
+  unidadeId }`) em `VER_DADOS_PESSOAIS`. `PEDIR_FOLGA`,
+  `CADASTRAR_UNIDADES_E_GESTORES` e `VER_PROPRIOS_DADOS` não usam alvo.
+
+**Leitura da tabela de permissões (sem regra nova):**
+
+- O administrador não cadastra funcionários nem folgas, e não pede nem decide
+  folgas: a linha dele está vazia nessas ações.
+- O gestor vê CPF, e-mail e telefone só de **funcionários** da própria unidade.
+  Outro gestor, mesmo da mesma unidade, não entra.
+
+**Corrigido:**
+
+- A primeira versão buscava a regra com `REGRAS[acao]`. Isso também encontra
+  nomes herdados de todo objeto JavaScript: `pode(admin, "constructor")`
+  devolvia um valor verdadeiro, ou seja, uma ação que não existe era
+  **permitida**. Um teste mostrou a falha (Red), e a correção usa
+  `Object.hasOwn` e só aceita `true` como permissão.
+
+**Verificação:** 69 testes passando (20 de permissões) e `npm run lint` sem nada.
