@@ -58,6 +58,18 @@ Plantao   (id, escalaId, data, turno, usuarioId, status, motivo)
             motivo: FUNCIONARIOS_DE_FOLGA | FUNCIONARIOS_INSUFICIENTES (só quando LIVRE)
 ```
 
+A spec usa os termos de quem usa o sistema. No código, eles são estes valores:
+
+| Na spec e na tela | No código |
+|---|---|
+| manhã, tarde, noite | `MANHA`, `TARDE`, `NOITE` |
+| vaga ocupada, vaga livre | `OCUPADO`, `LIVRE` |
+| "funcionários insuficientes na unidade" | `FUNCIONARIOS_INSUFICIENTES` |
+| "funcionários de folga" | `FUNCIONARIOS_DE_FOLGA` |
+| pedido pendente, aprovado, recusado | `PENDENTE`, `APROVADA`, `RECUSADA` |
+| administrador, gestor, funcionário | `ADMIN`, `GESTOR`, `FUNCIONARIO` |
+| horário de Brasília | fuso `America/Sao_Paulo` |
+
 - **Uma linha de `Plantao` por vaga:** 3 turnos × 3 vagas = 9 linhas por dia.
   A vaga que ninguém pôde pegar fica com `status = LIVRE`, `usuarioId` vazio e
   o motivo. O turno incompleto do critério 2.2 é um turno com alguma vaga

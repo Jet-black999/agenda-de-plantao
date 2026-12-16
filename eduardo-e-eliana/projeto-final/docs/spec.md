@@ -27,15 +27,15 @@ começar, onde vai faltar gente. Detalhes em `prd.md`, seções "Objetivos" e
 
 | Termo | Definição |
 |---|---|
-| Turno | `MANHA`, `TARDE` ou `NOITE`. Todo dia tem os três, inclusive fins de semana e feriados. |
+| Turno | Manhã, tarde ou noite. Todo dia tem os três, inclusive fins de semana e feriados. |
 | Vaga | Um dos 3 lugares de um turno. Cada dia tem 9 vagas. |
-| Plantão | Uma vaga do turno de um dia. Pode estar `OCUPADO` (com um funcionário) ou `LIVRE` (sem ninguém, com motivo). |
-| Turno incompleto | Turno com pelo menos uma vaga `LIVRE`. |
-| Funcionário ativo | Usuário com perfil `FUNCIONARIO` e cadastro não desativado. Só funcionários ativos entram na escala. Gestores e administradores não. |
+| Plantão | Uma vaga do turno de um dia. Pode estar ocupada (com um funcionário) ou livre (sem ninguém, com motivo). |
+| Turno incompleto | Turno com pelo menos uma vaga livre. |
+| Funcionário ativo | Usuário com perfil de funcionário e cadastro não desativado. Só funcionários ativos entram na escala. Gestores e administradores não. |
 | Folga aprovada | Folga cadastrada pelo gestor, ou pedida pelo funcionário e aprovada pelo gestor. Pedidos pendentes ou recusados não são folga. |
 | Folga semanal | Dia sem plantão que não é folga aprovada. É distribuída pelo próprio gerador. |
 | Dias seguidos | Quantidade de dias consecutivos com plantão até a data, contada a partir do dia 1 do mês. O mês anterior não conta. |
-| Hoje | A data atual no fuso de Brasília (`America/Sao_Paulo`), sem hora. |
+| Hoje | A data atual no horário de Brasília, sem hora. |
 | Antecedência | Diferença em dias de calendário entre a data da folga e hoje. Exemplo: de `2026-01-28` a `2026-02-04` são 7 dias. |
 
 ## Regras
@@ -74,11 +74,11 @@ cadastro. A mesma entrada gera sempre a
 mesma escala. No ajuste de um dia (RN11), o empate continua sendo decidido por
 quem tem menos dias seguidos antes da data.
 
-**RN7. Vaga livre.** Se não há ninguém disponível para uma vaga, ela fica `LIVRE`
+**RN7. Vaga livre.** Se não há ninguém disponível para uma vaga, ela fica livre,
 com um motivo:
-- `FUNCIONARIOS_INSUFICIENTES` ("funcionários insuficientes na unidade"),
-  quando a unidade tem menos de 11 funcionários ativos;
-- `FUNCIONARIOS_DE_FOLGA` ("funcionários de folga"), nos outros casos. Aqui
+- "funcionários insuficientes na unidade", quando a unidade tem menos de 11
+  funcionários ativos;
+- "funcionários de folga", nos outros casos. Aqui
   entram a folga aprovada, a folga semanal e a folga obrigatória depois de 6
   dias seguidos.
 
@@ -87,7 +87,7 @@ confirmação. Se confirmado, a escala anterior daquele mês e daquela unidade �
 apagada e substituída. As escalas de outros meses não mudam.
 
 **RN9. Pedido de folga.** Só o funcionário pede folga, para si mesmo, com
-antecedência mínima de 7 dias. O pedido nasce `PENDENTE`. Não é aceito um
+antecedência mínima de 7 dias. O pedido nasce pendente. Não é aceito um
 pedido para um dia em que ele já tem folga aprovada ou pedido pendente.
 
 **RN10. Aprovação.** O gestor aprova ou recusa os pedidos pendentes da própria
@@ -97,7 +97,7 @@ tem exigência de antecedência. Folgas não são editadas nem excluídas.
 **RN11. Ajuste após aprovação.** Se a escala do mês já existe, uma folga que
 passa a valer, seja um pedido aprovado ou uma folga cadastrada pelo gestor, muda
 só aquele dia. O funcionário sai da vaga, e entra outro funcionário
-disponível, seguindo RN2 a RN6. Sem ninguém disponível, a vaga fica `LIVRE`
+disponível, seguindo RN2 a RN6. Sem ninguém disponível, a vaga fica livre
 (RN7). Se o funcionário não tinha plantão naquele dia, nada muda.
 
 **RN12. Desativação.** Desativar um funcionário não altera escalas já geradas.
@@ -113,7 +113,8 @@ entre todos os usuários, ativos ou desativados.
 usuários nem escalas.
 
 **RN14. Acesso.** As permissões de cada perfil são as da tabela de permissões de
-`design.md` e são checadas no servidor. Esconder um botão não basta.
+`design.md` e valem também para quem tenta fazer uma ação sem passar pela
+tela. Esconder um botão não basta.
 
 ## Jornadas
 
@@ -152,7 +153,7 @@ por um teste.
 
 | # | Dado | Quando | Então |
 |---|---|---|---|
-| 1.1 | 11 funcionários ativos, sem folgas aprovadas, mês de janeiro de 2026 | gerar | 31 dias × 9 vagas = 279 plantões, todos `OCUPADO`, com 3 por turno |
+| 1.1 | 11 funcionários ativos, sem folgas aprovadas, mês de janeiro de 2026 | gerar | 31 dias × 9 vagas = 279 plantões, todos ocupados, com 3 por turno |
 | 1.2 | 11 funcionários; a folga de Ana em `2026-01-10` está aprovada | gerar | Ana não ocupa nenhuma vaga em `2026-01-10` |
 | 1.3 | 11, 12 e 15 funcionários, sem folgas aprovadas; meses de 28, 30 e 31 dias | gerar | nenhum funcionário tem 6 dias seguidos com plantão (vale a tentativa com limite de 5, RN4) |
 | 1.3 | qualquer escala gerada, com ou sem folgas aprovadas, e depois ajustada | revisar o mês | nenhum funcionário tem 7 dias seguidos com plantão |
@@ -174,7 +175,7 @@ por um teste.
 
 | # | Dado | Quando | Então |
 |---|---|---|---|
-| 3.1 | logado como funcionário | abrir a escala | consegue consultar e não vê os botões de gerar e de cadastrar; a ação de gerar, chamada direto, é recusada |
+| 3.1 | logado como funcionário | abrir a escala | consegue consultar e não vê os botões de gerar e de cadastrar; mesmo tentando gerar sem passar pela tela, a geração é recusada |
 | 3.2 | logado como gestor da unidade A | abrir os cadastros | lista e altera só funcionários e folgas da unidade A; alterar algo da unidade B é recusado |
 | 3.3 | logado como administrador | cadastrar | cria, edita e exclui unidades (RN15) e cria, edita e desativa gestores |
 | 3.4 | logado como administrador | escolher a unidade B | gera e consulta a escala da unidade B |
@@ -184,15 +185,15 @@ por um teste.
 
 | # | Dado | Quando | Então |
 |---|---|---|---|
-| 4.1 | hoje é `2026-01-05` | o funcionário pede folga para `2026-01-12` | o pedido aparece `PENDENTE` para ele e para o gestor da unidade |
+| 4.1 | hoje é `2026-01-05` | o funcionário pede folga para `2026-01-12` | o pedido aparece como pendente para ele e para o gestor da unidade |
 | 4.2 | pedido pendente para `2026-02-10` | o gestor aprova e gera fevereiro | o funcionário não ocupa vaga em `2026-02-10` |
 | 4.3 | pedido pendente para `2026-02-10` | o gestor recusa e gera fevereiro | o pedido aparece `RECUSADO`, e a escala de fevereiro é idêntica à gerada sem o pedido |
 | 4.4 | Bruno tem plantão de `2026-01-11` a `2026-01-16` | ajustar `2026-01-10` | Bruno não pode substituir ninguém em `2026-01-10`, porque ficaria com 7 dias seguidos (RN4) |
 | 4.4 | Bruno tem plantão de `2026-01-11` a `2026-01-15` | ajustar `2026-01-10` | Bruno pode substituir em `2026-01-10`: ficaria com 6 dias seguidos, o limite dos ajustes (RN4) |
 | 4.5 | escala de janeiro gerada com 12 funcionários; Carla tem plantão em `2026-01-20` | o gestor aprova folga de Carla em `2026-01-20` | Carla sai do dia 20, e a vaga dela fica com o disponível que a RN6 escolhe; os outros 30 dias ficam idênticos |
-| 4.5 | escala de janeiro gerada com 11 funcionários e 2 folgas aprovadas em `2026-01-20`; os outros 9, Carla entre eles, têm plantão nesse dia | o gestor cadastra folga de Carla em `2026-01-20` | ninguém pode substituí-la, porque os outros 8 já têm plantão no dia (RN2): a vaga dela fica `LIVRE` com `FUNCIONARIOS_DE_FOLGA`; os outros 30 dias ficam idênticos |
+| 4.5 | escala de janeiro gerada com 11 funcionários e 2 folgas aprovadas em `2026-01-20`; os outros 9, Carla entre eles, têm plantão nesse dia | o gestor cadastra folga de Carla em `2026-01-20` | ninguém pode substituí-la, porque os outros 8 já têm plantão no dia (RN2): a vaga dela fica livre, com o motivo "funcionários de folga"; os outros 30 dias ficam idênticos |
 | 4.6 | hoje é `2026-01-28` | o funcionário pede folga para `2026-02-03` (6 dias) | o pedido é recusado com a mensagem de que a folga precisa ser pedida com 7 dias de antecedência |
-| 4.6 | hoje é `2026-01-28` | o funcionário pede folga para `2026-02-04` (7 dias) | o pedido é aceito como `PENDENTE` |
+| 4.6 | hoje é `2026-01-28` | o funcionário pede folga para `2026-02-04` (7 dias) | o pedido é aceito como pendente |
 
 ### Cadastro com identificação e contato (História 5)
 
@@ -210,7 +211,7 @@ por um teste.
 
 | Situação | Comportamento esperado |
 |---|---|
-| Unidade sem nenhum funcionário ativo | A escala é gerada com todas as vagas `LIVRE` e motivo `FUNCIONARIOS_INSUFICIENTES`. |
+| Unidade sem nenhum funcionário ativo | A escala é gerada com todas as vagas livres, com o motivo "funcionários insuficientes na unidade". |
 | Fevereiro de ano bissexto (2028) | A escala tem 29 dias. |
 | Pedido de folga repetido para o mesmo dia | É recusado (RN9). |
 | Aprovar folga de quem não tinha plantão no dia | A escala não muda (RN11). |
@@ -218,7 +219,7 @@ por um teste.
 | Folgas aprovadas cobrem todos os dias sem plantão de alguém | A RN5 não se aplica a essa pessoa no mês. |
 | Unidade com menos de 11 funcionários disponíveis (menos de 11 ativos, ou alguém de folga aprovada por várias semanas) | A escala cobre o máximo de turnos possível, e a RN5 não é exigida no mês: a folga semanal pode cair sempre no mesmo dia da semana. |
 | Excluir unidade que ainda tem usuários ou escalas | A exclusão é recusada (RN15). |
-| Folga aprovada depois da geração, numa unidade com 11 ou 12 funcionários | Nem sempre há substituto: quem está de folga pode já ter dias seguidos demais em volta da data. A vaga fica `LIVRE` com `FUNCIONARIOS_DE_FOLGA` (RN7). Na simulação da decisão D6 do plano, com 13 a 15 funcionários houve substituto em todos os casos. |
+| Folga aprovada depois da geração, numa unidade com 11 ou 12 funcionários | Nem sempre há substituto: quem está de folga pode já ter dias seguidos demais em volta da data. A vaga fica livre, com o motivo "funcionários de folga" (RN7). Nas simulações da equipe, com 13 a 15 funcionários houve substituto em todos os casos. |
 | Unidade no limite (11 funcionários) com folgas aprovadas antes da geração | A tentativa com limite de 5 costuma deixar vagas livres, então vale a geração com limite de 6, e a reserva para ajustes some nesse mês (RN4). |
 | A escala gerada não passa na conferência das regras (RN1 a RN4) | Nada é salvo: a escala anterior do mês continua valendo, ou o mês segue sem escala. O gestor vê o erro e pode gerar de novo. Com as regras atuais o gerador sempre passa; a conferência protege contra defeitos futuros nele. |
 

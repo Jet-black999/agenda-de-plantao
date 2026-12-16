@@ -992,3 +992,32 @@ Aula 10.
 Nenhuma menção a `app/admin`, `app/funcionarios` ou `docs/aulas` sobrou nos
 documentos. As duas menções restantes a "bcrypt" falam do algoritmo, que o
 `bcryptjs` implementa.
+
+## Feedback da Aula 07: spec com os termos do usuário (16/12/2026)
+
+**O que mudou na spec**, como pediu o feedback do professor:
+
+- os códigos internos viraram termos de quem usa o sistema: `MANHA` virou
+  "manhã", `OCUPADO` e `LIVRE` viraram "ocupada" e "livre",
+  `FUNCIONARIOS_DE_FOLGA` virou "funcionários de folga", e o mesmo vale para
+  `PENDENTE` e `FUNCIONARIO`;
+- `America/Sao_Paulo` virou "horário de Brasília";
+- "checadas no servidor" (RN14) e "a ação de gerar, chamada direto, é recusada"
+  (3.1) passaram a dizer o mesmo sem termo técnico: valem também para quem tenta
+  agir sem passar pela tela;
+- "Na simulação da decisão D6 do plano", nos casos de borda, virou "Nas
+  simulações da equipe".
+
+Nenhuma regra mudou: só o vocabulário.
+
+**design.md:** uma tabela no modelo de dados liga cada termo da spec ao valor no
+código. Assim, quem lê o código acha a regra na spec.
+
+**Verificação:**
+
+- `grep` na spec não acha mais nenhum código interno, nem "servidor", nem
+  "decisão D";
+- 332 testes passando, e `npm run lint` sem nenhum aviso.
+
+Os testes citam os critérios pelo número, e não pelo texto, então nenhum teste
+mudou.
