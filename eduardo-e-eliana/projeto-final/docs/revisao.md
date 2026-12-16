@@ -558,3 +558,56 @@ com os 15 CPFs do seed.
 
 **Não verificado:** nada foi visto num navegador. O `<dialog>` de exclusão e o
 formulário de renomear na linha ficam para a conferência visual.
+
+## Tarefa 16. Gestor: funcionários e folgas (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`.
+
+**Aceito:**
+
+- **Funcionários:** reaproveitam `src/lib/cadastros.js` (tarefa 15). O gestor cria, edita,
+  desativa e reativa os funcionários da própria unidade (3.2) e vê o CPF e o contato
+  deles (5.3).
+  - O perfil e a unidade vêm do servidor. Mesmo que o formulário peça outra unidade, o
+    funcionário fica na do gestor. O gestor não cria gestor nem administrador.
+  - **Recontratar é reativar (D1).** O CPF de um funcionário desativado da unidade
+    mostra o nome da pessoa e sugere reativar. Para o gestor de outra unidade,
+    aparece só "Este CPF já está cadastrado.", sem o nome (princípio 6).
+- **Folgas:** `src/lib/folgas.js`.
+  - `cadastrarFolga` grava a folga já `APROVADA`, com origem `CADASTRADA_GESTOR`.
+  - Se o mês tem escala, `ajustarEscalaDoDia` chama `ajustarDia` (tarefa 7) e grava a
+    vaga trocada na mesma transação da folga (D-20).
+  - A mensagem diz o efeito: quem entrou no lugar, que a vaga ficou livre com o
+    motivo, que a pessoa não tinha plantão no dia, ou que a folga vale na próxima
+    geração.
+  - `ajustarEscalaDoDia` e `descreverAjuste` ficam prontos para a aprovação de pedidos
+    (tarefa 18).
+- **Tela `/folgas` do gestor:** escolhe um funcionário ativo e o dia, e lista as folgas
+  da unidade só com o nome (D-16). O cabeçalho ganhou o link Folgas para o gestor.
+
+**Decisões da dupla a confirmar (Eduardo):**
+
+- **Folga repetida:** se o funcionário já tem folga `APROVADA` no dia, o cadastro é
+  recusado. Uma segunda folga não muda nada na escala.
+- **Pedido pendente no dia:** a recusa diz "Aprove ou recuse o pedido". Assim, um
+  pedido pendente não fica ao lado de uma folga aprovada para a mesma data. A spec
+  não trata esse caso.
+- **Funcionário desativado:** não recebe folga; a mensagem pede para reativar primeiro.
+- **Antecedência e datas passadas:** a antecedência de 7 dias (RN9) vale só para o
+  pedido do funcionário, então o gestor cadastra folga em qualquer data, passada
+  inclusive. Nenhuma regra proíbe; ver a dúvida 1 da spec da História 4.
+
+**Verificação:**
+
+- TDD: `tests/integracao/gestor.test.js` (21 testes) falhou primeiro porque
+  `@/lib/folgas` não existia, e passou na primeira implementação.
+- O caso do exemplo 4.5 com o seed foi calculado à mão: em 20/01, a Isabela (10ª do
+  cadastro) sai da manhã, a Ana Souza (1ª) entra e só essa vaga muda no banco.
+- Num servidor de produção separado, com banco de rascunho, por HTTP:
+  - a gestora cria um funcionário pedindo a unidade 999 e ele fica no Centro;
+  - a folga sem escala, a repetida e a data inválida mostram as mensagens certas;
+  - com janeiro gerado, a folga em 20/01 troca a pessoa no dia;
+  - a funcionária não entra em `/folgas`, e o gestor da Norte é recusado.
+- 260 testes passando, `npm run lint` sem nada e `next build` OK.
+
+**Não verificado:** nada foi visto num navegador.
