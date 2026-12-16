@@ -20,7 +20,7 @@ export default function Cabecalho({ usuario, unidadeNome, atual }) {
     ...(usuario.perfil === "ADMIN" ? [{ href: "/unidades", rotulo: "Unidades" }] : []),
     ...(usuario.perfil === "ADMIN" ? [{ href: "/pessoas", rotulo: "Pessoas" }] : []),
     ...(usuario.perfil === "GESTOR" ? [{ href: "/pessoas", rotulo: "Funcionários" }] : []),
-    ...(usuario.perfil === "GESTOR" ? [{ href: "/folgas", rotulo: "Folgas" }] : []),
+    ...(usuario.perfil !== "ADMIN" ? [{ href: "/folgas", rotulo: "Folgas" }] : []),
     { href: "/meus-dados", rotulo: "Meus dados" },
   ];
 

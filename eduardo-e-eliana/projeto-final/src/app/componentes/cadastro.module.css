@@ -243,3 +243,8 @@
   margin-top: 1.25rem;
   justify-content: flex-end;
 }
+
+.secao {
+  margin-top: 2rem;
+  font-size: 1.125rem;
+}

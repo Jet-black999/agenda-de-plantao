@@ -3,7 +3,8 @@
 
 import { MESES, MOTIVOS } from "@/app/escala/formatos";
 import { ajustarDia } from "@/dominio/ajustarDia";
-import { diasDoMes } from "@/dominio/datas";
+import { diasDoMes, hojeEmBrasilia, podePedirFolga } from "@/dominio/datas";
+import { pedidoRepetido, podeDecidirPedido } from "@/dominio/folgas";
 import { pode } from "./permissoes.js";
 
 export const MENSAGENS_FOLGAS = {
@@ -78,7 +79,7 @@ export async function ajustarEscalaDoDia(tx, { unidadeId, usuarioId, data }) {
 /** Texto que descreve o efeito do ajuste na escala, para as mensagens. */
 export async function descreverAjuste(db, ajuste, { nome, data }) {
   const [, mes] = data.split("-").map(Number);
-  if (!ajuste.escala) return `Ela vale na próxima geração da escala de ${MESES[mes - 1]}.`;
+  if (!ajuste.escala) return `A folga vale na próxima geração da escala de ${MESES[mes - 1]}.`;
   if (!ajuste.saiu) return "A pessoa não tinha plantão nesse dia, e a escala não mudou.";
   if (ajuste.substitutoId == null) {
     return `Ninguém pôde substituir ${nome}, e a vaga ficou livre (${MOTIVOS[ajuste.motivo]}).`;
@@ -158,5 +159,130 @@ export async function listarFolgasDaUnidade(db, usuario) {
     folgas: folgas.map((f) => ({
       id: f.id, funcionarioId: f.usuarioId, nome: f.usuario.nome, data: f.data, origem: f.origem, status: f.status,
     })),
+  };
+}
+
+// ------------------------------------------------- pedido de folga (tarefa 18)
+
+export const MENSAGENS_PEDIDOS = {
+  NAO_PERMITIDA: "Ação não permitida.",
+  ANTECEDENCIA: "A folga precisa ser pedida com 7 dias de antecedência.",
+  REPETIDO: "Você já tem um pedido pendente ou uma folga aprovada neste dia.",
+  DATA_INVALIDA: "Informe uma data válida.",
+  JA_DECIDIDO: "Este pedido já foi decidido.",
+  NAO_ENCONTRADO: "Pedido não encontrado.",
+  FALHA_APROVAR: "Não foi possível aprovar o pedido. Tente de novo.",
+};
+
+/**
+ * O funcionário pede folga para si (RN9; plan 2.3.1). Só a data vem do
+ * formulário: o dono é o usuário da sessão (D-12) e não há motivo (D-03).
+ * @param {{ agora?: Date }} [relogio]  para fixar "hoje" nos testes
+ */
+export async function pedirFolga(db, usuario, { data }, { agora = new Date() } = {}) {
+  if (!pode(usuario, "PEDIR_FOLGA")) return { erro: MENSAGENS_PEDIDOS.NAO_PERMITIDA };
+  if (!dataValida(data)) return { erro: MENSAGENS_PEDIDOS.DATA_INVALIDA };
+  if (!podePedirFolga(data, hojeEmBrasilia(agora))) return { erro: MENSAGENS_PEDIDOS.ANTECEDENCIA };
+
+  // D-19: a conferência do repetido e a gravação na mesma transação.
+  return db.$transaction(async (tx) => {
+    const doDia = await tx.folga.findMany({
+      where: { usuarioId: usuario.id, data },
+      select: { data: true, status: true },
+    });
+    if (pedidoRepetido(doDia, data)) return { erro: MENSAGENS_PEDIDOS.REPETIDO };
+    await tx.folga.create({ data: { usuarioId: usuario.id, data, origem: "PEDIDA", status: "PENDENTE" } });
+    return {
+      ok: true,
+      mensagem: `Pedido de folga para ${dataCurta(data)} enviado. Ele fica pendente até o gestor decidir.`,
+    };
+  });
+}
+
+/**
+ * FUNCIONARIO: as próprias folgas (pedidas ou cadastradas pelo gestor).
+ * GESTOR: as folgas da unidade, só com o nome (D-14, D-16). ADMIN: nada (D-15).
+ */
+export async function listarPedidos(db, usuario) {
+  if (usuario.perfil === "GESTOR") {
+    const { folgas, erro } = await listarFolgasDaUnidade(db, usuario);
+    return erro ? { erro: MENSAGENS_PEDIDOS.NAO_PERMITIDA } : { pedidos: folgas };
+  }
+  if (usuario.perfil !== "FUNCIONARIO") return { erro: MENSAGENS_PEDIDOS.NAO_PERMITIDA };
+  const pedidos = await db.folga.findMany({
+    where: { usuarioId: usuario.id },
+    orderBy: [{ data: "asc" }, { id: "asc" }],
+    select: { id: true, data: true, origem: true, status: true },
+  });
+  return { pedidos };
+}
+
+/**
+ * Lê o pedido e confere quem decide (D-11, D-13): a unidade é a do
+ * funcionário dono da folga, lida do banco.
+ */
+async function pedidoParaDecidir(db, usuario, folgaId) {
+  // Só o GESTOR decide (D-15): os outros são recusados sem ler nada.
+  if (usuario.perfil !== "GESTOR") return { erro: MENSAGENS_PEDIDOS.NAO_PERMITIDA };
+  const id = Number(folgaId);
+  const folga = Number.isInteger(id)
+    ? await db.folga.findUnique({
+        where: { id },
+        include: { usuario: { select: { id: true, nome: true, unidadeId: true } } },
+      })
+    : null;
+  if (!folga) return { erro: MENSAGENS_PEDIDOS.NAO_ENCONTRADO };
+  if (!pode(usuario, "DECIDIR_FOLGA", { unidadeId: folga.usuario.unidadeId })) {
+    return { erro: MENSAGENS_PEDIDOS.NAO_PERMITIDA };
+  }
+  if (!podeDecidirPedido(folga)) return { erro: MENSAGENS_PEDIDOS.JA_DECIDIDO };
+  return { folga };
+}
+
+// Muda o status só se o pedido ainda estiver pendente: dois cliques
+// simultâneos não decidem o mesmo pedido duas vezes.
+async function mudarStatus(tx, folgaId, status) {
+  const { count } = await tx.folga.updateMany({ where: { id: folgaId, status: "PENDENTE" }, data: { status } });
+  return count === 1;
+}
+
+/** O gestor recusa o pedido; a escala não é tocada (plan 2.3.2). */
+export async function recusarPedido(db, usuario, folgaId) {
+  const { folga, erro } = await pedidoParaDecidir(db, usuario, folgaId);
+  if (erro) return { erro };
+  if (!(await mudarStatus(db, folga.id, "RECUSADA"))) return { erro: MENSAGENS_PEDIDOS.JA_DECIDIDO };
+  return { ok: true, mensagem: `Pedido de ${folga.usuario.nome} para ${dataCurta(folga.data)} recusado.` };
+}
+
+/**
+ * O gestor aprova o pedido. Com escala no mês, o dia é ajustado na mesma
+ * transação (plan 2.3.3, D-20). A antecedência não é conferida de novo (D-21).
+ * @param {{ ajustar?: typeof ajustarEscalaDoDia }} [opcoes]  para simular falha nos testes
+ */
+export async function aprovarPedido(db, usuario, folgaId, { ajustar = ajustarEscalaDoDia } = {}) {
+  const { folga, erro } = await pedidoParaDecidir(db, usuario, folgaId);
+  if (erro) return { erro };
+
+  let resultado;
+  try {
+    resultado = await db.$transaction(async (tx) => {
+      if (!(await mudarStatus(tx, folga.id, "APROVADA"))) return { erro: MENSAGENS_PEDIDOS.JA_DECIDIDO };
+      const ajuste = await ajustar(tx, {
+        unidadeId: folga.usuario.unidadeId,
+        usuarioId: folga.usuario.id,
+        data: folga.data,
+      });
+      return { ajuste };
+    });
+  } catch {
+    // D-25: a mensagem não leva dados pessoais.
+    return { erro: MENSAGENS_PEDIDOS.FALHA_APROVAR };
+  }
+  if (resultado.erro) return resultado;
+
+  const efeito = await descreverAjuste(db, resultado.ajuste, { nome: folga.usuario.nome, data: folga.data });
+  return {
+    ok: true,
+    mensagem: `Pedido de ${folga.usuario.nome} para ${dataCurta(folga.data)} aprovado. ${efeito}`,
   };
 }

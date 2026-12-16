@@ -145,7 +145,7 @@ describe("folgas cadastradas pelo gestor", () => {
     const bruno = await idDe("bruno.azevedo");
     expect(await cadastrarFolga(db, gestorCentro, { funcionarioId: bruno, data: "2026-03-10" })).toEqual({
       ok: true,
-      mensagem: "Folga de Bruno Azevedo cadastrada para 10/03/2026. Ela vale na próxima geração da escala de março.",
+      mensagem: "Folga de Bruno Azevedo cadastrada para 10/03/2026. A folga vale na próxima geração da escala de março.",
     });
     expect(await folgas()).toEqual([
       { usuarioId: bruno, data: "2026-03-10", origem: "CADASTRADA_GESTOR", status: "APROVADA" },

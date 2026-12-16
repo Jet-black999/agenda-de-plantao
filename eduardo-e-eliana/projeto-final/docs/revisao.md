@@ -611,3 +611,92 @@ formulário de renomear na linha ficam para a conferência visual.
 - 260 testes passando, `npm run lint` sem nada e `next build` OK.
 
 **Não verificado:** nada foi visto num navegador.
+
+## Tarefa 18. Pedido de folga: roteiro da tela (18.15, escrito antes da tela)
+
+Roteiro para conferir em `/folgas` com os dados do seed (senha `plantao123`):
+
+1. **Funcionário (`ana.souza`):**
+   - o menu tem "Folgas";
+   - o formulário tem só o campo da data, sem motivo, e avisa dos 7 dias de
+     antecedência;
+   - um pedido para daqui a 6 dias mostra "A folga precisa ser pedida com 7 dias
+     de antecedência." e não aparece na lista;
+   - um pedido para daqui a 10 dias aparece em "Meus pedidos" como Pendente;
+   - pedir de novo o mesmo dia mostra a mensagem de pedido repetido.
+2. **Gestora da unidade (`marina.rocha`):**
+   - o pedido da Ana aparece em "Pedidos pendentes" com o nome, a data e o status,
+     sem CPF, e-mail nem telefone;
+   - "Aprovar" e "Recusar" aparecem só nos pendentes;
+   - recusar move o pedido para a lista geral como Recusado, e a Ana o vê recusado;
+   - aprovar, com o mês já gerado, mostra quem entrou no lugar. A consulta do dia
+     mostra a troca.
+3. **Gestor de outra unidade (`otavio.pires`):** não vê o pedido da Ana.
+4. **Administrador (`admin`):** o menu não tem "Folgas", e abrir `/folgas` leva de
+   volta para a escala. Não há ação de pedido.
+
+## Tarefa 18. Pedido de folga (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`.
+
+**Aceito:**
+
+- **Regras puras (`src/dominio/folgas.js`, D-07):** `pedidoRepetido` conta só
+  `PENDENTE` e `APROVADA` (D-08); `podeDecidirPedido` aceita só pendentes.
+- **Banco (`src/lib/folgas.js`):**
+  - `pedirFolga`: só o FUNCIONARIO pede, para si, sem motivo. "Hoje" é a data
+    de Brasília, e são exigidos 7 dias de antecedência. A checagem do repetido e
+    a gravação ficam numa transação (D-19).
+  - `listarPedidos`: o funcionário vê os próprios pedidos; o gestor vê os da
+    unidade, só com o nome; o admin, nada (D-14 a D-16).
+  - `recusarPedido` não toca na escala.
+  - `aprovarPedido` grava o status e o ajuste do dia numa transação (D-20) e não
+    confere a antecedência (D-21). O ajuste reaproveita `ajustarEscalaDoDia`, da
+    tarefa 16.
+  - As mensagens são as da seção 2.4 do plan.
+- **Tela `/folgas` por perfil:**
+  - o funcionário pede e vê "Meus pedidos";
+  - o gestor vê os pedidos pendentes com Aprovar e Recusar, o cadastro de folga
+    (tarefa 16) e as folgas decididas da unidade;
+  - o admin é levado para a escala, e o menu dele não tem "Folgas".
+
+**Corrigido / observado:**
+
+- **Desvio de arquivo:** o `tasks.md` põe as ações e a lógica em `src/app/folgas/`.
+  A lógica ficou em `src/lib/folgas.js`, como em `escala.js` e `cadastros.js`, para
+  ser testada com o banco de teste sem o Next. As ações de `src/app/folgas/acoes.js`
+  só leem a sessão e chamam a lib.
+- **Desvio de protocolo:** 18.5 a 18.14 foram escritos juntos, e o único Red foi
+  "a função não existe". Checagem de mutação:
+  - "hoje" em UTC derruba o teste do fuso;
+  - aprovar fora da transação derruba o teste D-20.
+- **Não coberto por teste:** a trava contra dois cliques simultâneos na decisão.
+  O `updateMany` só muda o status se ele ainda for `PENDENTE`. Retirá-la não
+  derruba nenhum teste, porque um teste sequencial não reproduz a corrida.
+- O texto da tarefa 16 mudou de "Ela vale na próxima geração…" para "A folga vale
+  na próxima geração…". Depois de "Pedido … aprovado.", o "Ela" ficaria ambíguo.
+- Os exemplos com o seed:
+  - CS-05: a Isabela Ramos faz o papel da Carla, porque na escala do seed a
+    Carla Mendes está de folga semanal em 20/01;
+  - CS-06: usa a Carla;
+  - CE-09: a Larissa é desativada, e há 2 folgas aprovadas antes de gerar.
+
+**Verificação:**
+
+- `tests/dominio/folgas.test.js` (7) e `tests/integracao/pedidos.test.js` (29).
+- O roteiro 18.15 foi conferido por HTTP num servidor de produção separado, com
+  banco de rascunho, e todos os itens passaram:
+  - o formulário da funcionária tem só a data, com `min` igual a hoje + 7;
+  - o pedido a 6 dias é recusado com a mensagem da spec, e o de 10 dias fica
+    pendente;
+  - o pedido repetido é recusado;
+  - a gestora vê o pedido sem CPF nem e-mail, e há um par de botões por pendente;
+  - o gestor da Norte e o admin não veem o pedido e são recusados ao chamar a
+    ação direto;
+  - com o mês gerado, a aprovação mostra o efeito na escala, e decidir de novo é
+    recusado;
+  - a funcionária vê Aprovada e Recusada.
+- 296 testes passando, `npm run lint` sem nada e `next build` OK.
+
+**Não verificado:** o `tasks.md` pede que o roteiro seja conferido no navegador.
+Foi conferido só por HTTP; falta a conferência visual do Eduardo.
