@@ -210,3 +210,58 @@ quando sair uma versão nova do Prisma 7.
 (8 testes) falharam primeiro porque o banco e o seed não existiam. Do zero,
 `npx prisma migrate dev` e `npm run db:seed` rodam sem erro. 95 testes passando
 (eram 69) e `npm run lint` sem nada.
+
+## Tarefa 12. Login e sessão (15/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`, aguardando a
+revisão da Eliana.
+
+**Aceito:**
+
+- `src/lib/sessao.js`, como pede o plano: `verificarCredenciais` (bcrypt),
+  `criarSessao`, `encerrarSessao` e `usuarioAtual`.
+- **Cookie assinado sem dependência nova:** o token é `dados.assinatura`, com
+  HMAC-SHA256 do `node:crypto`, comparado em tempo constante
+  (`timingSafeEqual`). O guia do Next sugere `jose` ou `iron-session`, mas o
+  design pede só um cookie assinado, e a constituição (P7) evita dependências
+  que o design não pede. O cookie leva só o id do usuário e o vencimento, sem
+  dado pessoal (LGPD). É `httpOnly`, `SameSite=lax`, `Secure` em produção e
+  vale 8 horas (uma jornada).
+- **Segredo** em `SESSAO_SEGREDO` (pelo menos 32 caracteres). Sem ele, a
+  produção não sobe. Em desenvolvimento, sem a variável, vale um segredo fixo
+  que não protege nada. Documentar no README (tarefa 20).
+- **Mensagens e comportamento do protótipo** (`Main.dc.html`, `entrar()`):
+  "Informe o usuário e a senha.", "Usuário ou senha incorretos." e "Este
+  cadastro está desativado. Fale com o gestor da sua unidade.". O usuário não
+  diferencia maiúsculas e ignora espaços nas pontas. O aviso de cadastro
+  desativado só aparece para quem acertou a senha, então não revela quais
+  logins existem. Pelo mesmo motivo, um login inexistente também passa pelo
+  bcrypt (hash falso), e a resposta demora o mesmo tanto.
+- `usuarioAtual` relê o usuário no banco a cada requisição: quem é desativado
+  perde o acesso na hora, mesmo com o cookie ainda válido.
+- Tela `/login` com `useActionState` (padrão do guia de autenticação do
+  Next 16). A página inicial virou provisória: mostra quem está logado e o
+  botão "Sair", até a tela da escala (tarefa 13) ocupar o lugar. Saíram o
+  conteúdo de exemplo do `create-next-app` e os SVGs de `public/`. O layout
+  passou a `lang="pt-BR"` e ganhou as cores do protótipo, com tema escuro.
+
+**Corrigido:**
+
+- O Next 16, com `cacheComponents`, recusa `Date.now()` durante a
+  pré-renderização. A correção é a da documentação instalada
+  (`functions/io.md`): `await io()` antes de ler a hora em `usuarioAtual`, que
+  já fica dentro de um `<Suspense>` na página.
+- A primeira versão de `verificarCredenciais` devolvia só `null` em qualquer
+  falha. Ao comparar com o protótipo, os testes passaram a exigir o motivo
+  (`VAZIO`, `INCORRETO` ou `DESATIVADO`), para a tela mostrar a mensagem certa.
+
+**Para as tarefas 15 e 16:** como o login não diferencia maiúsculas, os
+cadastros precisam gravar o login em minúsculas.
+
+**Verificação:** TDD seguido. `tests/sessao.test.js` (12 testes) e
+`tests/integracao/login.test.js` (8) falharam primeiro porque `sessao.js` não
+existia. Depois, `next build` sem erros e um roteiro com o servidor de
+desenvolvimento: a senha errada e os campos vazios mostram a mensagem sem criar
+cookie; a senha certa cria o cookie `HttpOnly` e leva à página inicial com
+"Olá, Ana Souza"; e um cookie adulterado volta para o `/login`. 115 testes
+passando e `npm run lint` sem nada.

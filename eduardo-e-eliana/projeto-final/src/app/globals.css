@@ -1,12 +1,23 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f1f4;
+  --foreground: #1f1a1d;
+  --superficie: #ffffff;
+  --borda: #ede3e8;
+  --texto-suave: #5f5560;
+  /* Cor de destaque do protótipo (Main.dc.html). */
+  --destaque: #c2185b;
+  --erro: #b42318;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #141013;
+    --foreground: #f2ecef;
+    --superficie: #1e181c;
+    --borda: #3a3036;
+    --texto-suave: #b7aab2;
+    --destaque: #e0457f;
+    --erro: #f97066;
   }
 }
 
