@@ -910,3 +910,56 @@ deixar vagas livres a mais para cumprir o rodízio, foi descartada.
 
 **Verificação:** 332 testes passando, e `npm run lint` sem nenhum aviso.
 
+
+## Tarefa 20. README (16/12/2026)
+
+**O que mudou no README:**
+
+- **Situação:** tarefas 1 a 19 prontas, com 332 testes. Antes, o README dizia que
+  nada estava implementado.
+- **Tecnologias:** Prisma 7 com SQLite, bcryptjs e cookie de sessão assinado.
+  Antes estavam como "planejado".
+- **Tutorial:**
+  - a URL de clone agora é a do repositório da turma, na branch da dupla. Antes
+    apontava para outro repositório;
+  - entraram os passos de banco, `prisma migrate deploy` e `db:seed`;
+  - o primeiro login com `admin` e a primeira geração de escala.
+- **Print** da tela da escala vista pelo administrador, em
+  `docs/imagens/tela-admin.png`.
+- **Guias:**
+  - gerar a escala;
+  - consultar um dia;
+  - pedir folga;
+  - aprovar ou recusar;
+  - cadastrar folga como gestor;
+  - unidades;
+  - gestores e funcionários;
+  - meus dados.
+- **Referência:**
+  - as 10 rotas, com quem acessa cada uma;
+  - as variáveis `DATABASE_URL` e `SESSAO_SEGREDO`;
+  - os usuários do seed;
+  - os comandos novos;
+  - a estrutura de pastas real.
+
+  Saíram `docs/aulas/` e `public/`, que não existem.
+
+**Verificação:**
+
+- O tutorial foi seguido numa cópia limpa, clonada da branch:
+  - `npm install` gera o cliente do Prisma;
+  - `npx prisma migrate deploy` cria o banco;
+  - `npm run db:seed` imprime a senha;
+  - `npm test` dá 332 testes passando;
+  - `/login` responde 200, e `/` leva para `/escala`.
+- Cada guia foi conferido contra o código: rótulos dos botões, rotas,
+  parâmetros `?mes=` e `?unidade=`, e quem acessa cada tela.
+- Os links internos do README apontam para arquivos que existem.
+
+**Corrigido durante a escrita:** o primeiro texto dizia que a aplicação de
+produção "se recusa a iniciar" sem `SESSAO_SEGREDO`. Lendo `src/lib/sessao.js`,
+a aplicação inicia normalmente, e o erro só aparece ao entrar no sistema. O texto
+foi corrigido.
+
+**Não verificado:** os guias foram conferidos lendo o código, não clicando no
+navegador. A exceção é o print, tirado pelo Eduardo.
