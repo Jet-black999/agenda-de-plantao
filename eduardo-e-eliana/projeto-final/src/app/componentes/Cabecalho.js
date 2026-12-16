@@ -17,6 +17,9 @@ export default function Cabecalho({ usuario, unidadeNome, atual }) {
   const contexto = usuario.perfil === "ADMIN" ? "todas as unidades" : unidadeNome;
   const links = [
     { href: "/escala", rotulo: "Escala" },
+    ...(usuario.perfil === "ADMIN" ? [{ href: "/unidades", rotulo: "Unidades" }] : []),
+    ...(usuario.perfil === "ADMIN" ? [{ href: "/pessoas", rotulo: "Pessoas" }] : []),
+    ...(usuario.perfil === "GESTOR" ? [{ href: "/pessoas", rotulo: "Funcionários" }] : []),
     { href: "/meus-dados", rotulo: "Meus dados" },
   ];
 

@@ -501,3 +501,60 @@ com os 15 CPFs do seed.
   funcionários insuficientes). Depois, o arquivo foi restaurado.
 
 **Verificação:** 16 testes novos. 208 testes passando e `npm run lint` sem nada.
+
+## Tarefa 15. Admin: unidades e gestores (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`.
+
+**Aceito:**
+
+- **Regras do formulário de pessoa:** `src/dominio/cadastro.js` (`validarCadastro`,
+  `normalizarCadastro`), com as regras e mensagens do `validar()` do protótipo:
+  nome com 3 letras ou mais, `CPF inválido`, e-mail, telefone com DDD, login de
+  3 caracteres ou mais e senha de 4 ou mais (só no cadastro novo). CPF e
+  telefone são guardados só com dígitos; e-mail e login, em minúsculas (a
+  pendência da tarefa 12).
+- **Cadastros:** `src/lib/cadastros.js` traz `listarUnidades`, `salvarUnidade`,
+  `excluirUnidade`, `listarPessoas`, `salvarPessoa`, `alternarAtivo` e
+  `buscarPessoaParaEditar`. Toda função chama `pode(...)` antes de ler ou gravar:
+  - unidades e gestores são só do ADMIN;
+  - funcionários são do GESTOR da unidade. O código já serve à tarefa 16;
+  - o cadastro do ADMIN não é editado por aqui.
+- **Unicidade (5.2):** CPF, e-mail e login são conferidos contra todos os
+  cadastros, desativados inclusive. Para o CPF de um cadastro desativado, a
+  mensagem do protótipo sugere reativar (D1). Se duas gravações chegarem juntas,
+  o índice único do banco recusa a segunda (`P2002`) e a mensagem certa é
+  devolvida.
+- **Exclusão de unidade (RN15):** recusada quando há usuários (desativados
+  inclusive) ou escalas, dizendo quantos, com o texto do protótipo.
+- **Na edição, perfil e unidade vêm do banco, não do formulário.** O funcionário
+  fica sempre na unidade do gestor. Só a unidade do gestor é escolhida pelo
+  ADMIN.
+- **Telas:**
+  - `/unidades`: criar, renomear na própria linha e excluir com confirmação em
+    `<dialog>`;
+  - `/pessoas`: o ADMIN vê todos com CPF, e-mail e telefone (5.6) e edita ou
+    desativa só os gestores; busca sem acento, por nome, e-mail, login ou CPF;
+  - `/pessoas/novo` e `/pessoas/[id]`: o formulário devolve o que foi digitado,
+    menos a senha, quando há erro.
+- O cabeçalho ganhou Unidades e Pessoas para o ADMIN, e Funcionários para o
+  GESTOR.
+
+**Verificação:**
+
+- TDD: `cadastro.test.js` (6) e `admin.test.js` (24) falharam primeiro porque os
+  módulos não existiam. `buscarPessoaParaEditar` entrou depois, com o Red dele.
+- No servidor de desenvolvimento, por HTTP:
+  - as listas e as máscaras estão certas;
+  - o gestor é criado e redireciona com o aviso;
+  - um CPF inválido mostra a mensagem e mantém os valores;
+  - a edição mostra o CPF mascarado e não pede senha;
+  - a gestora é mandada para fora de `/unidades`, e a funcionária, para fora de
+    `/pessoas`;
+  - chamando as ações direto: a exclusão do Centro é recusada com "13 usuários";
+    a gestora não exclui e não desativa gestor; o ADMIN não desativa
+    funcionária; desativar e reativar o Otávio funciona.
+- 239 testes passando, `npm run lint` sem nada e `next build` OK.
+
+**Não verificado:** nada foi visto num navegador. O `<dialog>` de exclusão e o
+formulário de renomear na linha ficam para a conferência visual.
