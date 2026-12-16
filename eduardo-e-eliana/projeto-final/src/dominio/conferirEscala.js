@@ -7,6 +7,7 @@
 // borda "A escala gerada não passa na conferência das regras").
 
 import { diasDoMes, somarDias } from "./datas.js";
+import { MOTIVOS_VAGA_LIVRE } from "./vagaLivre.js";
 
 const TURNOS = ["MANHA", "TARDE", "NOITE"];
 const VAGAS_POR_TURNO = 3;
@@ -32,6 +33,13 @@ export function violacoes(
     }
     if (p.status === "LIVRE" && p.funcionarioId != null) {
       erros.push(`Vaga LIVRE com funcionário em ${p.data} ${p.turno}`);
+    }
+    // RN7: toda vaga LIVRE tem um dos motivos, e vaga OCUPADO não tem motivo.
+    if (p.status === "LIVRE" && !MOTIVOS_VAGA_LIVRE.includes(p.motivo)) {
+      erros.push(`RN7: vaga LIVRE sem motivo em ${p.data} ${p.turno}`);
+    }
+    if (p.status === "OCUPADO" && p.motivo != null) {
+      erros.push(`RN7: vaga OCUPADO com motivo em ${p.data} ${p.turno}`);
     }
   }
 

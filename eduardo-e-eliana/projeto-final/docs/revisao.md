@@ -396,3 +396,32 @@ servidor de desenvolvimento: a Ana vê "CPF 123.479.757-73" e "Telefone (11)
 99000-0004"; o administrador vê "Unidade: Todas (administração)"; e sem login
 a página leva ao `/login`. 156 testes passando, `npm run lint` sem nada e
 `next build` sem erros.
+
+## Tarefa 6. Vagas livres e motivo (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana` pelo Eduardo, que
+assumiu as tarefas 6 a 9. Aguardando a revisão da Eliana, porque mexe no
+gerador e no verificador dela.
+
+**Aceito:**
+
+- `src/dominio/vagaLivre.js`: `MINIMO_FUNCIONARIOS = 11` (D2) e
+  `motivoVagaLivre(quantidadeAtivos)` (RN7). Serve à geração e ao ajuste
+  (tarefa 7). A tela da escala passou a usar a mesma constante.
+- `gerarTentativa` grava o motivo em toda vaga `LIVRE`. O motivo depende só de
+  quantos funcionários **ativos** a unidade tem, então é o mesmo no mês
+  inteiro. Um funcionário desativado não conta para o limite.
+- `violacoes` (conferência) passou a acusar vaga `LIVRE` sem motivo e vaga
+  `OCUPADO` com motivo (RN7). Com isso, a conferência antes de salvar (tarefa
+  13) também barra uma escala sem motivo. Os testes da Eliana não mudaram;
+  foram acrescentados dois.
+- Resolve a pendência das tarefas 13 e 14: o turno incompleto de uma escala
+  gerada agora mostra o motivo.
+
+**Verificação:** TDD seguido. `tests/dominio/vagasLivres.test.js` (14 testes)
+falhou primeiro porque `vagaLivre.js` não existia, e o teste novo de
+`regras.test.js` falhou porque o verificador não olhava o motivo. A vaga livre
+de 01/01 com 8 funcionários foi calculada à mão (manhã 1 a 3, tarde 4 a 6,
+noite 7, 8 e uma livre). O teste "aceita vaga LIVRE com um dos dois motivos"
+passou de primeira: ele é uma proteção contra a regra nova acusar demais, e
+não um Red. 172 testes passando e `npm run lint` sem nada.

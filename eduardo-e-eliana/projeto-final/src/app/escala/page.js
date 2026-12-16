@@ -5,6 +5,7 @@ import { io } from "next/cache";
 import Cabecalho from "@/app/componentes/Cabecalho";
 import { diasDoMes, hojeEmBrasilia } from "@/dominio/datas";
 import { resumirMes } from "@/dominio/resumoMes";
+import { MINIMO_FUNCIONARIOS } from "@/dominio/vagaLivre";
 import { db } from "@/lib/db";
 import { buscarEscalaDoMes } from "@/lib/escala";
 import { pode } from "@/lib/permissoes";
@@ -14,9 +15,6 @@ import PainelEscala from "./PainelEscala";
 import estilos from "./escala.module.css";
 
 export const metadata = { title: "Escala · Agenda de plantão" };
-
-// Abaixo disso, faltam pessoas para as 9 vagas de cada dia (RN7, D2).
-const MINIMO_FUNCIONARIOS = 11;
 
 export default function PaginaEscala({ searchParams }) {
   return (

@@ -3,6 +3,7 @@
 
 import { diasDoMes } from "./datas.js";
 import { diasSeguidosAntes, estaDisponivel } from "./disponibilidade.js";
+import { motivoVagaLivre } from "./vagaLivre.js";
 
 const TURNOS = ["MANHA", "TARDE", "NOITE"];
 const VAGAS_POR_TURNO = 3;
@@ -32,8 +33,8 @@ export function gerarEscala(entrada) {
 
 /**
  * Uma tentativa: para cada dia e cada turno, escala os 3 primeiros
- * disponíveis na ordem da RN6. Vaga sem ninguém fica LIVRE (o motivo é da
- * tarefa 6).
+ * disponíveis na ordem da RN6. Vaga sem ninguém fica LIVRE, com o motivo da
+ * RN7 (tarefa 6).
  *
  * @param {object} entrada
  * @param {number} entrada.ano
@@ -51,6 +52,9 @@ export function gerarTentativa(
   // Datas com plantão de cada funcionário, preenchidas ao longo da geração.
   const diasComPlantao = new Map(funcionarios.map((f) => [f.id, []]));
   const plantoes = [];
+  // RN7: o motivo da vaga livre depende só de quantos funcionários ativos a
+  // unidade tem, então é o mesmo para o mês inteiro.
+  const motivo = motivoVagaLivre(funcionarios.filter((f) => f.ativo === true).length);
 
   for (const data of diasDoMes(ano, mes)) {
     for (const turno of TURNOS) {
@@ -78,7 +82,7 @@ export function gerarTentativa(
         });
       }
       for (let vaga = escolhidos.length; vaga < VAGAS_POR_TURNO; vaga++) {
-        plantoes.push({ data, turno, funcionarioId: null, status: "LIVRE", motivo: null });
+        plantoes.push({ data, turno, funcionarioId: null, status: "LIVRE", motivo });
       }
     }
   }

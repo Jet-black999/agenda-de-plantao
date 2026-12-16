@@ -88,6 +88,23 @@ describe("violacoes", () => {
     expect(texto).toMatch(/OCUPADO sem funcionário/);
     expect(texto).toMatch(/LIVRE com funcionário/);
   });
+
+  // Tarefa 6: toda vaga LIVRE tem o motivo da RN7, e vaga OCUPADO não tem.
+  it("acusa vaga LIVRE sem motivo e vaga OCUPADO com motivo (RN7)", () => {
+    const plantoes = escalaValida();
+    Object.assign(plantoes[0], { funcionarioId: null, status: "LIVRE", motivo: null });
+    plantoes[1].motivo = "FUNCIONARIOS_DE_FOLGA";
+    const texto = violacoes(plantoes, contexto).join("\n");
+    expect(texto).toMatch(/RN7: vaga LIVRE sem motivo em 2026-02-01 MANHA/);
+    expect(texto).toMatch(/RN7: vaga OCUPADO com motivo em 2026-02-01 MANHA/);
+  });
+
+  it("aceita vaga LIVRE com um dos dois motivos da RN7", () => {
+    const plantoes = escalaValida();
+    Object.assign(plantoes[0], { funcionarioId: null, status: "LIVRE", motivo: "FUNCIONARIOS_DE_FOLGA" });
+    Object.assign(plantoes[1], { funcionarioId: null, status: "LIVRE", motivo: "FUNCIONARIOS_INSUFICIENTES" });
+    expect(violacoes(plantoes, contexto)).toEqual([]);
+  });
 });
 
 describe("contarLivres", () => {
