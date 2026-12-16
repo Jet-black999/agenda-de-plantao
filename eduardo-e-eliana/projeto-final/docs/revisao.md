@@ -462,3 +462,41 @@ vira dígito 0 (`000.000.006-04`). 192 testes passando e `npm run lint` sem nada
 
 **Pendente:** o teste de que todos os CPFs do seed são válidos fica para depois
 da tarefa 7, como o Eduardo decidiu (tarefa 11).
+
+## Tarefa 7. Ajustar um dia (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`.
+
+**Aceito:**
+
+- `ajustarDia(escala, data, funcionarioId)` em `src/dominio/ajustarDia.js`,
+  com `escala = { ano, mes, plantoes, funcionarios, folgasAprovadas }` (D-09) e
+  os 7 passos da seção 2.3.3 de `specs/004-pedir-folga/plan.md`:
+  - quem não tem plantão no dia recebe a escala de volta, sem mudança;
+  - os candidatos passam por `estaDisponivel` com o limite 6, contando antes e
+    depois da data (D-10, D-22). Com isso, `disponibilidade.js` foi
+    reaproveitado sem mudança;
+  - o rodízio (RN5) é conferido só para o candidato (D-23);
+  - a ordem é a RN6 do ajuste: menos plantões, menos dias seguidos antes, id;
+  - sem candidato, a vaga fica `LIVRE` com `motivoVagaLivre` (tarefa 6). Nada
+    é reorganizado em outros dias (D-24);
+  - a escala recebida não é alterada; a função devolve uma nova.
+- **Exemplo 4.5 calculado à mão** a partir da escala gerada com 12
+  funcionários: em 20/01, os livres são o 1, o 2 e o 3, empatados em plantões
+  (23) e em dias seguidos antes (5, de 15 a 19). Decide o id, e o 1 entra no
+  lugar da "Carla" (o 10, primeira vaga da manhã, como no QA do protótipo).
+- **Caso 7.9 montado à mão** em fevereiro de 2026, que começa num domingo: o
+  candidato que a RN6 escolheria ficaria com as folgas só nos domingos, então
+  entra o seguinte.
+
+**Corrigido / observado:**
+
+- **Desvio do protocolo:** o `tasks.md` pede Red e Green par a par (7.1/7.2 até
+  7.11/7.12). Os testes foram escritos todos antes da implementação, e o único
+  Red foi "a função não existe". Para compensar, foi feita uma **checagem de
+  mutação**: cada regra foi desligada no código, uma por vez, e o teste dela
+  falhou (RN5 → 7.9; limite 7 → Bruno de 11 a 16; cada critério da RN6 → o
+  teste do critério; o retorno de 7.1 → 7.1; o motivo fixo → os dois testes de
+  funcionários insuficientes). Depois, o arquivo foi restaurado.
+
+**Verificação:** 16 testes novos. 208 testes passando e `npm run lint` sem nada.
