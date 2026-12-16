@@ -1,0 +1,352 @@
+.pagina {
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.carregandoPagina {
+  padding: 2rem 1rem;
+  color: var(--texto-suave);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.titulo {
+  font-size: 1.5rem;
+}
+
+.subtitulo {
+  margin-top: 0.25rem;
+  color: var(--texto-suave);
+}
+
+.navMes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.escolhaUnidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.escolhaUnidade label {
+  font-weight: 600;
+}
+
+.escolhaUnidade select {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--borda);
+  border-radius: 0.625rem;
+  background: var(--superficie);
+  color: inherit;
+  font: inherit;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.botaoPrimario,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botaoPrimario {
+  border: 0;
+  background: var(--destaque);
+  color: #ffffff;
+}
+
+.botaoPrimario:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.botaoSecundario {
+  border: 1.5px solid var(--borda);
+  background: var(--superficie);
+  color: inherit;
+  font-weight: 600;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.erro {
+  color: var(--erro);
+}
+
+.aviso {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+}
+
+.dialogo {
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--superficie);
+  color: var(--foreground);
+}
+
+.dialogo::backdrop {
+  background: rgb(31 26 29 / 0.45);
+}
+
+.dialogo h2 {
+  font-size: 1.25rem;
+}
+
+.dialogo p {
+  margin-top: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.botoesDialogo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.gerando,
+.vazio {
+  padding: 2rem 1.5rem;
+  border: 1px dashed var(--borda);
+  border-radius: 1rem;
+  background: var(--superficie);
+}
+
+.gerando h2,
+.vazio h2 {
+  font-size: 1.125rem;
+}
+
+.gerando p,
+.vazio p {
+  margin-top: 0.5rem;
+  color: var(--texto-suave);
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+.cartaoResumo {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.875rem;
+  background: var(--superficie);
+}
+
+.cartaoResumo dt {
+  font-size: 0.8125rem;
+  color: var(--texto-suave);
+}
+
+.cartaoResumo dd {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.busca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 24rem;
+}
+
+.busca label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.busca input {
+  height: 2.75rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: inherit;
+  font: inherit;
+}
+
+/* Visível só para leitores de tela. */
+.semEstilo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A tabela rola para os lados dentro do quadro; a página não. */
+.rolagem {
+  overflow-x: auto;
+  border: 1px solid var(--borda);
+  border-radius: 0.875rem;
+  background: var(--superficie);
+}
+
+.tabela {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.25rem;
+  text-align: center;
+  border-bottom: 1px solid var(--borda);
+}
+
+.colunaNome {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 11rem;
+  padding: 0.375rem 0.75rem !important;
+  text-align: left !important;
+  white-space: nowrap;
+  font-weight: 600;
+  background: var(--superficie);
+  border-right: 1px solid var(--borda);
+}
+
+.colunaDia a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2rem;
+  padding: 0.25rem 0;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+.colunaDia a:hover,
+.colunaDia a:focus-visible {
+  background: var(--destaque-suave);
+}
+
+.letraSemana {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.hoje a {
+  background: var(--destaque);
+  color: #ffffff;
+}
+
+.hoje a .letraSemana {
+  color: #ffffff;
+}
+
+.fimDeSemana {
+  background: var(--fim-de-semana);
+}
+
+.colunaTotal {
+  padding: 0.375rem 0.75rem !important;
+  text-align: right !important;
+  font-weight: 700;
+}
+
+.voce > * {
+  background: var(--destaque-suave);
+}
+
+.etiqueta {
+  margin-left: 0.5rem;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.turno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+.manha {
+  background: var(--manha-fundo);
+  color: var(--manha-texto);
+}
+
+.tarde {
+  background: var(--tarde-fundo);
+  color: var(--tarde-texto);
+}
+
+.noite {
+  background: var(--noite-fundo);
+  color: var(--noite-texto);
+}
+
+.folga {
+  border: 1.5px dashed var(--borda);
+  color: var(--texto-suave);
+}
+
+.linhaLivres,
+.celulaLivre {
+  background: var(--aviso-fundo) !important;
+  color: var(--aviso-texto);
+  font-weight: 700;
+}
+
+.semResultado {
+  padding: 1rem !important;
+  color: var(--texto-suave);
+}
+
+.legenda {
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}

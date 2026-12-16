@@ -6,7 +6,19 @@
   --texto-suave: #5f5560;
   /* Cor de destaque do protótipo (Main.dc.html). */
   --destaque: #c2185b;
+  --destaque-suave: #fbe9f0;
   --erro: #b42318;
+  --aviso-fundo: #fef3c7;
+  --aviso-texto: #92400e;
+  --ok-texto: #067647;
+  --fim-de-semana: #f6f1f4;
+  /* Turnos (protótipo, lista por funcionário). */
+  --manha-fundo: #fef3c7;
+  --manha-texto: #92400e;
+  --tarde-fundo: #e0f2fe;
+  --tarde-texto: #075985;
+  --noite-fundo: #e0e7ff;
+  --noite-texto: #3730a3;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,7 +29,18 @@
     --borda: #3a3036;
     --texto-suave: #b7aab2;
     --destaque: #e0457f;
+    --destaque-suave: #3a1d2a;
     --erro: #f97066;
+    --aviso-fundo: #3d2e0a;
+    --aviso-texto: #fcd34d;
+    --ok-texto: #47cd89;
+    --fim-de-semana: #1a1418;
+    --manha-fundo: #3d2e0a;
+    --manha-texto: #fcd34d;
+    --tarde-fundo: #0c2d40;
+    --tarde-texto: #7dd3fc;
+    --noite-fundo: #1e1f4a;
+    --noite-texto: #a5b4fc;
   }
 }
 

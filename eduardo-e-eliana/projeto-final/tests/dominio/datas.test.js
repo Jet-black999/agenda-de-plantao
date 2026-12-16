@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diasDoMes, somarDias } from "@/dominio/datas";
+import { diasDoMes, hojeEmBrasilia, somarDias } from "@/dominio/datas";
 
 describe("diasDoMes", () => {
   it("janeiro de 2026 tem 31 dias", () => {
@@ -40,5 +40,21 @@ describe("somarDias", () => {
 
   it("volta um dia de março para fevereiro de ano bissexto", () => {
     expect(somarDias("2028-03-01", -1)).toBe("2028-02-29");
+  });
+});
+
+// "Hoje" é a data em Brasília (spec, Definições), mesmo com o servidor em UTC.
+// Brasília está 3 horas atrás do UTC (sem horário de verão desde 2019).
+describe("hojeEmBrasilia", () => {
+  it("às 01h30 UTC de 29/01 ainda é 28/01 em Brasília (22h30)", () => {
+    expect(hojeEmBrasilia(new Date("2026-01-29T01:30:00Z"))).toBe("2026-01-28");
+  });
+
+  it("às 03h00 UTC de 29/01 já é 29/01 em Brasília (meia-noite)", () => {
+    expect(hojeEmBrasilia(new Date("2026-01-29T03:00:00Z"))).toBe("2026-01-29");
+  });
+
+  it("às 02h59 UTC de 01/01/2027 ainda é 31/12/2026 em Brasília", () => {
+    expect(hojeEmBrasilia(new Date("2027-01-01T02:59:00Z"))).toBe("2026-12-31");
   });
 });

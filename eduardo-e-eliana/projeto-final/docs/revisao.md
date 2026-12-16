@@ -265,3 +265,74 @@ desenvolvimento: a senha errada e os campos vazios mostram a mensagem sem criar
 cookie; a senha certa cria o cookie `HttpOnly` e leva à página inicial com
 "Olá, Ana Souza"; e um cookie adulterado volta para o `/login`. 115 testes
 passando e `npm run lint` sem nada.
+
+## Tarefa 13. Gerar a escala pela tela (15/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`, aguardando a
+validação do Eduardo e a revisão da Eliana.
+
+**Commits:** `06437ab` (a conferência das regras sai de `tests/` e vai para
+`src/dominio/conferirEscala.js`) e o commit da tarefa, com a mensagem do plano.
+
+**Aceito:**
+
+- `src/lib/escala.js`, testável com um banco próprio:
+  - `gerarEGravarEscala` confere `pode(GERAR_ESCALA)` e o mês, monta a entrada
+    do gerador (só funcionários **ativos** da unidade, em ordem de cadastro, e
+    só as folgas **aprovadas** do mês) e grava `Escala` e `Plantao`. Se o mês
+    já tem escala, devolve `precisaConfirmar`. Confirmado, apaga a anterior e
+    grava a nova na mesma transação (1.6, RN8, D7);
+  - `buscarEscalaDoMes` confere `pode(CONSULTAR_ESCALA)` e devolve o que a tela
+    precisa. O e-mail de cada pessoa só vai para quem pode vê-lo
+    (`VER_DADOS_PESSOAIS`): o gestor e o administrador buscam por e-mail
+    (5.3, 5.6), e o funcionário nunca o recebe (5.4). Quem foi desativado
+    continua na lista dos meses em que tem plantão (D1).
+- **Conferência antes de salvar** (caso de borda da spec): a escala gerada
+  passa por `violacoes` (RN1 a RN4). Com alguma violação, nada é salvo e a
+  escala anterior continua valendo. Para o servidor poder importar o
+  verificador da Eliana, ele foi movido para `src/dominio/conferirEscala.js`.
+  `tests/dominio/regras.js` reexporta a mesma função, e nenhum teste dela
+  mudou. O teste usa um gerador com defeito, injetado por parâmetro (`gerar`).
+- `hojeEmBrasilia(agora)` em `datas.js` (spec, Definições: "Hoje"), que define
+  o mês padrão da tela. A tarefa 18 vai reaproveitá-la.
+- `resumirMes` em `src/dominio/resumoMes.js`: dias completos, turnos
+  incompletos e vagas livres, como no protótipo.
+- Tela `/escala`, seguindo a alternativa B do protótipo (decisão do PRD):
+  - navegação entre meses (`?mes=AAAA-MM`). O administrador escolhe a unidade
+    (`?unidade=`); gestor e funcionário veem a própria;
+  - botão "Gerar a escala de …" ou "Gerar de novo" só para quem pode gerar,
+    com o estado de carregamento ("Gerando a escala de …", botão bloqueado), a
+    caixa "Substituir a escala?" e a mensagem de erro;
+  - resumo do gestor (dias completos, turnos incompletos, vagas livres) e do
+    funcionário (seus plantões, dias sem plantão, próximo plantão);
+  - lista por funcionário: turno por cor e letra (M, T, N), folga aprovada
+    (F), total de plantões, linha "Vagas livres", fim de semana e hoje
+    destacados, coluna dos nomes fixa e rolagem lateral só dentro do quadro;
+  - busca sem acentos, por nome (todos) ou e-mail (gestor e administrador);
+  - aviso de funcionários insuficientes com menos de 11 ativos (D2).
+- Cabeçalho comum (`src/app/componentes/Cabecalho.js`) com o usuário, o perfil
+  e "Sair". A página `/` e o login passam a levar à `/escala`.
+
+**Pendências deixadas para outras tarefas:**
+
+- Cada dia do cabeçalho da lista leva para `/escala/AAAA-MM-DD`, que é a
+  tarefa 14 (até lá, a página não existe).
+- As vagas `LIVRE` são gravadas com `motivo` vazio, porque o gerador ainda não
+  preenche o motivo (tarefa 6, que não é deste recorte).
+
+**Verificação:** TDD seguido. `tests/integracao/escala.test.js` (18 testes),
+`tests/dominio/resumoMes.test.js` (2) e os 3 testes de `hojeEmBrasilia`
+falharam primeiro porque as funções não existiam. Depois, `next build` sem
+erros e um roteiro com o servidor de desenvolvimento e o seed:
+
+- a gestora vê "Ainda não há escala de janeiro", gera, vê "31 de 31" dias
+  completos e a lista. Gerar de novo pede confirmação, e confirmado substitui;
+- a gestora é recusada na Unidade Norte;
+- a funcionária vê "Seus plantões no mês: 23", não recebe o e-mail de nenhum
+  colega nem o botão de gerar, e é recusada ao chamar a ação direto;
+- o administrador gera a Unidade Norte (0 funcionários): aviso de funcionários
+  insuficientes e 279 vagas livres.
+
+O estado de carregamento e a caixa de confirmação rodam no navegador e não
+foram vistos: nesta sessão não havia ferramenta de navegador. Conferir na
+validação. 138 testes passando e `npm run lint` sem nada.

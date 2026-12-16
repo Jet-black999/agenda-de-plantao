@@ -24,7 +24,7 @@ export async function entrar(_estadoAnterior, formData) {
   }
 
   await criarSessao(resultado.usuario.id);
-  redirect("/");
+  redirect("/escala");
 }
 
 export async function sair() {

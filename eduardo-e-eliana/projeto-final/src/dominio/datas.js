@@ -36,3 +36,20 @@ export function somarDias(data, dias) {
     doisDigitos(resultado.getUTCDate())
   );
 }
+
+const FORMATO_BRASILIA = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Sao_Paulo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/**
+ * A data de hoje no fuso de Brasília, sem hora (spec, Definições: "Hoje").
+ * @param {Date} agora
+ * @returns {string} AAAA-MM-DD
+ */
+export function hojeEmBrasilia(agora) {
+  // O formato en-CA já sai como AAAA-MM-DD.
+  return FORMATO_BRASILIA.format(agora);
+}
