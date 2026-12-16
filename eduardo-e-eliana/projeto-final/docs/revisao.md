@@ -336,3 +336,37 @@ erros e um roteiro com o servidor de desenvolvimento e o seed:
 O estado de carregamento e a caixa de confirmação rodam no navegador e não
 foram vistos: nesta sessão não havia ferramenta de navegador. Conferir na
 validação. 138 testes passando e `npm run lint` sem nada.
+
+## Tarefa 14. Consultar um dia (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`, aguardando a
+validação do Eduardo e a revisão da Eliana.
+
+**Aceito:**
+
+- `buscarDia(db, usuario, { unidadeId, data })` em `src/lib/escala.js`: confere
+  `pode(CONSULTAR_ESCALA)` e a data (formato e calendário: `2026-02-30` é
+  recusada), e devolve os três turnos com os nomes em ordem alfabética, as
+  vagas livres e o motivo (2.1, 2.2). Dos colegas vão só o id e o nome (5.4).
+- Página `/escala/AAAA-MM-DD`: título por extenso, unidade, voltar para o mês,
+  dia anterior e seguinte, um quadro por turno, aviso de "Turno incompleto"
+  com as vagas que faltam e o motivo, e a etiqueta "você". O administrador
+  escolhe a unidade por `?unidade=`; para os outros perfis, o parâmetro é
+  ignorado e vale a unidade da sessão.
+- Os params da rota dinâmica ficam dentro de um `<Suspense>`, como pede a
+  documentação do Next 16 com `cacheComponents` (`dynamic-routes.md`).
+
+**Pendência da tarefa 6 (fora deste recorte):** o gerador grava as vagas
+`LIVRE` sem motivo. Por isso, numa escala gerada de verdade, o turno
+incompleto aparece com as vagas que faltam, mas sem o motivo. O teste do
+critério 2.2 usa uma escala montada à mão, com o motivo gravado, e passa:
+quando a tarefa 6 preencher o motivo, a tela já o mostra.
+
+**Verificação:** TDD seguido. `tests/integracao/dia.test.js` (11 testes)
+falhou primeiro porque `buscarDia` não existia. Depois, `next build` sem erros
+e um roteiro com o servidor de desenvolvimento: a Ana vê "Terça, 20 de janeiro
+de 2026" com 9 nomes nos três turnos e nenhum e-mail; a data `2026-02-30`
+mostra "Data inválida."; um mês sem escala mostra o aviso; o administrador vê
+os três turnos incompletos da Unidade Norte; e a Ana, pedindo a Unidade Norte
+pelo endereço, continua vendo a própria. 149 testes passando e `npm run lint`
+sem nada.

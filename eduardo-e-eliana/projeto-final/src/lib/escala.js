@@ -11,6 +11,7 @@ export const MENSAGENS_ESCALA = {
   SEM_PERMISSAO_GERAR: "Você não tem permissão para gerar a escala desta unidade.",
   SEM_PERMISSAO_VER: "Você não tem permissão para ver a escala desta unidade.",
   MES_INVALIDO: "Mês inválido.",
+  DATA_INVALIDA: "Data inválida.",
   UNIDADE_INEXISTENTE: "Unidade não encontrada.",
   CONFERENCIA:
     "A escala gerada não passou na conferência das regras e não foi salva. " +
@@ -176,4 +177,73 @@ export async function buscarEscalaDoMes(db, usuario, { unidadeId, ano, mes }) {
     folgasAprovadas: await folgasAprovadasDoMes(db, unidadeId, ano, mes),
     funcionariosAtivos: pessoas.filter((p) => p.ativo && p.unidadeId === unidadeId).length,
   };
+}
+
+const TURNOS = ["MANHA", "TARDE", "NOITE"];
+
+/** { ano, mes } de uma data AAAA-MM-DD que existe no calendário; senão, null. */
+function lerData(data) {
+  const partes = /^(\d{4})-(\d{2})-\d{2}$/.exec(String(data ?? ""));
+  if (!partes) return null;
+  const ano = Number(partes[1]);
+  const mes = Number(partes[2]);
+  if (!mesValido(ano, mes) || !diasDoMes(ano, mes).includes(data)) return null;
+  return { ano, mes };
+}
+
+/**
+ * Um dia da escala (História 2): os três turnos, os nomes de quem está em cada
+ * um e, no turno incompleto, quantas vagas faltam e o motivo (2.1, 2.2). Dos
+ * colegas, só o nome (5.4).
+ *
+ * @returns {Promise<{ erro: string } | {
+ *   unidade: { id: number, nome: string },
+ *   escala: boolean,
+ *   turnos: { turno: string, pessoas: { id: number, nome: string }[],
+ *             vagasLivres: number, motivo: string|null }[],
+ * }>}
+ */
+export async function buscarDia(db, usuario, { unidadeId, data }) {
+  if (!pode(usuario, "CONSULTAR_ESCALA", { unidadeId })) {
+    return { erro: MENSAGENS_ESCALA.SEM_PERMISSAO_VER };
+  }
+  const mesDoDia = lerData(data);
+  if (!mesDoDia) return { erro: MENSAGENS_ESCALA.DATA_INVALIDA };
+
+  const unidade = await db.unidade.findUnique({
+    where: { id: unidadeId },
+    select: { id: true, nome: true },
+  });
+  if (!unidade) return { erro: MENSAGENS_ESCALA.UNIDADE_INEXISTENTE };
+
+  const escala = await db.escala.findUnique({
+    where: { unidadeId_ano_mes: { unidadeId, ...mesDoDia } },
+    select: {
+      plantoes: {
+        where: { data },
+        select: {
+          turno: true,
+          status: true,
+          motivo: true,
+          usuario: { select: { id: true, nome: true } },
+        },
+      },
+    },
+  });
+  if (!escala) return { unidade, escala: false, turnos: [] };
+
+  const turnos = TURNOS.map((turno) => {
+    const vagas = escala.plantoes.filter((p) => p.turno === turno);
+    const livres = vagas.filter((p) => p.status === "LIVRE");
+    return {
+      turno,
+      pessoas: vagas
+        .filter((p) => p.status === "OCUPADO" && p.usuario)
+        .map((p) => ({ id: p.usuario.id, nome: p.usuario.nome }))
+        .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
+      vagasLivres: livres.length,
+      motivo: livres.find((p) => p.motivo)?.motivo ?? null,
+    };
+  });
+  return { unidade, escala: true, turnos };
 }
