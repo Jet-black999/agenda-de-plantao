@@ -852,3 +852,42 @@ Cobre o achado M2 da revisão final, na parte do critério 1.3.
 **Desvio de protocolo:** o teste nasceu verde, porque o código já cumpria a
 regra. No lugar do Red, foi feita uma checagem de mutação: com a tentativa A
 usando teto 6, 6 testes falham.
+
+## Tarefa 5. Folga semanal rotativa (16/12/2026)
+
+**O que foi feito:** `tests/dominio/folgaSemanal.test.js`, com 13 testes.
+
+- **Critério 1.5:** com 11, 12 e 15 funcionários, sem folgas aprovadas, em meses
+  de 28, 30 e 31 dias, as folgas semanais de cada um caem em pelo menos 2 dias da
+  semana.
+- **Caso de borda da RN5:** 12 funcionários em fevereiro de 2026, e o funcionário
+  1 com folga aprovada de 07/02 a 28/02. Ele fica com menos de 2 folgas semanais,
+  então a regra não se aplica a ele, e a escala passa na conferência.
+- **`cumpreRodizio` testado direto:** com 0 ou 1 folga semanal, a regra é
+  cumprida; com 2 folgas no mesmo dia da semana, é quebrada.
+
+Cobre o achado M2 da revisão final, na parte do critério 1.5.
+
+**Checagem de mutação:** tirar "menos plantões no mês" da escolha (RN6) não
+derruba nenhum teste. Nos meses testados, o rodízio vem do teto de dias seguidos
+(RN4, D6), e não da ordem de escolha.
+
+**Achado M3, novo e em aberto: com menos de 11 funcionários disponíveis, a RN5
+quebra para todos.**
+
+- Com 10 pessoas para 9 vagas por dia e o teto de 6, cada uma cai num ciclo de 6
+  dias de trabalho e 1 de folga. O ciclo tem 7 dias, e por isso a folga cai
+  sempre no mesmo dia da semana.
+- Nenhuma troca resolve: quem pega o dia de folga emenda dois blocos de 6 e
+  passaria do teto.
+- Acontece com 8, 9 e 10 funcionários sem folgas aprovadas, e com 11 quando um
+  deles está de folga por semanas. Com 8 e 9, fevereiro de 2026 escapa.
+- Vem do gerador desde a tarefa 3, não da correção do M1.
+- A spec só exige o 1.5 com 11 ou mais, e abaixo de 11 a unidade já tem
+  funcionários insuficientes (D2). Mas o texto da RN5 não abre essa exceção.
+- Decisão da dupla:
+  - escrever a exceção na RN5;
+  - ou deixar vagas livres a mais para cumprir o rodízio.
+
+**Verificação:** 330 testes passando (eram 299, e entraram 31 novos), e
+`npm run lint` sem nenhum aviso.
