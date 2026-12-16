@@ -836,3 +836,19 @@ RN1 e RN7 não mudam, porque cada turno fica com as mesmas vagas.
 
 **Não feito:** os testes dos critérios 1.3 e 1.5 (achado M2, tarefas 4 e 5) e os
 achados menores m1 a m4.
+
+## Tarefa 4. Regras de descanso em meses reais (16/12/2026)
+
+**O que foi feito:** `tests/dominio/descanso.test.js`, com 18 testes:
+
+- 11, 12 e 15 funcionários;
+- fevereiro de 2026 (28 dias), abril de 2026 (30) e janeiro de 2026 (31);
+- sem folgas aprovadas, o teto é de 5 dias seguidos (1.3, 1.4, D6);
+- com 4 folgas aprovadas fixas, o teto é de 6 dias seguidos, e ninguém trabalha
+  na própria folga (1.2, 1.3, 1.4).
+
+Cobre o achado M2 da revisão final, na parte do critério 1.3.
+
+**Desvio de protocolo:** o teste nasceu verde, porque o código já cumpria a
+regra. No lugar do Red, foi feita uma checagem de mutação: com a tentativa A
+usando teto 6, 6 testes falham.
