@@ -700,3 +700,92 @@ Roteiro para conferir em `/folgas` com os dados do seed (senha `plantao123`):
 
 **Não verificado:** o `tasks.md` pede que o roteiro seja conferido no navegador.
 Foi conferido só por HTTP; falta a conferência visual do Eduardo.
+
+## Tarefa 19. Revisão final independente (16/12/2026)
+
+**Como foi feita:** um subagente que não escreveu o código revisou `src/` e
+`tests/` contra a `spec.md`, a constituição, o design e o plano. Ele recebeu só a
+pergunta, sem as conclusões de quem implementou. Ele não alterou nenhum arquivo.
+O achado M1 foi reproduzido de novo, fora da revisão, antes de ser registrado.
+
+**Saída do `npm test` (16/12/2026, commit 8174d8f):**
+
+```
+> agenda-plantao@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/emporio/CODING/DiverseDev/cd/especificar-e-construir-com-ia/eduardo-e-eliana/projeto-final
+
+
+ Test Files  23 passed (23)
+      Tests  296 passed (296)
+   Start at  14:45:34
+   Duration  8.16s (tests 92%, import 6%, transform 2%)
+```
+
+`npm run lint` terminou sem nenhum aviso.
+
+**Achados:**
+
+- **Grave:** nenhum.
+- **M1. Moderado, confirmado. Com folgas aprovadas, a geração pode quebrar a
+  RN5.**
+  - O que a spec diz: a RN5 vale para todos que têm 2 ou mais folgas semanais.
+  - O que o código faz: o gerador não confere a RN5. O rodízio da folga semanal
+    só aparece como efeito da ordem de escolha (D4). A conferência antes de
+    salvar cobre só RN1 a RN4.
+  - Caso reproduzido: 11 funcionários, setembro de 2026, com estas folgas
+    aprovadas:
+    - funcionário 5 em 01/09, 04/09 e 07/09;
+    - funcionário 4 em 28/09;
+    - funcionário 10 em 19/09;
+    - funcionário 1 em 01/09.
+
+    O gerador fica com a tentativa B, e o funcionário 5 tem as 3 folgas semanais
+    na segunda-feira (14/09, 21/09 e 28/09).
+  - Frequência: aconteceu em 6 de 3.000 meses sorteados, todos com 11
+    funcionários. Sem folgas aprovadas, não aconteceu nenhuma vez.
+  - **Ainda não corrigido.** Há dois caminhos, e a escolha é da dupla:
+    - corrigir o gerador, que é a tarefa 3;
+    - restringir a RN5 na spec ao caso sem folgas aprovadas.
+- **M2. Moderado. Faltam testes:**
+  - o critério 1.5 não tem teste na geração;
+  - o 1.3 só é testado com 11 funcionários em janeiro. Faltam 12 e 15
+    funcionários e os meses de 28 e 30 dias.
+
+  São as tarefas 4 e 5, que ainda não têm dono. Na simulação do revisor, o código
+  cumpre os dois critérios.
+- **Menores:**
+  - m1. O admin vê o CPF e o contato de funcionários na lista `/pessoas`, mas
+    `/pessoas/<id>` de um funcionário responde "Cadastro não encontrado" para ele.
+    O critério 5.6 fala em "abrir o cadastro".
+  - m2. Aprovar o pedido de um funcionário desativado é aceito, mas cadastrar uma
+    folga para ele é recusado. A spec não trata desse caso.
+  - m3. `/pessoas?aviso=<texto>` mostra qualquer texto como aviso de sucesso. Não
+    há XSS, porque o React escapa o texto.
+  - m4 (a confirmar). Um `id` ou um `unidadeId` que não é número vira `NaN` antes
+    de chegar ao Prisma, e o resultado pode ser um erro 500 em vez de uma recusa.
+- **Verificado sem problema:**
+  - todas as server actions conferem a sessão e a permissão;
+  - a unidade e o perfil vêm do banco ou da sessão, nunca do formulário;
+  - o funcionário só vê o nome dos colegas;
+  - nenhum `.env` nem `.db` versionado. A senha do seed (`plantao123`) é só de
+    desenvolvimento.
+
+**Código fora da spec, vindo do protótipo:**
+
+- busca na escala e em pessoas;
+- resumo do mês;
+- navegação entre dias;
+- marca "F" das folgas aprovadas dos colegas na grade;
+- validações de formato de telefone, e-mail, login e senha;
+- nome de unidade único.
+
+Nenhum desses extras quebra uma regra da spec.
+
+**Divergências de documentação:**
+
+- O `design.md` prevê as rotas `app/admin/` e `app/funcionarios/`, mas o código
+  usa `app/unidades/` e `app/pessoas/`.
+- O README ainda diz "bcrypt (planejado)". Fica para a tarefa 20.
