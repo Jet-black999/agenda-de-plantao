@@ -329,6 +329,7 @@ As permissões detalhadas estão em [`docs/design.md`](docs/design.md#permissõe
 │   └── *.test.js         ← permissões e sessão
 ├── .node-version         ← versão do Node.js usada no projeto
 ├── AGENTS.md             ← instruções do Next.js para agentes de código
+├── CLAUDE.md             ← convenções de trabalho da dupla e do agente
 ├── package.json
 ├── prisma.config.mjs     ← configuração do Prisma (banco, migrações, seed)
 └── vitest.config.mjs

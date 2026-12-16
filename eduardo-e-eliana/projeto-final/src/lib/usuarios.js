@@ -1,5 +1,5 @@
 // Dados de usuários para as telas. Dado pessoal só para quem pode ver
-// (constituição, P6; tabela de permissões do design).
+// (constituição, P5; tabela de permissões do design).
 
 import { pode } from "./permissoes.js";
 

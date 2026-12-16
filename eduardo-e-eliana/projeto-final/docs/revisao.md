@@ -1021,3 +1021,31 @@ código. Assim, quem lê o código acha a regra na spec.
 
 Os testes citam os critérios pelo número, e não pelo texto, então nenhum teste
 mudou.
+
+## Feedback da Aula 07: constituição com 5 princípios (16/12/2026)
+
+**Decisão da dupla:** o Eduardo pediu a mudança em call com a Eliana, como
+exige a seção "Como mudar esta constituição". A aula pede de 3 a 5 princípios,
+e o professor sugeriu ficar com os princípios 1 a 6 ou juntar o 5 e o 6. A
+dupla juntou os dois.
+
+**O que mudou:**
+
+- **`constituicao.md`:** ficaram 5 princípios.
+  - Os princípios 1 a 4 não mudaram.
+  - O 5, "Permissão e dado pessoal protegidos", junta o antigo 5 (permissão
+    checada no servidor) e o antigo 6 (dado pessoal só para quem pode ver).
+  - A numeração usada em `specs/004-pedir-folga/spec.md` (princípios 3, 4 e 5)
+    continua apontando para a mesma regra.
+- **`CLAUDE.md` (novo):** recebeu os antigos 7 a 10, que são convenções de
+  trabalho, e não princípios do projeto: simplicidade, idioma, commits e revisão
+  do que o agente propõe.
+  - O texto do antigo 9 dizia `master`. Ele foi corrigido para a branch real da
+    dupla, `aluno/eduardo-e-eliana`, e para a `main`, que exige a aprovação do
+    professor (CODEOWNERS).
+  - O `CLAUDE.md` importa o `AGENTS.md` do Next.js.
+- **`src/lib/usuarios.js`:** o comentário "constituição, P6" virou "P5". Só
+  mudou o comentário.
+- **README:** o `CLAUDE.md` entrou na estrutura de pastas.
+
+**Verificação:** 332 testes passando, e `npm run lint` sem nenhum aviso.
