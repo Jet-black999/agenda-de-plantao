@@ -442,3 +442,23 @@ não um Red. 172 testes passando e `npm run lint` sem nada.
 `specs/004-pedir-folga/tasks.md` e mais a virada de ano, falharam primeiro
 porque a função não existia. Datas contadas à mão no calendário. 179 testes
 passando e `npm run lint` sem nada.
+
+## Tarefa 9. Validar CPF (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`.
+
+**Aceito:**
+
+- `cpfValido(cpf)` e `somenteDigitos(texto)` em `src/dominio/cpf.js`. Aceita o
+  CPF com ou sem pontuação, exige 11 dígitos, recusa sequências de dígitos
+  iguais e confere os dois dígitos verificadores (RN13, 5.1). `somenteDigitos`
+  serve aos cadastros (tarefas 15 e 16), que guardam o CPF só com dígitos,
+  como o seed.
+
+**Verificação:** TDD seguido. Os 13 testes falharam primeiro porque `cpf.js` não
+existia. Os dígitos verificadores dos CPFs de teste foram calculados à mão, e
+as contas estão no comentário do teste. Um dos casos é o do resto 10, que
+vira dígito 0 (`000.000.006-04`). 192 testes passando e `npm run lint` sem nada.
+
+**Pendente:** o teste de que todos os CPFs do seed são válidos fica para depois
+da tarefa 7, como o Eduardo decidiu (tarefa 11).
