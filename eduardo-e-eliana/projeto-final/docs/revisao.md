@@ -885,9 +885,28 @@ quebra para todos.**
 - Vem do gerador desde a tarefa 3, não da correção do M1.
 - A spec só exige o 1.5 com 11 ou mais, e abaixo de 11 a unidade já tem
   funcionários insuficientes (D2). Mas o texto da RN5 não abre essa exceção.
-- Decisão da dupla:
-  - escrever a exceção na RN5;
-  - ou deixar vagas livres a mais para cumprir o rodízio.
+- Decisão da dupla: escrever a exceção na RN5 ou deixar vagas livres a mais para
+  cumprir o rodízio. Ver a seção "Decisão sobre o achado M3", abaixo.
 
 **Verificação:** 330 testes passando (eram 299, e entraram 31 novos), e
 `npm run lint` sem nenhum aviso.
+
+## Decisão sobre o achado M3: cobrir os turnos vem antes do rodízio (16/12/2026)
+
+**Decisão do Eduardo, em call com a Eliana:** a RN5 ganhou uma exceção. Quando a
+unidade tem menos de 11 funcionários disponíveis, por ter menos de 11 ativos ou
+porque alguém está de folga aprovada por várias semanas, o rodízio não é exigido
+naquele mês. Ter as pessoas mínimas em cada turno importa mais. A alternativa,
+deixar vagas livres a mais para cumprir o rodízio, foi descartada.
+
+**O que mudou:**
+
+- `spec.md`: a exceção entrou no texto da RN5, e a tabela de casos de borda
+  ganhou uma linha nova.
+- `tests/dominio/folgaSemanal.test.js`: com 10 funcionários, a escala tem as
+  mesmas vagas livres da tentativa com limite de 6, e o rodízio não cumprido é
+  aceito.
+- O código não mudou. O gerador já cobria o máximo de turnos nesse caso.
+
+**Verificação:** 332 testes passando, e `npm run lint` sem nenhum aviso.
+

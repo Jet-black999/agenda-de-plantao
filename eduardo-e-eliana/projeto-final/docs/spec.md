@@ -59,6 +59,11 @@ vem antes da reserva.
 em pelo menos 2 dias da semana diferentes no mês. A regra vale para quem tem 2
 ou mais folgas semanais no mês. Quem tem menos, porque as folgas aprovadas já
 cobrem os dias sem plantão, não tem rodízio a cumprir.
+Cobrir os turnos vem antes do rodízio: quando a unidade tem menos de 11
+funcionários disponíveis, seja por ter menos de 11 ativos, seja porque alguém
+está de folga aprovada por vários dias, o rodízio não é exigido naquele mês.
+Com tão pouca gente, cada um trabalha 6 dias e folga 1, e a folga cai sempre
+no mesmo dia da semana.
 
 **RN6. Escolha.** Entre os disponíveis para uma vaga, entra quem tem menos
 plantões no mês até ali. No empate, na tentativa com limite de 5 (RN4), entra
@@ -211,6 +216,7 @@ por um teste.
 | Aprovar folga de quem não tinha plantão no dia | A escala não muda (RN11). |
 | Desativar um funcionário com escala já gerada | A escala gerada não muda. Ele sai na próxima geração (RN12). |
 | Folgas aprovadas cobrem todos os dias sem plantão de alguém | A RN5 não se aplica a essa pessoa no mês. |
+| Unidade com menos de 11 funcionários disponíveis (menos de 11 ativos, ou alguém de folga aprovada por várias semanas) | A escala cobre o máximo de turnos possível, e a RN5 não é exigida no mês: a folga semanal pode cair sempre no mesmo dia da semana. |
 | Excluir unidade que ainda tem usuários ou escalas | A exclusão é recusada (RN15). |
 | Folga aprovada depois da geração, numa unidade com 11 ou 12 funcionários | Nem sempre há substituto: quem está de folga pode já ter dias seguidos demais em volta da data. A vaga fica `LIVRE` com `FUNCIONARIOS_DE_FOLGA` (RN7). Na simulação da decisão D6 do plano, com 13 a 15 funcionários houve substituto em todos os casos. |
 | Unidade no limite (11 funcionários) com folgas aprovadas antes da geração | A tentativa com limite de 5 costuma deixar vagas livres, então vale a geração com limite de 6, e a reserva para ajustes some nesse mês (RN4). |

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { diasDoMes } from "@/dominio/datas";
-import { gerarEscala } from "@/dominio/gerarEscala";
+import { gerarEscala, gerarTentativa, TENTATIVAS } from "@/dominio/gerarEscala";
 import { cumpreRodizio } from "@/dominio/rodizio";
-import { rodizioQuebrado, violacoes } from "./regras.js";
+import { contarLivres, rodizioQuebrado, violacoes } from "./regras.js";
 
 // Tarefa 5 do plano: a folga semanal é rotativa, sem dia fixo (D4), e cai em
 // pelo menos 2 dias da semana diferentes no mês (critério 1.5, RN5).
@@ -64,5 +64,22 @@ describe("folgas aprovadas cobrindo todos os dias sem plantão (caso de borda da
     // 01/02 e 08/02 de 2026 são domingos; os outros dias são plantão.
     const comPlantao = new Set(dias.filter((d) => d !== "2026-02-01" && d !== "2026-02-08"));
     expect(cumpreRodizio(dias, comPlantao, new Set())).toBe(false);
+  });
+});
+
+describe("menos de 11 funcionários disponíveis: cobrir os turnos vem antes do rodízio (RN5, caso de borda)", () => {
+  // Com 10 funcionários, cada um trabalha 6 dias e folga 1, e a folga cai
+  // sempre no mesmo dia da semana. A spec não exige o rodízio nesse caso: a
+  // escala não deixa nenhuma vaga livre a mais para cumpri-lo.
+  const entrada = { ano: 2026, mes: 1, funcionarios: equipe(10), folgasAprovadas: [] };
+  const { plantoes } = gerarEscala(entrada);
+
+  it("a escala tem as mesmas vagas livres da tentativa com limite de 6, sem violar RN1 a RN4", () => {
+    expect(contarLivres(plantoes)).toBe(contarLivres(gerarTentativa(entrada, TENTATIVAS.B).plantoes));
+    expect(violacoes(plantoes, entrada)).toEqual([]);
+  });
+
+  it("o rodízio não é cumprido, e isso é aceito pela spec", () => {
+    expect(rodizioQuebrado({ ...entrada, plantoes })).toHaveLength(10);
   });
 });
