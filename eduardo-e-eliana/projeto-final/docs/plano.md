@@ -141,7 +141,7 @@ dupla decidiu:
   - o mesmo CPF com um dígito verificador trocado é recusado;
   - CPF com todos os dígitos iguais (`111.111.111-11`) é recusado;
   - CPF com menos de 11 dígitos é recusado.
-  - todos os CPFs do seed (tarefa 11) são válidos. Fazer depois da tarefa 7.
+  - todos os CPFs do seed (tarefa 11) são válidos (feito depois da tarefa 7, em `seed.test.js`).
 - Commit: `feat(dominio): valida CPF pelos dígitos verificadores`
 
 **Tarefa 10. Permissões**

@@ -460,8 +460,9 @@ existia. Os dígitos verificadores dos CPFs de teste foram calculados à mão, e
 as contas estão no comentário do teste. Um dos casos é o do resto 10, que
 vira dígito 0 (`000.000.006-04`). 192 testes passando e `npm run lint` sem nada.
 
-**Pendente:** o teste de que todos os CPFs do seed são válidos fica para depois
-da tarefa 7, como o Eduardo decidiu (tarefa 11).
+**Feito depois da tarefa 7:** o teste "todos os CPFs do seed são válidos e
+diferentes", em `seed.test.js`, como o Eduardo decidiu na tarefa 11. Passa
+com os 15 CPFs do seed.
 
 ## Tarefa 7. Ajustar um dia (16/12/2026)
 

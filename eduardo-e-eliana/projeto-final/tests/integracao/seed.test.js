@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import bcrypt from "bcryptjs";
+import { cpfValido } from "@/dominio/cpf";
 import { SENHA_DO_SEED, semear } from "../../prisma/dadosIniciais.js";
 import { gerarEscala } from "@/dominio/gerarEscala";
 import { criarBancoDeTeste } from "./bancoDeTeste.js";
@@ -54,6 +55,13 @@ describe("seed", () => {
       expect(usuario.email).toMatch(/^[^@\s]+@[^@\s]+$/);
       expect(usuario.telefone).toMatch(/^\d{10,11}$/);
     }
+  });
+
+  it("todos os CPFs do seed são válidos e diferentes (RN13, 5.1)", async () => {
+    const usuarios = await db.usuario.findMany({ select: { cpf: true } });
+    const invalidos = usuarios.map((u) => u.cpf).filter((cpf) => !cpfValido(cpf));
+    expect(invalidos).toEqual([]);
+    expect(new Set(usuarios.map((u) => u.cpf)).size).toBe(usuarios.length);
   });
 
   it("guarda a senha só como hash bcrypt, que confere com a senha do seed", async () => {
