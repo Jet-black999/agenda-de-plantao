@@ -46,3 +46,8 @@ notes.md
 # banco SQLite local
 *.db
 *.db-journal
+
+# prisma: cliente gerado e bancos SQLite locais
+/src/generated/
+/prisma/*.db
+/prisma/*.db-journal

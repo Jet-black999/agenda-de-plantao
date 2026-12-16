@@ -31,6 +31,7 @@ dupla decidiu:
 | D4 | Fixar a folga semanal antes da geração pode criar 7 dias seguidos na virada da semana. Ordenar por "menos plantões no mês" já faz a folga girar. | Folga rotativa, sem dia fixo. A folga semanal sai da ordem de escolha do gerador, e o passo que fixava a folga antes da geração saiu do design. |
 | D5 | A pasta era `DOCS/`, e o laboratório pede `docs/`. | Renomeada para `docs/`. |
 | D6 | O QA do protótipo mostrou que, com 11 ou 12 funcionários, o gerador caía no padrão "3 dias de trabalho, 1 de folga": quem folgava num dia não podia cobrir uma folga aprovada sem passar de 6 dias seguidos, e o exemplo 4.5 da spec falhava (só 14–20% das folgas achavam substituto). | O gerador faz duas tentativas: A, com teto de 5 dias seguidos e empate por **mais** dias seguidos; B, com teto de 6 e empate por menos. Vale a A se não tiver mais vagas livres que a B (RN4 e RN6 da spec). A cobertura nunca piora, e a substituição com 12 funcionários sobe de 20–41% para 41–56%. Com 13 ou mais, 100%. Variantes descartadas e números: ver `design.md`. |
+| D7 | O design não impedia duas `Escala` da mesma unidade no mesmo mês. Pela RN8, gerar de novo substitui a anterior, então duas escalas do mesmo mês seriam sempre um defeito (a consulta do dia não saberia qual mostrar). | Restrição única em (`unidadeId`, `ano`, `mes`) na tabela `Escala`, proposta na tarefa 11 e acrescentada ao modelo de dados do `design.md`. A ação de gerar (tarefa 13) apaga a escala anterior e grava a nova na mesma transação. |
 
 ## Pendências do protótipo
 
@@ -140,6 +141,7 @@ dupla decidiu:
   - o mesmo CPF com um dígito verificador trocado é recusado;
   - CPF com todos os dígitos iguais (`111.111.111-11`) é recusado;
   - CPF com menos de 11 dígitos é recusado.
+  - todos os CPFs do seed (tarefa 11) são válidos. Fazer depois da tarefa 7.
 - Commit: `feat(dominio): valida CPF pelos dígitos verificadores`
 
 **Tarefa 10. Permissões**

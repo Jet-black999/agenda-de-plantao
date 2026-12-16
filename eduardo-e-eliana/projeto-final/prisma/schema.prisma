@@ -1,0 +1,114 @@
+// Modelo de dados do docs/design.md (seção "Modelo de dados").
+// Datas da escala e das folgas são texto AAAA-MM-DD, sem hora, para evitar
+// erros de fuso.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Perfil {
+  ADMIN
+  GESTOR
+  FUNCIONARIO
+}
+
+enum OrigemFolga {
+  PEDIDA
+  CADASTRADA_GESTOR
+}
+
+enum StatusFolga {
+  PENDENTE
+  APROVADA
+  RECUSADA
+}
+
+enum Turno {
+  MANHA
+  TARDE
+  NOITE
+}
+
+enum StatusPlantao {
+  OCUPADO
+  LIVRE
+}
+
+enum MotivoVagaLivre {
+  FUNCIONARIOS_DE_FOLGA
+  FUNCIONARIOS_INSUFICIENTES
+}
+
+// Sem exclusão lógica: só é excluída sem usuários nem escalas (RN15).
+// As relações abaixo usam Restrict, então o banco também recusa.
+model Unidade {
+  id       Int       @id @default(autoincrement())
+  nome     String
+  usuarios Usuario[]
+  escalas  Escala[]
+}
+
+// CPF, e-mail e login únicos, também entre desativados (5.2, D1).
+// O CPF é guardado só com os 11 dígitos.
+model Usuario {
+  id        Int       @id @default(autoincrement())
+  nome      String
+  cpf       String    @unique
+  email     String    @unique
+  telefone  String
+  login     String    @unique
+  senhaHash String
+  perfil    Perfil
+  unidadeId Int?
+  unidade   Unidade?  @relation(fields: [unidadeId], references: [id], onDelete: Restrict)
+  ativo     Boolean   @default(true)
+  folgas    Folga[]
+  plantoes  Plantao[]
+}
+
+// Sem motivo (LGPD) e sem restrição única em (usuarioId, data): o pedido
+// repetido é barrado pela regra, não pelo banco (D-03 e D-04 da História 4).
+model Folga {
+  id        Int         @id @default(autoincrement())
+  usuarioId Int
+  usuario   Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  data      String
+  origem    OrigemFolga
+  status    StatusFolga
+
+  @@index([usuarioId, data])
+}
+
+// Uma escala por unidade e mês: gerar de novo apaga a anterior (RN8).
+model Escala {
+  id        Int       @id @default(autoincrement())
+  unidadeId Int
+  unidade   Unidade   @relation(fields: [unidadeId], references: [id], onDelete: Restrict)
+  ano       Int
+  mes       Int
+  geradaEm  DateTime  @default(now())
+  plantoes  Plantao[]
+
+  @@unique([unidadeId, ano, mes])
+}
+
+// Uma linha por vaga: 3 turnos x 3 vagas = 9 por dia. A vaga LIVRE fica sem
+// usuário e com o motivo (RN7).
+model Plantao {
+  id        Int              @id @default(autoincrement())
+  escalaId  Int
+  escala    Escala           @relation(fields: [escalaId], references: [id], onDelete: Cascade)
+  data      String
+  turno     Turno
+  usuarioId Int?
+  usuario   Usuario?         @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  status    StatusPlantao
+  motivo    MotivoVagaLivre?
+
+  @@index([escalaId, data])
+}

@@ -137,3 +137,76 @@ disso.
   `Object.hasOwn` e só aceita `true` como permissão.
 
 **Verificação:** 69 testes passando (20 de permissões) e `npm run lint` sem nada.
+
+## Tarefa 11. Banco de dados (15/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`, aguardando a
+revisão da Eliana.
+
+**Aceito:**
+
+- **Prisma 7.10.1**, a última versão estável (a 8 ainda é RC), com o
+  adaptador `@prisma/adapter-better-sqlite3`, que o Prisma 7 exige para o
+  SQLite. A configuração fica em `prisma.config.mjs`. O banco padrão é
+  `prisma/dev.db`, e `DATABASE_URL` troca o banco.
+- **Gerador `prisma-client-js`**, que gera JavaScript em `src/generated/prisma`
+  (fora do git; o `postinstall` roda `prisma generate`). O gerador novo,
+  `prisma-client`, gera TypeScript, e o projeto é JavaScript.
+- `src/lib/db.js`: `criarCliente(url)` e um cliente único (`db`) para a
+  aplicação, guardado em `globalThis` em desenvolvimento.
+- `prisma/schema.prisma` com o modelo do design, sem campo novo. Os valores
+  fixos (perfil, origem, status, turno, motivo) viraram `enum`.
+- **Restrições no banco:** CPF, e-mail e login únicos, inclusive entre
+  desativados (5.2, D1). Apagar a escala apaga os plantões (1.6). A unidade com
+  usuários ou escalas não pode ser apagada (RN15), como proteção extra além da
+  tela da tarefa 15. `Folga` sem motivo (D-03) e sem restrição única em
+  (usuário, data) (D-04 da História 4).
+- **Uma escala por unidade e mês (decisão D7):** `@@unique([unidadeId, ano,
+  mes])` em `Escala`. A regra não estava no design. O agente a propôs, porque
+  pela RN8 gerar de novo substitui a escala anterior, e duas escalas do mesmo
+  mês e unidade seriam sempre um defeito. O Eduardo aceitou, e a decisão foi
+  registrada no `plano.md` (D7) e no modelo de dados do `design.md`.
+- Seed em `prisma/dadosIniciais.js` (`semear(db)`, testável) e `prisma/seed.js`
+  (`npm run db:seed`): 1 admin, 2 unidades, 1 gestor por unidade e 12
+  funcionários na Unidade Centro. Apaga e regrava tudo numa transação, então
+  rodar de novo não duplica nada. Senha de todos: `plantao123` (só para
+  desenvolvimento). Nomes com Ana, Bruno e Carla (exemplos da spec) e os
+  homônimos Ana Souza e Ana Lima (PRD).
+- `bcryptjs` para o hash das senhas do seed. É o bcrypt do design escrito em
+  JavaScript puro, sem compilação nativa. A tarefa 12 vai usar o mesmo pacote.
+- Testes de integração em `tests/integracao/`: cada arquivo cria um banco
+  SQLite temporário com as migrações aplicadas (`bancoDeTeste.js`), sem tocar
+  no `dev.db`.
+
+**Corrigido:**
+
+- O `src/lib/db.js` importava o cliente por `@/generated/prisma`. O seed roda
+  no Node puro, que não conhece o atalho `@/`, então o import passou a ser
+  relativo.
+- O lint acusava 10 avisos no código gerado pelo Prisma. A pasta
+  `src/generated/` entrou nos ignorados do ESLint.
+
+**Adiado para depois da tarefa 7 (decisão do Eduardo):** os CPFs do seed foram
+gerados com os dígitos verificadores calculados por um script descartável,
+conferido à mão com o CPF de exemplo 529.982.247-25. Depois da tarefa 7, quando
+a tarefa 9 criar `cpfValido`, acrescentar ao `seed.test.js` um teste de que
+todos os CPFs do seed são válidos.
+
+**Instalação:** o npm bloqueia scripts de instalação de pacotes não aprovados.
+Os três de que o projeto precisa (`prisma`, `@prisma/engines` e
+`better-sqlite3`, que compila o driver do SQLite) estão aprovados em
+`allowScripts` no `package.json`. Conferido com uma instalação do zero
+(`rm -rf node_modules` e `npm ci`): nenhum script fica pendente, o cliente
+Prisma é gerado pelo `postinstall` e os testes passam.
+
+**Aviso do `npm audit` (aceito):** 3 alertas altos, todos da mesma origem, o
+pacote `effect` usado pela leitura do `prisma.config` no CLI do Prisma (ReDoS,
+GHSA-7589-6fvf-x4pw). Ele roda só nos comandos do Prisma em desenvolvimento,
+não na aplicação, e não recebe dados de usuários. A correção sugerida
+(`npm audit fix --force`) voltaria ao Prisma 6, então não foi aplicada. Rever
+quando sair uma versão nova do Prisma 7.
+
+**Verificação:** TDD seguido. `banco.test.js` (18 testes) e `seed.test.js`
+(8 testes) falharam primeiro porque o banco e o seed não existiam. Do zero,
+`npx prisma migrate dev` e `npm run db:seed` rodam sem erro. 95 testes passando
+(eram 69) e `npm run lint` sem nada.

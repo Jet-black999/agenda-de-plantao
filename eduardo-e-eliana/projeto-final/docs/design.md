@@ -51,6 +51,7 @@ Folga     (id, usuarioId, data, origem, status)
             origem: PEDIDA | CADASTRADA_GESTOR
             status: PENDENTE | APROVADA | RECUSADA
 Escala    (id, unidadeId, ano, mes, geradaEm)
+            (unidadeId, ano, mes) é único: uma escala por unidade e mês
 Plantao   (id, escalaId, data, turno, usuarioId, status, motivo)
             turno:  MANHA | TARDE | NOITE
             status: OCUPADO | LIVRE
@@ -77,6 +78,13 @@ Plantao   (id, escalaId, data, turno, usuarioId, status, motivo)
   são consequência da escala (dias em que o funcionário não tem plantão).
 - Gerar de novo a escala (critério 1.6) apaga a `Escala` anterior do mês, com
   seus `Plantao`, e cria uma nova.
+- **Uma escala por unidade e mês (decisão D7 do plano):** o banco recusa uma
+  segunda `Escala` com a mesma unidade, ano e mês. Pela RN8, gerar de novo
+  substitui a anterior, então duas escalas do mesmo mês seriam sempre um
+  defeito, e a consulta do dia não saberia qual mostrar. A restrição única no
+  banco barra esse defeito mesmo que a ação de gerar esqueça de apagar a
+  anterior. Por isso, a ação da tarefa 13 apaga a escala antiga e grava a nova
+  na mesma transação.
 
 ### Regra de negócio: o gerador de escala
 
