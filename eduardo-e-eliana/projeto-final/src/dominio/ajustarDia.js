@@ -4,25 +4,8 @@
 
 import { diasDoMes } from "./datas.js";
 import { diasSeguidosAntes, estaDisponivel, TETO_DIAS_SEGUIDOS } from "./disponibilidade.js";
+import { cumpreRodizio } from "./rodizio.js";
 import { motivoVagaLivre } from "./vagaLivre.js";
-
-function diaDaSemana(data) {
-  const [ano, mes, dia] = data.split("-").map(Number);
-  return new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay();
-}
-
-/**
- * RN5: as folgas semanais (dias do mês sem plantão que não são folga
- * aprovada) caem em pelo menos 2 dias da semana diferentes. Quem tem menos de
- * 2 folgas semanais no mês não tem rodízio a cumprir.
- */
-function cumpreRodizio(diasDoMesTodo, diasComPlantao, diasDeFolgaAprovada) {
-  const semanais = diasDoMesTodo.filter(
-    (d) => !diasComPlantao.has(d) && !diasDeFolgaAprovada.has(d),
-  );
-  if (semanais.length < 2) return true;
-  return new Set(semanais.map(diaDaSemana)).size >= 2;
-}
 
 /**
  * Tira o funcionário do dia e põe um substituto, seguindo RN2 a RN6. Sem

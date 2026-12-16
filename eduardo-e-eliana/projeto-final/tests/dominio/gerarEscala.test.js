@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gerarEscala, gerarTentativa, TENTATIVAS } from "@/dominio/gerarEscala";
-import { contarLivres, violacoes } from "./regras.js";
+import { contarLivres, rodizioQuebrado, violacoes } from "./regras.js";
 
 // Funcionários ativos com ids de 1 a n, na ordem do cadastro.
 function equipe(n) {
@@ -109,5 +109,43 @@ describe("duas tentativas (RN4, decisão D6)", () => {
       const esperada = contarLivres(a.plantoes) <= contarLivres(b.plantoes) ? a : b;
       expect(gerarEscala(entrada)).toEqual(esperada);
     }
+  });
+});
+
+// Achado M1 da revisão final (tarefa 19): com folgas aprovadas, a ordem da RN6
+// sozinha pode deixar as folgas semanais de alguém todas no mesmo dia da semana.
+describe("rodízio da folga semanal com folgas aprovadas (RN5)", () => {
+  // Setembro de 2026, 11 funcionários. Sem a correção, vale a tentativa B
+  // (a A deixa 2 vagas livres) e o funcionário 5 fica com as folgas semanais
+  // em 14/09, 21/09 e 28/09, todas segundas-feiras.
+  const entrada = {
+    ano: 2026,
+    mes: 9,
+    funcionarios: equipe(11),
+    folgasAprovadas: [
+      { funcionarioId: 5, data: "2026-09-01" },
+      { funcionarioId: 5, data: "2026-09-04" },
+      { funcionarioId: 5, data: "2026-09-07" },
+      { funcionarioId: 4, data: "2026-09-28" },
+      { funcionarioId: 10, data: "2026-09-19" },
+      { funcionarioId: 1, data: "2026-09-01" },
+    ],
+  };
+  const { plantoes } = gerarEscala(entrada);
+
+  it("ninguém fica com as folgas semanais todas no mesmo dia da semana", () => {
+    expect(rodizioQuebrado({ ...entrada, plantoes })).toEqual([]);
+  });
+
+  it("a escala continua respeitando RN1 a RN4, sem vagas livres", () => {
+    expect(violacoes(plantoes, entrada)).toEqual([]);
+    expect(contarLivres(plantoes)).toBe(0);
+  });
+
+  it("cada funcionário tem o mesmo total de plantões que teria sem a correção", () => {
+    const total = (ps) =>
+      entrada.funcionarios.map(({ id }) => ps.filter((p) => p.funcionarioId === id).length);
+    const b = gerarTentativa(entrada, TENTATIVAS.B);
+    expect(total(plantoes)).toEqual(total(b.plantoes));
   });
 });

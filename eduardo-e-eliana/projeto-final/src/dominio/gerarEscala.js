@@ -3,6 +3,7 @@
 
 import { diasDoMes } from "./datas.js";
 import { diasSeguidosAntes, estaDisponivel } from "./disponibilidade.js";
+import { corrigirRodizio } from "./rodizio.js";
 import { motivoVagaLivre } from "./vagaLivre.js";
 
 const TURNOS = ["MANHA", "TARDE", "NOITE"];
@@ -34,7 +35,8 @@ export function gerarEscala(entrada) {
 /**
  * Uma tentativa: para cada dia e cada turno, escala os 3 primeiros
  * disponíveis na ordem da RN6. Vaga sem ninguém fica LIVRE, com o motivo da
- * RN7 (tarefa 6).
+ * RN7 (tarefa 6). No fim, corrige quem ficou fora do rodízio da folga semanal
+ * (RN5), trocando um dia com um colega.
  *
  * @param {object} entrada
  * @param {number} entrada.ano
@@ -87,7 +89,9 @@ export function gerarTentativa(
     }
   }
 
-  return { plantoes };
+  return {
+    plantoes: corrigirRodizio({ ano, mes, funcionarios, folgasAprovadas }, plantoes, teto),
+  };
 }
 
 // RN6: menos plantões no mês; no empate, dias seguidos antes da data (mais,

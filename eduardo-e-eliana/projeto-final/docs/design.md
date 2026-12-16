@@ -156,6 +156,21 @@ a 31 dias, com o teto de 5 da decisão D6, a folga de cada pessoa caiu em pelo
 menos 3 dias da semana diferentes, sem nenhuma vaga livre (sem folgas
 aprovadas, vale sempre a tentativa A).
 
+**Correção do rodízio depois da geração (`src/dominio/rodizio.js`):** com
+folgas aprovadas, a ordem da escolha sozinha pode deixar as folgas semanais de
+alguém todas no mesmo dia da semana. A revisão final (tarefa 19) achou o caso
+em 6 de 3.000 meses sorteados, todos com 11 funcionários. Por isso, no fim de
+cada tentativa, `corrigirRodizio` procura quem ficou fora do rodízio (X) e
+troca um dia com um colega (Y). X entra no lugar de Y num dia de folga
+semanal, e Y entra no lugar de X num dia de plantão que cai em outro dia da
+semana. Ninguém muda de total de plantões, e cada turno continua com as
+mesmas vagas.
+
+A troca só vale se Y não tiver plantão nem folga aprovada no dia que recebe,
+se nenhum dos dois passar do teto de dias seguidos da tentativa, e se os dois
+ficarem no rodízio. Sem troca possível, a escala fica como está. Quando todos
+já estão no rodízio, a escala sai igual à de antes da correção.
+
 **Ajuste de um dia (critério 4.5):** uma segunda função pura,
 `ajustarDia(escala, data, funcionarioId)`, tira o funcionário dos turnos do
 dia e tenta preencher a vaga com outro disponível. Os outros dias não mudam.

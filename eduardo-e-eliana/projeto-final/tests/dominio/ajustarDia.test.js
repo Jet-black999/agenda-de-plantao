@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ajustarDia } from "@/dominio/ajustarDia";
 import { diasDoMes } from "@/dominio/datas";
 import { gerarEscala } from "@/dominio/gerarEscala";
-import { contarLivres, violacoes } from "./regras.js";
+import { contarLivres, rodizioQuebrado, violacoes } from "./regras.js";
 
 // Tarefa 7 do plano (specs/004-pedir-folga/tasks.md, 7.1 a 7.11):
 // ajustarDia(escala, data, funcionarioId), com escala =
@@ -33,20 +33,6 @@ function escalaComSaida(data, outrosPlantoes, funcionarios, extras = {}) {
     folgasAprovadas: [{ funcionarioId: 1, data }],
     ...extras,
   };
-}
-
-// Folgas semanais: dias do mês sem plantão que não são folga aprovada.
-function rodizioQuebrado(escala) {
-  const dias = diasDoMes(escala.ano, escala.mes);
-  const quebrados = [];
-  for (const { id } of escala.funcionarios) {
-    const comPlantao = new Set(escala.plantoes.filter((p) => p.funcionarioId === id).map((p) => p.data));
-    const aprovadas = new Set(escala.folgasAprovadas.filter((f) => f.funcionarioId === id).map((f) => f.data));
-    const semanais = dias.filter((d) => !comPlantao.has(d) && !aprovadas.has(d));
-    const diasDaSemana = new Set(semanais.map((d) => new Date(`${d}T00:00:00Z`).getUTCDay()));
-    if (semanais.length >= 2 && diasDaSemana.size < 2) quebrados.push(id);
-  }
-  return quebrados;
 }
 
 describe("ajustarDia", () => {

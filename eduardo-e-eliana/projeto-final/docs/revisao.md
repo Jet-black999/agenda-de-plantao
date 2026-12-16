@@ -789,3 +789,50 @@ Nenhum desses extras quebra uma regra da spec.
 - O `design.md` prevê as rotas `app/admin/` e `app/funcionarios/`, mas o código
   usa `app/unidades/` e `app/pessoas/`.
 - O README ainda diz "bcrypt (planejado)". Fica para a tarefa 20.
+
+## Correção do achado M1: rodízio da folga semanal com folgas aprovadas (16/12/2026)
+
+**O que mudou:**
+
+- `src/dominio/rodizio.js` (novo): `corrigirRodizio`, chamado no fim de
+  `gerarTentativa`. O `cumpreRodizio` saiu de `ajustarDia.js` e veio para este
+  arquivo, e agora a geração e o ajuste usam a mesma regra.
+- `tests/dominio/regras.js`: recebeu `rodizioQuebrado`, que antes ficava dentro de
+  `ajustarDia.test.js`. Os dois testes usam o mesmo verificador.
+- `design.md`: novo parágrafo, "Correção do rodízio depois da geração".
+
+**Teste antes (Red):** o caso de setembro de 2026 do achado M1 foi escrito
+primeiro. Ele falhou com `expected [ 5 ] to deeply equal []`. Os outros dois
+testes do bloco conferem que a escala continua sem violações de RN1 a RN4, sem
+vagas livres, e que ninguém muda de total de plantões.
+
+**Desvio do protocolo:** a primeira versão conferia cada troca com `violacoes`,
+na escala inteira. Com 8 e 10 funcionários, muita gente fica fora do rodízio sem
+troca possível, e o teste de 10 funcionários passou de 5 s e esgotou o tempo.
+A versão final confere só o que a troca muda:
+- RN2 e RN3 de Y no dia que ele recebe;
+- RN4 de X e de Y;
+- RN5 de X e de Y.
+
+RN1 e RN7 não mudam, porque cada turno fica com as mesmas vagas.
+
+**Checagem de mutação:**
+
+- sem a chamada de `corrigirRodizio`, o teste de setembro falha;
+- sem a checagem do teto, 3 testes falham;
+- sem a checagem de RN2 e RN3 de Y, 3 testes falham;
+- **não coberto:** sem a checagem da RN5 de Y, nenhum teste falha, e nenhum dos
+  3.000 meses sorteados quebra. Ela fica como proteção para um caso raro, que
+  nenhum teste reproduz.
+
+**Verificação:**
+
+- 299 testes passando (eram 296, e entraram 3 novos);
+- `npm run lint` sem nenhum aviso;
+- a simulação do revisor (3.000 meses, 11 a 15 funcionários, 0 a 11 folgas
+  aprovadas) passou de 6 para 0 casos com a RN5 quebrada e continua sem
+  violações de RN1 a RN4. Sem folgas aprovadas, a escala continua igual à de
+  antes.
+
+**Não feito:** os testes dos critérios 1.3 e 1.5 (achado M2, tarefas 4 e 5) e os
+achados menores m1 a m4.
