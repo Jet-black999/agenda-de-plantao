@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diasDoMes, hojeEmBrasilia, somarDias } from "@/dominio/datas";
+import { diasDoMes, hojeEmBrasilia, podePedirFolga, somarDias } from "@/dominio/datas";
 
 describe("diasDoMes", () => {
   it("janeiro de 2026 tem 31 dias", () => {
@@ -56,5 +56,37 @@ describe("hojeEmBrasilia", () => {
 
   it("às 02h59 UTC de 01/01/2027 ainda é 31/12/2026 em Brasília", () => {
     expect(hojeEmBrasilia(new Date("2027-01-01T02:59:00Z"))).toBe("2026-12-31");
+  });
+});
+
+// Tarefa 8 (specs/004-pedir-folga/tasks.md, 8.1): antecedência mínima de 7 dias
+// de calendário (RN9, critério 4.6). Valores contados à mão no calendário.
+describe("podePedirFolga", () => {
+  it("hoje 05/01, folga 12/01 (7 dias): aceito", () => {
+    expect(podePedirFolga("2026-01-12", "2026-01-05")).toBe(true);
+  });
+
+  it("hoje 28/01, folga 03/02 (6 dias, virada de mês): recusado", () => {
+    expect(podePedirFolga("2026-02-03", "2026-01-28")).toBe(false);
+  });
+
+  it("hoje 28/01, folga 04/02 (7 dias, virada de mês): aceito", () => {
+    expect(podePedirFolga("2026-02-04", "2026-01-28")).toBe(true);
+  });
+
+  it("folga no próprio dia de hoje: recusado", () => {
+    expect(podePedirFolga("2026-01-05", "2026-01-05")).toBe(false);
+  });
+
+  it("folga numa data que já passou: recusado", () => {
+    expect(podePedirFolga("2026-01-01", "2026-01-05")).toBe(false);
+  });
+
+  it("hoje 26/12/2026, folga 02/01/2027 (7 dias, virada de ano): aceito", () => {
+    expect(podePedirFolga("2027-01-02", "2026-12-26")).toBe(true);
+  });
+
+  it("hoje 05/01/2026, folga 05/01/2027: aceito, porque não há prazo máximo (D-18)", () => {
+    expect(podePedirFolga("2027-01-05", "2026-01-05")).toBe(true);
   });
 });

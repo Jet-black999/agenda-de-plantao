@@ -53,3 +53,22 @@ export function hojeEmBrasilia(agora) {
   // O formato en-CA já sai como AAAA-MM-DD.
   return FORMATO_BRASILIA.format(agora);
 }
+
+// Antecedência mínima do pedido de folga, em dias de calendário (RN9).
+export const ANTECEDENCIA_MINIMA_DIAS = 7;
+
+function diasDesde1970(data) {
+  const [ano, mes, dia] = data.split("-").map(Number);
+  return Date.UTC(ano, mes - 1, dia) / 86_400_000;
+}
+
+/**
+ * Diz se a folga pode ser pedida hoje: precisa de pelo menos 7 dias de
+ * calendário de antecedência (RN9, critério 4.6). Não há prazo máximo (D-18).
+ * @param {string} dataFolga  AAAA-MM-DD
+ * @param {string} hoje       AAAA-MM-DD, no fuso de Brasília (hojeEmBrasilia)
+ * @returns {boolean}
+ */
+export function podePedirFolga(dataFolga, hoje) {
+  return diasDesde1970(dataFolga) - diasDesde1970(hoje) >= ANTECEDENCIA_MINIMA_DIAS;
+}

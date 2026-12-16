@@ -425,3 +425,20 @@ de 01/01 com 8 funcionários foi calculada à mão (manhã 1 a 3, tarde 4 a 6,
 noite 7, 8 e uma livre). O teste "aceita vaga LIVRE com um dos dois motivos"
 passou de primeira: ele é uma proteção contra a regra nova acusar demais, e
 não um Red. 172 testes passando e `npm run lint` sem nada.
+
+## Tarefa 8. Antecedência do pedido de folga (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`.
+
+**Aceito:**
+
+- `podePedirFolga(dataFolga, hoje)` e `ANTECEDENCIA_MINIMA_DIAS = 7` em
+  `datas.js` (D-06 da História 4). A diferença é contada em dias de calendário
+  entre duas datas `AAAA-MM-DD`, pelo `Date.UTC`, sem hora e sem fuso. O "hoje"
+  de Brasília vem de `hojeEmBrasilia` (tarefa 13).
+- Sem prazo máximo (D-18; a dúvida 3 da spec continua aberta).
+
+**Verificação:** TDD seguido. Os 7 testes, com os casos da subtarefa 8.1 de
+`specs/004-pedir-folga/tasks.md` e mais a virada de ano, falharam primeiro
+porque a função não existia. Datas contadas à mão no calendário. 179 testes
+passando e `npm run lint` sem nada.
