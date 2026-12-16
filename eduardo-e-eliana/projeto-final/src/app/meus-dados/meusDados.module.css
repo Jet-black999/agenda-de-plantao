@@ -1,0 +1,50 @@
+.pagina {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.carregando {
+  padding: 2rem 1rem;
+  color: var(--texto-suave);
+}
+
+.titulo {
+  font-size: 1.5rem;
+}
+
+.campos {
+  margin-top: 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+.campo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.875rem 1.25rem;
+}
+
+.campo + .campo {
+  border-top: 1px solid var(--borda);
+}
+
+.campo dt {
+  color: var(--texto-suave);
+}
+
+.campo dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.nota {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}

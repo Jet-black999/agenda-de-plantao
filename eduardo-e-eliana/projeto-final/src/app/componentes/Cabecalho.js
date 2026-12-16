@@ -15,7 +15,10 @@ const NOMES_PERFIL = {
  */
 export default function Cabecalho({ usuario, unidadeNome, atual }) {
   const contexto = usuario.perfil === "ADMIN" ? "todas as unidades" : unidadeNome;
-  const links = [{ href: "/escala", rotulo: "Escala" }];
+  const links = [
+    { href: "/escala", rotulo: "Escala" },
+    { href: "/meus-dados", rotulo: "Meus dados" },
+  ];
 
   return (
     <header className={estilos.cabecalho}>

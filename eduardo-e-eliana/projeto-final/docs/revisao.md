@@ -370,3 +370,29 @@ mostra "Data inválida."; um mês sem escala mostra o aviso; o administrador vê
 os três turnos incompletos da Unidade Norte; e a Ana, pedindo a Unidade Norte
 pelo endereço, continua vendo a própria. 149 testes passando e `npm run lint`
 sem nada.
+
+## Tarefa 17. Meus dados (16/12/2026)
+
+**Situação:** concluída na branch `aluno/eduardo-e-eliana`, aguardando a
+validação do Eduardo e a revisão da Eliana.
+
+**Aceito:**
+
+- `buscarMeusDados(db, usuario)` em `src/lib/usuarios.js`: confere
+  `pode(VER_PROPRIOS_DADOS)` e devolve nome, CPF, e-mail, telefone, usuário de
+  acesso, perfil e unidade, sem o hash da senha. O usuário vem sempre da
+  sessão: a função não aceita outro id (5.5).
+- `mascaraCpf` e `mascaraTelefone` em `src/dominio/mascaras.js`, como no
+  protótipo. CPF e telefone continuam guardados só com dígitos. Ficaram fora de
+  `cpf.js` para não disputar o arquivo com a tarefa 9.
+- Página `/meus-dados` com os campos e a nota de cada perfil do protótipo, e o
+  link "Meus dados" no cabeçalho.
+
+**Verificação:** TDD seguido. `tests/dominio/mascaras.test.js` (4 testes) e
+`tests/integracao/meusDados.test.js` (3) falharam primeiro porque as funções
+não existiam. O telefone esperado da Ana, `11990000004`, foi contado à mão no
+seed (admin 01, gestores 02 e 03, Ana é a primeira funcionária). Com o
+servidor de desenvolvimento: a Ana vê "CPF 123.479.757-73" e "Telefone (11)
+99000-0004"; o administrador vê "Unidade: Todas (administração)"; e sem login
+a página leva ao `/login`. 156 testes passando, `npm run lint` sem nada e
+`next build` sem erros.
