@@ -242,7 +242,8 @@ dupla decidiu:
 - Commit: `docs(readme): completa guias e referência`
 
 **Tarefa 21. Conferência final**
-- Passar pelo checklist de entrega do laboratório (`docs/aulas/10_Laboratorio_miniaplicacao.md`).
+- Passar pelo checklist de entrega do laboratório (`10_Laboratorio_miniaplicacao.md`,
+  material da Aula 10, que não fica neste repositório).
 
 ## Critérios de aceite × tarefas
 

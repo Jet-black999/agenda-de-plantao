@@ -35,8 +35,8 @@ administrador, gestor de unidade e funcionário.
 | Ambiente | Node.js 24 | O Vitest 5 exige Node 22.12 ou mais; `.node-version` fixa a versão 24 |
 | Framework | Next.js 16 (App Router) | Front em React e back (rotas de API / server actions) no mesmo projeto |
 | Banco de dados | SQLite | Um arquivo local, sem servidor para instalar; suficiente para o laboratório |
-| Acesso ao banco | Prisma | Define as tabelas num arquivo só (`schema.prisma`) e gera as migrações |
-| Senhas | bcrypt | Guarda só o hash da senha, nunca a senha em texto |
+| Acesso ao banco | Prisma 7 | Define as tabelas num arquivo só (`schema.prisma`) e gera as migrações. Liga-se ao SQLite pelo adaptador `@prisma/adapter-better-sqlite3` |
+| Senhas | bcryptjs | Guarda só o hash da senha, nunca a senha em texto. A versão em JavaScript puro dispensa compilar código nativo no `npm install` |
 | Sessão | Cookie de sessão assinado (httpOnly) | Login simples do MVP, sem serviço externo |
 | Testes | Vitest 5 | Equivalente ao pytest no ecossistema JavaScript |
 
@@ -190,31 +190,56 @@ no dia, nada muda.
 
 ```
 src/
-  dominio/            ← regra de negócio pura (sem Next.js, sem Prisma)
-    datas.js          ← dias do mês, antecedência do pedido de folga
-    gerarEscala.js
-    ajustarDia.js
-    disponibilidade.js
-    cpf.js            ← validação dos dígitos verificadores
-  app/                ← páginas e rotas do Next.js
+  dominio/              ← regra de negócio pura (sem Next.js, sem Prisma)
+    datas.js            ← dias do mês, antecedência do pedido de folga
+    gerarEscala.js      ← as duas tentativas da decisão D6
+    disponibilidade.js  ← quem pode pegar uma vaga (RN2 a RN4)
+    rodizio.js          ← rodízio da folga semanal (RN5) e correção depois da geração
+    ajustarDia.js       ← ajuste de um dia depois de uma folga aprovada (RN11)
+    vagaLivre.js        ← motivo da vaga livre (RN7)
+    conferirEscala.js   ← conferência de RN1 a RN4 antes de gravar
+    resumoMes.js        ← resumo do mês mostrado no topo da escala
+    folgas.js           ← regras puras do pedido de folga
+    cadastro.js         ← validação do formulário de pessoa
+    cpf.js              ← validação dos dígitos verificadores
+    mascaras.js         ← formatação de CPF e telefone
+  app/                  ← telas e server actions do Next.js
     login/
-    escala/           ← consultar e gerar
-    folgas/           ← pedir, aprovar, recusar
-    admin/            ← unidades e gestores
-    funcionarios/     ← cadastro de funcionários pelo gestor
-    meus-dados/       ← dados do próprio usuário (critério 5.5)
+    escala/             ← consultar e gerar; [data]/ é a consulta de um dia
+    folgas/             ← pedir, aprovar, recusar e cadastrar folga
+    unidades/           ← unidades (administrador)
+    pessoas/            ← gestores (administrador) e funcionários (gestor);
+                          novo/ e [id]/ são o cadastro e a edição
+    meus-dados/         ← dados do próprio usuário (critério 5.5)
+    componentes/        ← cabeçalho e estilos compartilhados
   lib/
-    db.js             ← cliente Prisma
-    sessao.js         ← login, logout, usuário atual
-    permissoes.js     ← quem pode fazer o quê
+    db.js               ← cliente Prisma
+    sessao.js           ← login, logout, usuário atual
+    permissoes.js       ← quem pode fazer o quê
+    escala.js           ← gerar, gravar e consultar a escala
+    folgas.js           ← folgas, pedidos e decisões no banco
+    cadastros.js        ← unidades e pessoas no banco
+    usuarios.js         ← dados de usuários para as telas
+  generated/            ← cliente gerado pelo Prisma (fora do git)
 prisma/
   schema.prisma
+  migrations/
+  dadosIniciais.js      ← dados de exemplo
+  seed.js               ← grava os dados de exemplo (npm run db:seed)
 tests/
-  dominio/            ← funções puras: critérios 1.1 a 1.5, 2.2 (motivo), 4.4 a 4.6 e 5.1
-  permissoes.test.js  ← História 3 e critérios 5.3 a 5.6
-  integracao/         ← ações do servidor com um banco SQLite de teste:
-                        1.6, 2.1, 2.2 (tela), 4.1 a 4.3 e 5.2
+  dominio/              ← funções puras: critérios 1.1 a 1.5, 2.2 (motivo), 4.4 a 4.6 e 5.1
+  permissoes.test.js    ← História 3 e critérios 5.3 a 5.6
+  sessao.test.js        ← assinatura e validade do cookie de sessão
+  integracao/           ← ações do servidor com um banco SQLite de teste:
+                          1.6, 2.1, 2.2 (tela), 3.x, 4.1 a 4.3, 5.2 e cadastros
 ```
+
+A lógica que lê ou grava no banco fica em `src/lib/`, e não nas pastas de
+`src/app/`, para ser testada com o banco de teste sem o Next. As server
+actions (`acoes.js` de cada pasta de `app/`) só leem a sessão e chamam a lib.
+As pastas `unidades/` e `pessoas/` substituíram as `admin/` e `funcionarios/`
+previstas no início: o protótipo organiza as telas por assunto, e a mesma tela
+de pessoas serve ao administrador e ao gestor.
 
 ### Permissões
 

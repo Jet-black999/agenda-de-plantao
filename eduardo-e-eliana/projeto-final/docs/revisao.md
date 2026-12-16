@@ -963,3 +963,32 @@ foi corrigido.
 
 **Não verificado:** os guias foram conferidos lendo o código, não clicando no
 navegador. A exceção é o print, tirado pelo Eduardo.
+
+## Documentação: design e plano atualizados (16/12/2026)
+
+**design.md:**
+
+- **"Organização do código"** agora segue o código real:
+  - os 12 arquivos de `src/dominio/`, incluindo `rodizio.js`, `conferirEscala.js`
+    e `vagaLivre.js`;
+  - as rotas `unidades/` e `pessoas/`, que substituíram as `admin/` e
+    `funcionarios/` previstas no início;
+  - os casos de uso em `src/lib/`;
+  - as pastas `prisma/migrations` e o seed.
+
+  Um parágrafo novo explica por que a lógica fica em `src/lib/`, e não em
+  `src/app/`, e por que as pastas mudaram. Esses desvios já estavam registrados
+  nas tarefas 15, 16 e 18, mas o design não os mostrava. Também era a divergência
+  de documentação apontada pela revisão final.
+- **Tecnologias:**
+  - `bcryptjs`, com o motivo registrado na tarefa 11;
+  - Prisma 7, com o adaptador do SQLite.
+
+**plano.md:** a tarefa 21 apontava para `docs/aulas/10_Laboratorio_miniaplicacao.md`,
+que não está no repositório. Agora ela diz que o checklist é material da
+Aula 10.
+
+**Verificação:** 332 testes passando, e `npm run lint` sem nenhum aviso.
+Nenhuma menção a `app/admin`, `app/funcionarios` ou `docs/aulas` sobrou nos
+documentos. As duas menções restantes a "bcrypt" falam do algoritmo, que o
+`bcryptjs` implementa.
