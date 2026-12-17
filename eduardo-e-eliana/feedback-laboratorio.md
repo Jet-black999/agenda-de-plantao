@@ -1,8 +1,8 @@
-# Situação do laboratório
+# Situação do laboratório (atualização)
 
-**Dupla:** Eduardo e Eliana · **Projeto:** Agenda de plantão · **Revisão:** 16/12/2026
+**Dupla:** Eduardo e Eliana · **Projeto:** Agenda de plantão · **Revisão:** 17/12/2026
 
-Este feedback compara o que está no repositório com os 8 entregáveis do laboratório final (`10_Laboratorio_miniaplicacao.md`). Ainda faltam as Aulas 08 (plano), 09 (execução) e 10 (pendências, revisão final, README e apresentação).
+Este feedback atualiza o de 16/12 com o que entrou no repositório até 17/12. Ele compara o projeto com os 8 entregáveis do laboratório final (`10_Laboratorio_miniaplicacao.md`). **Concluído em 16/12: ~90%. Agora: ~98%.**
 
 **Os testes não foram executados nesta revisão.** Os números vêm do que vocês registraram no repositório. Na apresentação da Aula 10, a saída dos testes é mostrada ao vivo.
 
@@ -12,25 +12,22 @@ Legenda: ✅ atende · ⚠️ existe, com ressalvas · ❌ não existe.
 
 | \# | Entregável | Situação |
 | :---- | :---- | :---- |
-| 1 | Spec | ✅ completa, com tabelas Dado/Quando/Então; mais a `specs/004-pedir-folga/` no formato Spec Kit |
-| 2 | Design | ✅ |
-| 3 | Protótipo | ✅ Claude Design, com as alternativas A e B e a escolha registrada |
-| 4 | Plano | ✅ 6 fases, com tarefas numeradas |
-| 5 | Código e testes | ✅ **296 testes passando**, segundo o `revisao.md` (com `lint` e `build` sem erros) |
-| 6 | README | ⚠️ tem a estrutura Diátaxis, mas está **desatualizado**: diz que "a geração da escala, o login e as telas ainda não foram implementados" e que Prisma e bcrypt estão "planejados" |
-| 7 | Commits | ✅ 33 de 33 no padrão |
-| 8 | Revisão | ✅ 702 linhas, uma seção por tarefa; falta colar a saída literal do `npm test` |
+| 1 | Spec | ✅ com os termos do usuário (os códigos `MANHA`, `OCUPADO` etc. saíram) |
+| 2 | Design | ✅ atualizado com a organização do código |
+| 3 | Protótipo | ✅ |
+| 4 | Plano | ✅ |
+| 5 | Código e testes | ✅ **296 testes passando** (saída literal do `npm test` colada no `revisao.md`) |
+| 6 | README | ✅ Diátaxis completo e atualizado (o "ainda não implementado" saiu) |
+| 7 | Commits | ✅ 40 de 40 no padrão |
+| 8 | Revisão | ✅ uma seção por tarefa, mais a revisão final independente e a correção do achado M1 |
 
 ## Quanto falta
 
-Cerca de 10%.
+Cerca de 2%. Todas as pendências de 16/12 foram resolvidas, e a constituição caiu para 5 princípios.
 
 ## O que falta
 
-1. **Atualizar o README** para o estado real do projeto.
-2. **Colar a saída do `npm test`** no `revisao.md`. Hoje há só a frase "296 testes passando".
-3. Na spec, trocar os códigos internos (`MANHA`, `OCUPADO`, `FUNCIONARIOS_DE_FOLGA`) pelos termos do usuário, e enxugar a constituição (hoje 10 princípios).
-4. Conferir se cada critério de aceite tem teste (o checklist de entrega pede isso) e se não há código fora da spec.
+1. **Preparar a apresentação.** O `revisao.md` tem mais de 1.000 linhas: escolham antes a decisão em que discordaram do agente (o achado M1 do rodízio da folga é uma boa candidata).
 
 ## Como será a apresentação (Aula 10)
 
