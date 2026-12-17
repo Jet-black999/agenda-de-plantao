@@ -76,7 +76,7 @@ dupla decidiu:
   - funcionário desativado não está disponível.
 - Commit: `feat(dominio): regra de disponibilidade do funcionário`
 
-**Tarefa 3. Gerar escala completa**
+**Tarefa 3. Gerar escala completa** ✅ feita
 - `gerarEscala({ ano, mes, funcionarios, folgasAprovadas })`, ordenando por
   menos plantões no mês, com as duas tentativas da D6 (teto 5 com empate por
   mais dias seguidos; teto 6 com empate por menos) e ficando com a A se ela não
@@ -90,7 +90,7 @@ dupla decidiu:
   - a mesma entrada gera sempre a mesma escala (determinismo).
 - Commit: `feat(dominio): gera a escala do mês`
 
-**Tarefa 4. Regras de descanso em meses reais**
+**Tarefa 4. Regras de descanso em meses reais** ✅ feita
 - Testes com o verificador da tarefa 3, em meses de 28, 30 e 31 dias:
   - sem folgas aprovadas, ninguém trabalha mais de 5 dias seguidos (1.3, D6);
   - com folgas aprovadas, ninguém trabalha mais de 6 dias seguidos (1.3, 4.4);
@@ -98,7 +98,7 @@ dupla decidiu:
   - com folgas aprovadas, o funcionário não aparece nesses dias (1.2).
 - Commit: `test(dominio): regras de descanso em meses de 28 a 31 dias`
 
-**Tarefa 5. Folga semanal rotativa** (ver D4)
+**Tarefa 5. Folga semanal rotativa** ✅ feita (ver D4)
 - Teste: as folgas de cada funcionário caem em pelo menos 2 dias da semana
   diferentes ao longo do mês (1.5), com 11, 12 e 15 funcionários.
 - A folga é rotativa, sem dia fixo (D4): o teste deve passar só com a
@@ -107,7 +107,7 @@ dupla decidiu:
   a regra não se aplica a essa pessoa (RN5 da spec).
 - Commit: `test(dominio): folga semanal cai em dias da semana diferentes`
 
-**Tarefa 6. Vagas livres e motivo** (ver D2)
+**Tarefa 6. Vagas livres e motivo** ✅ feita (ver D2)
 - Testes:
   - unidade com 8 funcionários: há vagas `LIVRE` com `FUNCIONARIOS_INSUFICIENTES` (2.2);
   - unidade com 10 funcionários: as vagas `LIVRE` têm `FUNCIONARIOS_INSUFICIENTES`,
@@ -117,7 +117,7 @@ dupla decidiu:
   - nenhuma vaga `LIVRE` sem motivo, e nenhuma `OCUPADO` com motivo.
 - Commit: `feat(dominio): marca vagas livres com o motivo`
 
-**Tarefa 7. Ajustar um dia**
+**Tarefa 7. Ajustar um dia** ✅ feita
 - `ajustarDia(escala, data, funcionarioId)`.
 - Testes (4.5):
   - o funcionário sai dos turnos do dia e entra outro disponível;
@@ -128,13 +128,13 @@ dupla decidiu:
     preenchida por outro funcionário (D6).
 - Commit: `feat(dominio): ajusta um dia da escala após folga aprovada`
 
-**Tarefa 8. Antecedência do pedido de folga**
+**Tarefa 8. Antecedência do pedido de folga** ✅ feita
 - `podePedirFolga(dataFolga, hoje)` em `datas.js`.
 - Testes (4.6): faltando 6 dias é recusado e faltando 7 é aceito. O mesmo
   vale numa virada de mês (por exemplo, hoje `2026-01-28` e folga `2026-02-04`).
 - Commit: `feat(dominio): exige 7 dias de antecedência no pedido de folga`
 
-**Tarefa 9. Validar CPF**
+**Tarefa 9. Validar CPF** ✅ feita
 - `cpfValido(cpf)` em `cpf.js`, conferindo os dois dígitos verificadores.
 - Testes (5.1):
   - um CPF válido calculado à mão, com e sem pontuação, é aceito;
@@ -144,7 +144,7 @@ dupla decidiu:
   - todos os CPFs do seed (tarefa 11) são válidos (feito depois da tarefa 7, em `seed.test.js`).
 - Commit: `feat(dominio): valida CPF pelos dígitos verificadores`
 
-**Tarefa 10. Permissões**
+**Tarefa 10. Permissões** ✅ feita
 - `permissoes.js`: `pode(usuario, acao, alvo)` como função pura, seguindo a
   tabela de permissões do design.
 - Testes:
@@ -160,7 +160,7 @@ dupla decidiu:
 
 ### Fase 3 — Banco e login
 
-**Tarefa 11. Banco de dados**
+**Tarefa 11. Banco de dados** ✅ feita
 - `prisma/schema.prisma` com o modelo do design, a primeira migração e um
   *seed* com 1 admin, 2 unidades, 1 gestor por unidade e 12 funcionários
   na primeira unidade, todos com CPF válido.
@@ -168,7 +168,7 @@ dupla decidiu:
 - Pronto quando: `npx prisma migrate dev` e o seed rodam sem erro.
 - Commit: `feat(db): cria modelo de dados e seed`
 
-**Tarefa 12. Login e sessão**
+**Tarefa 12. Login e sessão** ✅ feita
 - `lib/sessao.js`: login com bcrypt, cookie de sessão assinado e `httpOnly`,
   logout e uma função que devolve o usuário logado.
 - Testes: senha certa entra, senha errada não, e o hash é diferente da senha.
@@ -177,7 +177,7 @@ dupla decidiu:
 
 ### Fase 4 — Telas (funcionalidade principal)
 
-**Tarefa 13. Gerar a escala pela tela**
+**Tarefa 13. Gerar a escala pela tela** ✅ feita
 - Página `/escala` com a escolha do mês e o botão de gerar. Para o admin, há
   também a escolha da unidade.
 - Uma *server action* checa `pode(...)`, chama `gerarEscala` e grava `Escala`
@@ -187,7 +187,7 @@ dupla decidiu:
   meses, e o funcionário recebe recusa ao chamar a ação (3.1).
 - Commit: `feat(escala): gera e grava a escala do mês pela tela`
 
-**Tarefa 14. Consultar um dia**
+**Tarefa 14. Consultar um dia** ✅ feita
 - Página `/escala/[data]`: os três turnos com os nomes, e o turno incompleto
   com as vagas que faltam e o motivo. Só o nome dos colegas aparece (5.4).
 - Testes em `tests/integracao/`: a consulta do dia devolve os três turnos com
@@ -202,14 +202,14 @@ dupla decidiu:
 
 ### Fase 5 — Cadastros e pedido de folga
 
-**Tarefa 15. Admin: unidades e gestores**
+**Tarefa 15. Admin: unidades e gestores** ✅ feita
 - Telas para criar, editar e excluir unidades, recusando a exclusão de unidade
   com usuários ou escalas (RN15 da spec), e para criar, editar e desativar
   gestores (3.3), com CPF validado e único (5.1, 5.2). O admin vê o CPF e o
   contato de qualquer usuário (5.6).
 - Commit: `feat(admin): cadastro de unidades e gestores`
 
-**Tarefa 16. Gestor: funcionários e folgas**
+**Tarefa 16. Gestor: funcionários e folgas** ✅ feita
 - Telas para criar, editar e desativar funcionários da própria unidade (3.2),
   com CPF validado e único (5.1, 5.2) e o contato visível ao gestor (5.3).
 - Recontratar é reativar o cadastro antigo (D1).
@@ -217,12 +217,12 @@ dupla decidiu:
   escala, chama `ajustarDia` (4.5, RN11 da spec).
 - Commit: `feat(gestor): cadastro de funcionários e folgas`
 
-**Tarefa 17. Meus dados**
+**Tarefa 17. Meus dados** ✅ feita
 - Página `/meus-dados`, onde cada usuário vê o próprio nome, CPF, e-mail e
   telefone (5.5).
 - Commit: `feat(usuario): página de meus dados`
 
-**Tarefa 18. Pedido de folga**
+**Tarefa 18. Pedido de folga** ✅ feita
 - O funcionário pede folga, e o pedido fica `PENDENTE` (4.1, com a regra 4.6
   da tarefa 8).
 - O gestor aprova (4.2) ou recusa (4.3).
@@ -231,17 +231,17 @@ dupla decidiu:
 
 ### Fase 6 — Entrega
 
-**Tarefa 19. Revisão final independente**
+**Tarefa 19. Revisão final independente** ✅ feita
 - Revisar o código sem ser o autor, por exemplo com um subagente ou com a
   outra pessoa da dupla.
 - Colar a saída do `npm test` em `revisao.md`.
 
-**Tarefa 20. README**
+**Tarefa 20. README** ✅ feita
 - O README já existe, com o que está definido. Ao final, completar o que
   está marcado como "a definir": telas, rotas, variáveis de ambiente e seed.
 - Commit: `docs(readme): completa guias e referência`
 
-**Tarefa 21. Conferência final**
+**Tarefa 21. Conferência final** ✅ feita
 - Passar pelo checklist de entrega do laboratório (`10_Laboratorio_miniaplicacao.md`,
   material da Aula 10, que não fica neste repositório).
 

@@ -1,8 +1,8 @@
 # Revisão: o que foi aceito, corrigido ou rejeitado
 
-> Registro pedido pela constituição (`.specify/memory/constitution.md`, P8, e
-> `docs/constituicao.md`, princípio 10) e pelo `docs/plano.md` ("Como usar este
-> plano"): ao terminar cada tarefa, anotar o que foi aceito, corrigido ou
+> Registro pedido pela constituição (`.specify/memory/constitution.md`, P8),
+> pelo `CLAUDE.md` ("Revisão do que o agente propõe") e pelo `docs/plano.md`
+> ("Como usar este plano"): ao terminar cada tarefa, anotar o que foi aceito, corrigido ou
 > rejeitado do que o agente de código propôs, e por quê.
 
 ## Tarefa 2. Disponibilidade: junção das duas versões (15/12/2026)
@@ -1049,3 +1049,61 @@ dupla juntou os dois.
 - **README:** o `CLAUDE.md` entrou na estrutura de pastas.
 
 **Verificação:** 332 testes passando, e `npm run lint` sem nenhum aviso.
+
+## Tarefa 21. Conferência final (17/12/2026)
+
+**Checklist usado:** o `10_Laboratorio_miniaplicacao.md` não fica neste
+repositório. A conferência usou os 8 entregáveis e o roteiro da apresentação do
+`feedback-laboratorio.md` de 17/12, que vêm desse arquivo.
+
+**Saída do `npm test` (17/12/2026, commit 7e2e8b5):**
+
+```
+> agenda-plantao@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/emporio/CODING/DiverseDev/cd/especificar-e-construir-com-ia/eduardo-e-eliana/projeto-final
+
+
+ Test Files  25 passed (25)
+      Tests  332 passed (332)
+   Start at  16:02:56
+   Duration  8.03s (tests 93%, import 6%, transform 1%)
+```
+
+`npm run lint` terminou sem nenhum aviso. O feedback de 17/12 cita 296 testes,
+que é a saída colada na tarefa 19. Depois dela entraram a correção do M1 (3
+testes), a tarefa 4 (18), a tarefa 5 (13) e o caso da decisão M3 (2).
+
+**Os 8 entregáveis:**
+
+| # | Entregável | Conferido |
+|---|---|---|
+| 1 | Spec | `docs/spec.md` sem os códigos internos (`MANHA`, `OCUPADO`, `LIVRE` etc.) |
+| 2 | Design | `docs/design.md` com a organização real do código |
+| 3 | Protótipo | `prototipo/`: tela principal, alternativas A (grade) e B (lista) e simulações em `qa/` |
+| 4 | Plano | `docs/plano.md` com as 21 tarefas marcadas como feitas |
+| 5 | Código e testes | 332 testes e lint sem avisos (saída acima) |
+| 6 | README | tutorial, guias, referência e explicação, com a tela do admin |
+| 7 | Commits | 40 de 40 da pasta da dupla no padrão `tipo(escopo): descrição` |
+| 8 | Revisão | uma seção por tarefa, menos a 0 e a 1, que vieram antes deste registro |
+
+Nenhum `.env` nem `.db` versionado.
+
+**Corrigido nesta conferência:**
+
+- `README.md`: a situação ainda dizia "faltam as tarefas 20 e 21".
+- `docs/plano.md`: só as tarefas 0 a 2 estavam marcadas como feitas.
+- Cabeçalho deste arquivo: citava o "princípio 10" da constituição, que saiu
+  quando ela caiu para 5 princípios. A regra agora fica no `CLAUDE.md`.
+
+**Não feito, de propósito:** os achados menores m1 a m4 da tarefa 19, e a
+conferência da RN5 antes de salvar uma escala, que hoje cobre só RN1 a RN4.
+Mexer em código na véspera da apresentação traz mais risco que ganho.
+
+**Para a apresentação:** a decisão em que a dupla discordou do agente é o achado
+M1. No design (D4), o agente afirmou que a folga rotativa já saía da ordem de
+escolha, e por isso o gerador nunca conferiu a RN5. A revisão independente achou
+o furo e ofereceu dois caminhos: corrigir o gerador ou restringir a RN5 na spec.
+A dupla não aceitou afrouxar a regra e pediu a correção com o teste antes.

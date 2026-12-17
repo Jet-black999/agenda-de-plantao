@@ -25,11 +25,10 @@ as regras exatas, com exemplos, em [`docs/spec.md`](docs/spec.md).
 
 ## Situação do projeto
 
-**Funcionalidades prontas.** As tarefas 1 a 19 de [`docs/plano.md`](docs/plano.md)
-estão implementadas: geração e consulta da escala, login com 3 perfis, cadastros
+**Projeto concluído.** As 21 tarefas de [`docs/plano.md`](docs/plano.md)
+estão feitas: geração e consulta da escala, login com 3 perfis, cadastros
 de unidades, gestores e funcionários, pedido e aprovação de folga, e a página de
-meus dados. A suíte tem 332 testes passando. Faltam a tarefa 20 (este README) e
-a 21 (conferência final). O registro de cada tarefa, com o que foi aceito,
+meus dados. A suíte tem 332 testes passando. O registro de cada tarefa, com o que foi aceito,
 corrigido ou rejeitado do agente de código, está em
 [`docs/revisao.md`](docs/revisao.md).
 
