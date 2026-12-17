@@ -310,6 +310,7 @@ As permissões detalhadas estão em [`docs/design.md`](docs/design.md#permissõe
 │   ├── design.md         ← decisões técnicas e alternativas consideradas
 │   ├── plano.md          ← tarefas de implementação
 │   ├── revisao.md        ← registro de cada tarefa e da revisão do agente
+│   ├── apresentacao.md   ← roteiro da apresentação da Aula 10
 │   └── imagens/          ← imagens do README
 ├── specs/004-pedir-folga/  ← a história 4 no formato Spec Kit (spec, plan, tasks)
 ├── prototipo/            ← protótipo navegável, alternativas A e B e QA (`qa/`)
