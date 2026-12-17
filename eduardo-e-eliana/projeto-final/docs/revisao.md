@@ -5,6 +5,55 @@
 > ("Como usar este plano"): ao terminar cada tarefa, anotar o que foi aceito, corrigido ou
 > rejeitado do que o agente de código propôs, e por quê.
 
+## Índice
+
+**Para a apresentação:**
+
+- [Revisão final independente (tarefa 19)](#tarefa-19-revisão-final-independente-16122026): onde o achado M1 apareceu.
+- [Correção do M1](#correção-do-achado-m1-rodízio-da-folga-semanal-com-folgas-aprovadas-16122026): a discordância com o agente. No design, o agente disse que o rodízio da folga saía sozinho. A dupla recusou afrouxar a regra na spec e pediu teste antes e correção.
+- [Decisão sobre o M3](#decisão-sobre-o-achado-m3-cobrir-os-turnos-vem-antes-do-rodízio-16122026): com menos de 11 funcionários, cobrir os turnos vem antes do rodízio.
+- [Conferência final (tarefa 21)](#tarefa-21-conferência-final-17122026): saída atual do `npm test`, com 332 testes.
+
+**Resumo:**
+
+- 21 tarefas feitas. As tarefas 0 e 1 vieram antes deste registro e não têm seção.
+- Achados da revisão final:
+  - M1: corrigido;
+  - M2: coberto pelas tarefas 4 e 5;
+  - M3: virou exceção na RN5;
+  - m1 a m4: registrados e não corrigidos.
+
+**Seções, na ordem em que foram escritas:**
+
+| Seção | Assunto |
+|---|---|
+| [Tarefa 2](#tarefa-2-disponibilidade-junção-das-duas-versões-15122026) | Disponibilidade: junção das duas versões |
+| [Tarefa 3](#tarefa-3-gerar-a-escala-completa-15122026) | Gerar a escala completa |
+| [Tarefa 10](#tarefa-10-permissões-15122026) | Permissões |
+| [Tarefa 11](#tarefa-11-banco-de-dados-15122026) | Banco de dados |
+| [Tarefa 12](#tarefa-12-login-e-sessão-15122026) | Login e sessão |
+| [Tarefa 13](#tarefa-13-gerar-a-escala-pela-tela-15122026) | Gerar a escala pela tela |
+| [Tarefa 14](#tarefa-14-consultar-um-dia-16122026) | Consultar um dia |
+| [Tarefa 17](#tarefa-17-meus-dados-16122026) | Meus dados |
+| [Tarefa 6](#tarefa-6-vagas-livres-e-motivo-16122026) | Vagas livres e motivo |
+| [Tarefa 8](#tarefa-8-antecedência-do-pedido-de-folga-16122026) | Antecedência do pedido de folga |
+| [Tarefa 9](#tarefa-9-validar-cpf-16122026) | Validar CPF |
+| [Tarefa 7](#tarefa-7-ajustar-um-dia-16122026) | Ajustar um dia |
+| [Tarefa 15](#tarefa-15-admin-unidades-e-gestores-16122026) | Admin: unidades e gestores |
+| [Tarefa 16](#tarefa-16-gestor-funcionários-e-folgas-16122026) | Gestor: funcionários e folgas |
+| [Tarefa 18](#tarefa-18-pedido-de-folga-roteiro-da-tela-1815-escrito-antes-da-tela) | Pedido de folga: roteiro da tela, escrito antes da tela |
+| [Tarefa 18](#tarefa-18-pedido-de-folga-16122026) | Pedido de folga |
+| [Tarefa 19](#tarefa-19-revisão-final-independente-16122026) | Revisão final independente |
+| [Fora do plano](#correção-do-achado-m1-rodízio-da-folga-semanal-com-folgas-aprovadas-16122026) | Correção do achado M1: rodízio da folga semanal com folgas aprovadas |
+| [Tarefa 4](#tarefa-4-regras-de-descanso-em-meses-reais-16122026) | Regras de descanso em meses reais |
+| [Tarefa 5](#tarefa-5-folga-semanal-rotativa-16122026) | Folga semanal rotativa |
+| [Fora do plano](#decisão-sobre-o-achado-m3-cobrir-os-turnos-vem-antes-do-rodízio-16122026) | Decisão sobre o achado M3: cobrir os turnos vem antes do rodízio |
+| [Tarefa 20](#tarefa-20-readme-16122026) | README |
+| [Fora do plano](#documentação-design-e-plano-atualizados-16122026) | Documentação: design e plano atualizados |
+| [Fora do plano](#feedback-da-aula-07-spec-com-os-termos-do-usuário-16122026) | Feedback da Aula 07: spec com os termos do usuário |
+| [Fora do plano](#feedback-da-aula-07-constituição-com-5-princípios-16122026) | Feedback da Aula 07: constituição com 5 princípios |
+| [Tarefa 21](#tarefa-21-conferência-final-17122026) | Conferência final |
+
 ## Tarefa 2. Disponibilidade: junção das duas versões (15/12/2026)
 
 **Situação:** proposta, aguardando a revisão do Eduardo. Está na branch
