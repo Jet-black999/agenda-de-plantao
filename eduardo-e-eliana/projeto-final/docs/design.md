@@ -34,8 +34,8 @@ administrador, gestor de unidade e funcionário.
 | Linguagem | JavaScript | Linguagem principal exigida para o projeto |
 | Ambiente | Node.js 24 | O Vitest 5 exige Node 22.12 ou mais; `.node-version` fixa a versão 24 |
 | Framework | Next.js 16 (App Router) | Front em React e back (rotas de API / server actions) no mesmo projeto |
-| Banco de dados | SQLite | Um arquivo local, sem servidor para instalar; suficiente para o laboratório |
-| Acesso ao banco | Prisma 7 | Define as tabelas num arquivo só (`schema.prisma`) e gera as migrações. Liga-se ao SQLite pelo adaptador `@prisma/adapter-better-sqlite3` |
+| Banco de dados | SQLite | Um arquivo local, sem servidor para instalar; suficiente para o laboratório. Em produção, na Vercel, o disco não guarda dados, então o banco é o Turso, um SQLite na nuvem, com o mesmo schema |
+| Acesso ao banco | Prisma 7 | Define as tabelas num arquivo só (`schema.prisma`) e gera as migrações. Liga-se ao SQLite pelo adaptador `@prisma/adapter-better-sqlite3` e, em produção, ao Turso pelo `@prisma/adapter-libsql`. O `src/lib/db.js` escolhe o adaptador pela `DATABASE_URL` |
 | Senhas | bcryptjs | Guarda só o hash da senha, nunca a senha em texto. A versão em JavaScript puro dispensa compilar código nativo no `npm install` |
 | Sessão | Cookie de sessão assinado (httpOnly) | Login simples do MVP, sem serviço externo |
 | Testes | Vitest 5 | Equivalente ao pytest no ecossistema JavaScript |

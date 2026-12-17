@@ -252,13 +252,15 @@ Nenhuma é necessária para rodar em desenvolvimento.
 
 | Variável | Para que serve | Padrão |
 |---|---|---|
-| `DATABASE_URL` | Caminho do banco SQLite, no formato `file:./prisma/outro.db` | `file:./prisma/dev.db` |
+| `DATABASE_URL` | Endereço do banco: um arquivo SQLite local (`file:./prisma/outro.db`) ou, em produção, o banco no Turso (`libsql://...`) | `file:./prisma/dev.db` |
+| `TURSO_AUTH_TOKEN` | Token de acesso ao banco no Turso. Só é usado quando `DATABASE_URL` começa com `libsql://` | Nenhum |
 | `SESSAO_SEGREDO` | Chave que assina o cookie de sessão. **Obrigatória em produção**, com pelo menos 32 caracteres | Em desenvolvimento, uma chave fixa do código |
+| `SENHA_INICIAL` | Senha de todos os usuários gravados pelo seed. Em produção, troque a senha padrão por esta | `plantao123` |
 
 ### Usuários do seed
 
 O `npm run db:seed` grava 2 unidades e 15 usuários, todos com a senha
-`plantao123` e e-mail `<usuário>@exemplo.com`.
+`plantao123` (ou a de `SENHA_INICIAL`, se definida) e e-mail `<usuário>@exemplo.com`.
 
 | Usuário | Perfil | Unidade |
 |---|---|---|
@@ -278,6 +280,7 @@ livres, com o motivo "funcionários insuficientes na unidade".
 | `npm install` | Instala as dependências e gera o cliente do Prisma |
 | `npx prisma migrate deploy` | Cria ou atualiza as tabelas do banco |
 | `npm run db:seed` | Apaga os dados do banco e grava os dados de exemplo |
+| `npm run db:migrar-turso` | Aplica as migrações no banco do Turso (produção). Pede `DATABASE_URL` (`libsql://...`) e `TURSO_AUTH_TOKEN` |
 | `npm run dev` | Sobe a aplicação em modo de desenvolvimento, em http://localhost:3000 |
 | `npm test` | Roda todos os testes uma vez (`vitest run`) |
 | `npm run test:watch` | Roda os testes a cada alteração (`vitest`) |

@@ -11,10 +11,13 @@
     "test:watch": "vitest",
     "qa:prototipo": "node prototipo/qa/qa.js",
     "postinstall": "prisma generate",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "db:migrar-turso": "node prisma/migrar-turso.js"
   },
   "dependencies": {
+    "@libsql/client": "0.17.4",
     "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/adapter-libsql": "7.10.1",
     "@prisma/client": "7.10.1",
     "bcryptjs": "3.0.3",
     "next": "16.5.1",

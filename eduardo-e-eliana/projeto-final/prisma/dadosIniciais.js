@@ -5,7 +5,7 @@
 import bcrypt from "bcryptjs";
 
 // Senha de todos os usuários do seed. Só para desenvolvimento.
-export const SENHA_DO_SEED = "plantao123";
+export const SENHA_DO_SEED = process.env.SENHA_INICIAL || "plantao123";
 
 const UNIDADES = ["Unidade Centro", "Unidade Norte"];
 

@@ -53,6 +53,7 @@
 | [Fora do plano](#feedback-da-aula-07-spec-com-os-termos-do-usuário-16122026) | Feedback da Aula 07: spec com os termos do usuário |
 | [Fora do plano](#feedback-da-aula-07-constituição-com-5-princípios-16122026) | Feedback da Aula 07: constituição com 5 princípios |
 | [Tarefa 21](#tarefa-21-conferência-final-17122026) | Conferência final |
+| [Fora do plano](#produção-banco-no-turso-17122026) | Produção: banco no Turso |
 
 ## Tarefa 2. Disponibilidade: junção das duas versões (15/12/2026)
 
@@ -1156,3 +1157,28 @@ M1. No design (D4), o agente afirmou que a folga rotativa já saía da ordem de
 escolha, e por isso o gerador nunca conferiu a RN5. A revisão independente achou
 o furo e ofereceu dois caminhos: corrigir o gerador ou restringir a RN5 na spec.
 A dupla não aceitou afrouxar a regra e pediu a correção com o teste antes.
+
+## Produção: banco no Turso (17/12/2026)
+
+Fora do plano. Para publicar a aplicação na Vercel, onde o disco não guarda
+dados, o banco de produção passou a ser o Turso, um SQLite na nuvem.
+
+**Aceito:**
+
+- `src/lib/db.js` escolhe o adaptador pela `DATABASE_URL`: `file:...` usa o
+  `better-sqlite3`, como antes; `libsql://...` usa o `@prisma/adapter-libsql`,
+  com o token em `TURSO_AUTH_TOKEN`. O schema e as migrações são os mesmos, e
+  os testes continuam no arquivo local.
+- `prisma/migrar-turso.js` (`npm run db:migrar-turso`): o `prisma migrate` só
+  trabalha com o arquivo local, então o roteiro executa os mesmos
+  `migration.sql`, em ordem, e anota cada um na tabela `_migracoes_aplicadas`
+  para não repetir.
+- `SENHA_INICIAL` troca a senha do seed, para que o banco de produção não fique
+  com a senha `plantao123`, que está no README.
+
+**Não feito, de propósito:** testes do caminho do Turso. Eles precisariam de um
+banco na nuvem e de um token; o caminho local, coberto pelos 332 testes, não
+mudou. O roteiro de migração também não aplica cada migração numa transação:
+se uma falhar no meio, é preciso conferir o banco antes de rodar de novo.
+
+Os segredos de produção ficam em `.env.producao`, que está no `.gitignore`.
