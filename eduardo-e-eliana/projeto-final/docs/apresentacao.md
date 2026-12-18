@@ -106,10 +106,12 @@ Cada perfil precisa de uma janela de navegador separada: as abas de uma mesma ja
 
 - **Testar a regra, e não confiar num efeito do algoritmo.** O rodízio dependia de um comportamento que "sai sozinho", sem teste. O teste do critério 1.5 era a tarefa 5, que ficou sem dono até o fim.
 - **Simular desde o começo.** Quem achou o M1 foi a simulação de 3.000 meses, e não um caso de exemplo. Ela poderia ter entrado na tarefa 3, a do gerador.
+- **Regras configuráveis por tipo de unidade.** Hoje os 3 turnos de 8 horas, as 3 pessoas por turno, o teto de 6 dias e o mínimo de 11 funcionários estão fixos no código, em vários arquivos. Com as regras configuráveis, a aplicação serviria para um hospital com plantões de 12 horas (regime 12x36) ou para outras jornadas.
+- **Um chatbot para o gestor.** Para quem tem pouco letramento digital, um assistente de IA em que o gestor escreve, por exemplo, "aprova a folga do Bruno" ou "quem trabalha na noite de sexta?". Ele usaria *tool calling*: o modelo chama as mesmas funções da aplicação, com as mesmas permissões, e não acessa o banco diretamente.
 
 **Fala:**
 
-> "Se fizéssemos de novo, faríamos duas coisas. Primeiro, testar cada regra da spec, mesmo quando o algoritmo parece cumprir a regra sozinho. Segundo, rodar a simulação com milhares de meses desde a primeira versão do gerador, e não só na revisão final. O bug teria aparecido no primeiro dia."
+> "Se fizéssemos de novo, testaríamos cada regra da spec, mesmo quando o algoritmo parece cumprir sozinho, e rodaríamos a simulação desde a primeira versão do gerador. Também deixaríamos as regras da escala configuráveis: hoje os 3 turnos de 8 horas estão fixos no código, e com regras configuráveis a mesma aplicação serviria para um hospital com plantões de 12 horas. E, pensando em acessibilidade, faríamos um chatbot para o gestor que tem pouca familiaridade com sistemas: ele pede em texto, e a IA usa tool calling para chamar as funções da aplicação, respeitando as mesmas permissões."
 
 **Outras lições, se sobrar tempo ou se perguntarem:**
 
