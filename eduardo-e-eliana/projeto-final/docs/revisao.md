@@ -635,7 +635,8 @@ formulário de renomear na linha ficam para a conferência visual.
 - **Tela `/folgas` do gestor:** escolhe um funcionário ativo e o dia, e lista as folgas
   da unidade só com o nome (D-16). O cabeçalho ganhou o link Folgas para o gestor.
 
-**Decisões da dupla a confirmar (Eduardo):**
+**Decisões da dupla:** propostas nesta tarefa e confirmadas pelo Eduardo com a
+Eliana na tarde de 18/12/2026.
 
 - **Folga repetida:** se o funcionário já tem folga `APROVADA` no dia, o cadastro é
   recusado. Uma segunda folga não muda nada na escala.
@@ -643,6 +644,9 @@ formulário de renomear na linha ficam para a conferência visual.
   pedido pendente não fica ao lado de uma folga aprovada para a mesma data. A spec
   não trata esse caso.
 - **Funcionário desativado:** não recebe folga; a mensagem pede para reativar primeiro.
+  Na confirmação, ficou anotada uma incoerência: aprovar o *pedido* de folga de um
+  funcionário desativado ainda é aceito (achado m2 da tarefa 19). O código não
+  mudou antes da apresentação.
 - **Antecedência e datas passadas:** a antecedência de 7 dias (RN9) vale só para o
   pedido do funcionário, então o gestor cadastra folga em qualquer data, passada
   inclusive. Nenhuma regra proíbe; ver a dúvida 1 da spec da História 4.
