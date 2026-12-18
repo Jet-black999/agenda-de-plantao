@@ -1,8 +1,8 @@
-# Situação do laboratório (atualização)
+# Situação do laboratório (atualização de 18/12)
 
-**Dupla:** Eduardo e Eliana · **Projeto:** Agenda de plantão · **Revisão:** 17/12/2026
+**Dupla:** Eduardo e Eliana · **Projeto:** Agenda de plantão · **Revisão:** 18/12/2026
 
-Este feedback atualiza o de 16/12 com o que entrou no repositório até 17/12. Ele compara o projeto com os 8 entregáveis do laboratório final (`10_Laboratorio_miniaplicacao.md`). **Concluído em 16/12: ~90%. Agora: ~98%.**
+Este feedback atualiza o de 17/12 com o que entrou no repositório até a manhã de 18/12. Ele compara o projeto com os 8 entregáveis do laboratório final (`10_Laboratorio_miniaplicacao.md`). **Concluído em 17/12: ~98%. Agora: ~99%.**
 
 **Os testes não foram executados nesta revisão.** Os números vêm do que vocês registraram no repositório. Na apresentação da Aula 10, a saída dos testes é mostrada ao vivo.
 
@@ -12,22 +12,23 @@ Legenda: ✅ atende · ⚠️ existe, com ressalvas · ❌ não existe.
 
 | \# | Entregável | Situação |
 | :---- | :---- | :---- |
-| 1 | Spec | ✅ com os termos do usuário (os códigos `MANHA`, `OCUPADO` etc. saíram) |
-| 2 | Design | ✅ atualizado com a organização do código |
+| 1 | Spec | ✅ |
+| 2 | Design | ✅ |
 | 3 | Protótipo | ✅ |
 | 4 | Plano | ✅ |
-| 5 | Código e testes | ✅ **296 testes passando** (saída literal do `npm test` colada no `revisao.md`) |
-| 6 | README | ✅ Diátaxis completo e atualizado (o "ainda não implementado" saiu) |
-| 7 | Commits | ✅ 40 de 40 no padrão |
-| 8 | Revisão | ✅ uma seção por tarefa, mais a revisão final independente e a correção do achado M1 |
+| 5 | Código e testes | ✅ a última evidência do `revisao.md` mostra **332 testes passando** |
+| 6 | README | ✅ Diátaxis |
+| 7 | Commits | ✅ 44 de 44 no padrão |
+| 8 | Revisão | ✅ com a conferência final (tarefa 21) e um índice no início |
 
-## Quanto falta
+## O que mudou desde 17/12
 
-Cerca de 2%. Todas as pendências de 16/12 foram resolvidas, e a constituição caiu para 5 princípios.
+Conferência final, índice no registro, roteiro da apresentação e o Turso como banco de produção (commit da Eliana).
 
 ## O que falta
 
-1. **Preparar a apresentação.** O `revisao.md` tem mais de 1.000 linhas: escolham antes a decisão em que discordaram do agente (o achado M1 do rodízio da folga é uma boa candidata).
+1. **A troca de banco na véspera.** Rodem a suíte inteira de novo e testem a aplicação publicada antes da aula.
+2. O `revisao.md` ainda tem a seção "Decisões da dupla a confirmar (Eduardo)". Confiram se todas estão fechadas.
 
 ## Como será a apresentação (Aula 10)
 
@@ -39,4 +40,4 @@ Cada dupla tem **4 minutos de apresentação e 1 minuto de perguntas**. Roteiro 
 4. **Uma decisão em que a dupla discordou do agente**, e por quê.
 5. **O que fariam diferente.**
 
-O tempo é curto: escolham antes o fluxo da demonstração, deixem a aplicação e o terminal abertos e testem tudo antes da aula. O item 4 sai direto do `docs/revisao.md`.
+O tempo é curto: escolham antes o fluxo da demonstração, deixem a aplicação e o terminal abertos e testem tudo antes da aula. O item 4 sai direto do `docs/revisao.md`. No minuto de perguntas, qualquer pessoa do grupo pode ser chamada a explicar qualquer trecho.
