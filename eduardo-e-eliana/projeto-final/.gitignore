@@ -42,6 +42,7 @@ next-env.d.ts
 
 # notas pessoais
 notes.md
+perguntas-apresentacao.md
 
 # banco SQLite local
 *.db
