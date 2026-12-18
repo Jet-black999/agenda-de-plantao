@@ -38,7 +38,15 @@ A apresentação tem 4 minutos e mais 1 de perguntas, feita direto no navegador 
 
 ## 2. Demonstração rápida (0:30–1:45)
 
-**Mostrar:** a aplicação em http://localhost:3000, logada como a gestora `marina.rocha` (senha `plantao123`).
+**Mostrar:** a aplicação em http://localhost:3000, aberta em 3 janelas, uma por perfil. A senha de todos é `plantao123`.
+
+| Janela | Abrir | Perfil | Entrar como | Deixar em |
+| --- | --- | --- | --- | --- |
+| 1 | Chrome normal | Gestora da Unidade Centro | `marina.rocha` | Escala de janeiro de 2027 (`/escala?mes=2027-01`), **sem gerar** |
+| 2 | Chrome anônimo (Ctrl+Shift+N) | Funcionária da Unidade Centro | `ana.souza` | Folgas, com um pedido *Pendente* no dia de janeiro combinado no ensaio |
+| 3 | Firefox ou outro perfil do Chrome | Administrador | `admin` | Escala, já na Unidade Norte |
+
+Cada perfil precisa de uma janela de navegador separada: as abas de uma mesma janela compartilham o login, e entrar com outro usuário numa aba derruba o login das outras. Façam o login depois do `npm run db:seed`, porque o seed recria os usuários.
 
 1. Entrar como `marina.rocha`, gestora da Unidade Centro, que tem 12 funcionários.
 2. Em **Escala**, clicar em **Gerar a escala de** *(mês)*. A grade aparece completa, sem vaga livre.
